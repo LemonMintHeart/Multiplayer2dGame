@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c377beggcljm8"]
 
-[ext_resource type="Script" uid="uid://cclobfnhibtck" path="res://src/Scripts/Main.cs" id="1_ygj5l"]
+[ext_resource type="Script" uid="uid://vtru886w7y70" path="res://src/Scripts/Main.cs" id="1_ygj5l"]
 [ext_resource type="PackedScene" uid="uid://m3ndd2v02wry" path="res://src/Scenes/player.tscn" id="2_2u7ne"]
-[ext_resource type="Script" uid="uid://rnqb4fyglmn" path="res://src/Scripts/Player.cs" id="3_2av6j"]
+[ext_resource type="Script" uid="uid://duj2gh3kgq3cd" path="res://src/Scripts/Player.cs" id="3_2av6j"]
 
 [node name="Main" type="Node" unique_id=604678430]
 script = ExtResource("1_ygj5l")
