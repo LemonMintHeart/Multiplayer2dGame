@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://m3ndd2v02wry"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hdp2u"]
+size = Vector2(18, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_630vu"]
+radius = 9.0
+
+[node name="Player" type="CharacterBody2D" unique_id=182347858]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=476116708]
+texture = SubResource("PlaceholderTexture2D_hdp2u")
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=917518008]
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_630vu")
