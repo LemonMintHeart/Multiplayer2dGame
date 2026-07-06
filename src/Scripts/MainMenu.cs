@@ -7,21 +7,21 @@ public partial class MainMenu : Control
 {
 	private const int PORT = 3000;
 
-	private PackedScene mainScene = ResourceLoader.Load<PackedScene>("uid://c377beggcljm8");
+	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("uid://c377beggcljm8");
 	
-	private Button hostButton;
-	private Button joinButton;
+	private Button _hostButton;
+	private Button _joinButton;
 	
 	// 初始化
 	public override void _Ready()
 	{
 		// 初始化节点
-		hostButton = GetNode<Button>("HBoxContainer/HostButton");
-		joinButton = GetNode<Button>("HBoxContainer/JoinButton");
+		_hostButton = GetNode<Button>("HBoxContainer/HostButton");
+		_joinButton = GetNode<Button>("HBoxContainer/JoinButton");
 
 		// 连接信号
-		hostButton.Pressed += _onHostPressed;
-		joinButton.Pressed += _onJoinPressed;
+		_hostButton.Pressed += _onHostPressed;
+		_joinButton.Pressed += _onJoinPressed;
 		Multiplayer.ConnectedToServer += _onConnectedToServer;
 	}
 
@@ -35,7 +35,7 @@ public partial class MainMenu : Control
 		// 将网络对等端设为服务器，开启网络服务
 		Multiplayer.MultiplayerPeer = serverPeer;
 		// 加载主场景
-		GetTree().ChangeSceneToPacked(mainScene);
+		GetTree().ChangeSceneToPacked(_mainScene);
 	}
 	
 	// 当按下加入按钮时调用
@@ -54,6 +54,6 @@ public partial class MainMenu : Control
 	{
 		Debug.Print($"本机（id={Multiplayer.GetUniqueId()}）已连接到服务器");
 		// 加载主场景                                                                                                               
-		GetTree().ChangeSceneToPacked(mainScene);
+		GetTree().ChangeSceneToPacked(_mainScene);
 	}
 }

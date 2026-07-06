@@ -1,21 +1,40 @@
-using System;
 using System.Diagnostics;
 using Godot;
+using Godot.Collections;
 
 namespace Multiplayer2DGame.Scripts;
 
 public partial class Main : Node
 {
+	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
+	
+	private MultiplayerSpawner _multiplayerSpawner;
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		// 初始化节点
+		_multiplayerSpawner = GetNode<MultiplayerSpawner>("MultiplayerSpawner");
+		
 		// 向服务器远程调用 peerReady 方法
 		RpcId(1, MethodName.peerReady);
-	}
+		
+		// 为 MultiplayerSpawner 设置自定义生成函数
+		_multiplayerSpawner.SpawnFunction = Callable.From((Variant data) =>
+		{
+			// 解析字典
+			// 将 Variant 显式转换为 Godot Dictionary 类型
+			Dictionary dict = data.As<Dictionary>();
+			// 通过索引器 ["peer_id"] 取出对应值，并强制转换为 long 类型
+			long peerId = (long)dict["peer_id"];
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
+			// 实例化并命名节点
+			Node player = _playerScene.Instantiate();
+			player.Name = "player_" + peerId;
+
+			// 返回 Variant（Node 可隐式转换）
+			return player;
+		});
 	}
 
 	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用
@@ -33,6 +52,8 @@ public partial class Main : Node
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
 	public void peerReady()
 	{
-		Debug.Print($"对等端 {Multiplayer.GetRemoteSenderId()} 已准备");
+		long sender_id = Multiplayer.GetRemoteSenderId();
+		Debug.Print($"对等端 {sender_id} 已准备");
+		_multiplayerSpawner.Spawn(new Dictionary { ["peer_id"] = sender_id });
 	}
 }
