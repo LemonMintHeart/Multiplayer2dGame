@@ -9,11 +9,30 @@ public partial class Main : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		Debug.Print("Hello, World!");
+		// 向服务器远程调用 peerReady 方法
+		RpcId(1, MethodName.peerReady);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+	}
+
+	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用
+	// MultiplayerApi.RpcMode  （指定谁有权调用这个方法）
+	//						 .AnyPeer：任何对等端都可以调用
+	//						 .Authority：只有该节点的网络权威端才能调用
+	//						 .Server：只有服务器可以调用
+	// CallLocal  （控制本地调用时是否也执行该方法体）
+	//			= true：所有对等端都会执行该方法
+	//			= false：只有远程对等端会执行该方法，调用者自身不执行该方法
+	// TransferMode  （设置网络传输的可靠性模式，决定数据包如何发送）
+	//			    = MultiplayerPeer.TransferModeEnum.Reliable：可靠传输：保证数据包一定会到达，且按顺序处理
+	//			    = MultiplayerPeer.TransferModeEnum.Unreliable：不可靠传输：不保证到达，也不保证顺序
+	//			    = MultiplayerPeer.TransferModeEnum.UnreliableOrdered：不可靠但保序：保证先发送的包先被处理，但不保证所有包都到达
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	public void peerReady()
+	{
+		Debug.Print($"对等端 {Multiplayer.GetRemoteSenderId()} 已准备");
 	}
 }
