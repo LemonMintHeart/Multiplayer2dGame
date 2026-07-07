@@ -6,35 +6,39 @@ namespace Multiplayer2DGame.Scripts;
 
 public partial class Main : Node
 {
-	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
+	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("res://src/scenes/player.tscn");
 	
-	private MultiplayerSpawner _multiplayerSpawner;
+	private MultiplayerSpawner _spawner;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		// 初始化节点
-		_multiplayerSpawner = GetNode<MultiplayerSpawner>("MultiplayerSpawner");
-		
-		// 向服务器远程调用 peerReady 方法
-		RpcId(1, MethodName.peerReady);
-		
+		_spawner = GetNode<MultiplayerSpawner>("MultiplayerSpawner");
+
 		// 为 MultiplayerSpawner 设置自定义生成函数
-		_multiplayerSpawner.SpawnFunction = Callable.From((Variant data) =>
+		_spawner.SpawnFunction = Callable.From((Variant data) =>
 		{
 			// 解析字典
 			// 将 Variant 显式转换为 Godot Dictionary 类型
 			Dictionary dict = data.As<Dictionary>();
-			// 通过索引器 ["peer_id"] 取出对应值，并强制转换为 long 类型
-			long peerId = (long)dict["peer_id"];
+			// 通过索引器 ["peer_id"] 取出对应值，并强制转换为 int 类型
+			int peerId = (int)dict["peer_id"];
 
 			// 实例化并命名节点
-			Node player = _playerScene.Instantiate();
+			Player player = (Player)_playerScene.Instantiate();
 			player.Name = "player_" + peerId;
+			// GetNode<Node>("Players").AddChild(player);
 
-			// 返回 Variant（Node 可隐式转换）
+			// 将玩家节点的网络权威移交给该对等端
+			player.InputMultiAuth = peerId;
+
+			// 返回 Variant
 			return player;
 		});
+		
+		// 向服务器远程调用 peerReady 方法
+		RpcId(1, MethodName.peerReady);
 	}
 
 	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用
@@ -54,6 +58,6 @@ public partial class Main : Node
 	{
 		long sender_id = Multiplayer.GetRemoteSenderId();
 		Debug.Print($"对等端 {sender_id} 已准备");
-		_multiplayerSpawner.Spawn(new Dictionary { ["peer_id"] = sender_id });
+		_spawner.Spawn(new Dictionary { ["peer_id"] = sender_id });
 	}
 }

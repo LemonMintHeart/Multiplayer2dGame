@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://m3ndd2v02wry"]
 
+[ext_resource type="PackedScene" uid="uid://cov5hchi8bfkk" path="res://src/components/player_input_synchronizer_component.tscn" id="1_cusn3"]
+[ext_resource type="Script" uid="uid://duj2gh3kgq3cd" path="res://src/scripts/Player.cs" id="1_v4rts"]
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hdp2u"]
 size = Vector2(18, 32)
 
@@ -7,6 +10,12 @@ size = Vector2(18, 32)
 radius = 9.0
 
 [node name="Player" type="CharacterBody2D" unique_id=182347858]
+collision_layer = 0
+script = ExtResource("1_v4rts")
+
+[node name="Components" type="Node" parent="." unique_id=1871664068]
+
+[node name="PlayerInputSynchronizerComponent" parent="Components" unique_id=1204757671 instance=ExtResource("1_cusn3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=476116708]
 texture = SubResource("PlaceholderTexture2D_hdp2u")

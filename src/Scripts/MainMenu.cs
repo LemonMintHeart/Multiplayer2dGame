@@ -7,7 +7,7 @@ public partial class MainMenu : Control
 {
 	private const int PORT = 3000;
 
-	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("uid://c377beggcljm8");
+	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("res://src/scenes/main.tscn");
 	
 	private Button _hostButton;
 	private Button _joinButton;
@@ -52,7 +52,7 @@ public partial class MainMenu : Control
 	// 当客户端连接到服务器时调用
 	private void _onConnectedToServer()
 	{
-		Debug.Print($"本机（id={Multiplayer.GetUniqueId()}）已连接到服务器");
+		Debug.Print($"客户端（id={Multiplayer.GetUniqueId()}）已连接到服务器");
 		// 加载主场景                                                                                                               
 		GetTree().ChangeSceneToPacked(_mainScene);
 	}

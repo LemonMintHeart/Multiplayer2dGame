@@ -1,8 +1,2 @@
-# 让 Git 自动检测并处理文本文件
-* text=auto
-
-# 明确指定 Godot 相关的文本文件使用 LF 格式
-*.gd text eol=lf
-*.tscn text eol=lf
-*.tres text eol=lf
-*.txt text eol=lf
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
