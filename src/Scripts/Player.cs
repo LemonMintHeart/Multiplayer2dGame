@@ -5,25 +5,29 @@ namespace Multiplayer2DGame.Scripts;
 
 public partial class Player : CharacterBody2D
 {
-	public PlayerInputSynchronizerComponent InputSync { get; set; } // 玩家输入同步组件
+	[Export] public PlayerInputSynchronizerComponent InputSync { get; set; } // 玩家输入同步组件
+	[Export] private Node2D _weaponRoot;
 
 	public int InputMultiAuth { get; set; } // 输入权限
 
 	public override void _Ready()
 	{
-		// 初始化节点
-		InputSync = GetNode<PlayerInputSynchronizerComponent>("Components/PlayerInputSynchronizerComponent");
-
 		// 设置输入权限
 		InputSync.SetMultiplayerAuthority(InputMultiAuth);
-
-		// 设置是否运行PhysicsProcess方法，只有服务器才执行移动逻辑
-		SetPhysicsProcess(IsMultiplayerAuthority());
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Velocity = InputSync.Direction * 100;
-		MoveAndSlide();
+		// 服务器处理同步数据
+		if (IsMultiplayerAuthority()) {
+			// 玩家移动
+			Velocity = InputSync.MoveDirection * 100;
+			MoveAndSlide();
+		}
+		
+		// 所有对等端实时更新
+		// 武器瞄准
+		Vector2 aimPosition = _weaponRoot.GlobalPosition + InputSync.AimDirection;
+		_weaponRoot.LookAt(aimPosition);
 	}
 }

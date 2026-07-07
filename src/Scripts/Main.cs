@@ -8,14 +8,11 @@ public partial class Main : Node
 {
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("res://src/scenes/player.tscn");
 	
-	private MultiplayerSpawner _spawner;
+	[Export] private MultiplayerSpawner _spawner;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		// 初始化节点
-		_spawner = GetNode<MultiplayerSpawner>("MultiplayerSpawner");
-
 		// 为 MultiplayerSpawner 设置自定义生成函数
 		_spawner.SpawnFunction = Callable.From((Variant data) =>
 		{

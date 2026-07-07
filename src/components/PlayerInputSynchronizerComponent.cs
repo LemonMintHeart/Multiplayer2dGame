@@ -4,11 +4,15 @@ namespace Multiplayer2DGame.components;
 
 public partial class PlayerInputSynchronizerComponent : MultiplayerSynchronizer
 {
-	public Vector2 Direction { get; set; }
+	[Export] private Node2D _weaponRoot;
+	
+	public Vector2 MoveDirection { get; set; }
+	public Vector2 AimDirection { get; set; }
 
 	public override void _Ready()
 	{
-		Direction = Vector2.Zero;
+		MoveDirection = Vector2.Zero;
+		AimDirection = Vector2.Right;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,6 +26,7 @@ public partial class PlayerInputSynchronizerComponent : MultiplayerSynchronizer
 
 	private void _gatherInput()
 	{
-		Direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
+		MoveDirection = Input.GetVector("move_left", "move_right", "move_up", "move_down");
+		AimDirection = _weaponRoot.GlobalPosition.DirectionTo(_weaponRoot.GetGlobalMousePosition());
 	}
 }

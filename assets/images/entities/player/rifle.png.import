@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv8ifn1qxoajp"
-path="res://.godot/imported/player-medium.png-b5c4df33c6894eb96f1363ac219d6d1d.ctex"
+uid="uid://bg0u17w70jrea"
+path="res://.godot/imported/rifle.png-d8a8e5a2e58706b2509892c5416c9892.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/player/player-medium.png"
-dest_files=["res://.godot/imported/player-medium.png-b5c4df33c6894eb96f1363ac219d6d1d.ctex"]
+source_file="res://assets/images/entities/player/rifle.png"
+dest_files=["res://.godot/imported/rifle.png-d8a8e5a2e58706b2509892c5416c9892.ctex"]
 
 [params]
 

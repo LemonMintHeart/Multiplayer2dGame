@@ -9,16 +9,12 @@ public partial class MainMenu : Control
 
 	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("res://src/scenes/main.tscn");
 	
-	private Button _hostButton;
-	private Button _joinButton;
+	[Export] private Button _hostButton;
+	[Export] private Button _joinButton;
 	
 	// 初始化
 	public override void _Ready()
 	{
-		// 初始化节点
-		_hostButton = GetNode<Button>("HBoxContainer/HostButton");
-		_joinButton = GetNode<Button>("HBoxContainer/JoinButton");
-
 		// 连接信号
 		_hostButton.Pressed += _onHostPressed;
 		_joinButton.Pressed += _onJoinPressed;
