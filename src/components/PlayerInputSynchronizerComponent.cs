@@ -14,6 +14,7 @@ public partial class PlayerInputSynchronizerComponent : MultiplayerSynchronizer
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		// 判断当前对等端是否为多人游戏的权威端
 		if (IsMultiplayerAuthority()) {
 			_gatherInput();
 		}
