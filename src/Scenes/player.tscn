@@ -2,14 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://cov5hchi8bfkk" path="res://src/components/player_input_synchronizer_component.tscn" id="1_cusn3"]
 [ext_resource type="Script" uid="uid://duj2gh3kgq3cd" path="res://src/scripts/Player.cs" id="1_v4rts"]
+[ext_resource type="Texture2D" uid="uid://cv8ifn1qxoajp" path="res://assets/images/player/player-medium.png" id="3_hwyk6"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_v4rts"]
 properties/0/path = NodePath(".:global_position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hdp2u"]
-size = Vector2(18, 32)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_630vu"]
 radius = 9.0
@@ -27,8 +25,9 @@ root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_v4rts")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=476116708]
-texture = SubResource("PlaceholderTexture2D_hdp2u")
-offset = Vector2(0, -16)
+texture = ExtResource("3_hwyk6")
+centered = false
+offset = Vector2(-9, -26)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=917518008]
 position = Vector2(0, -9)
