@@ -13,11 +13,12 @@ properties/0/replication_mode = 1
 [sub_resource type="CircleShape2D" id="CircleShape2D_630vu"]
 radius = 9.0
 
-[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_weaponRoot")]
+[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_weaponRoot", "_fireRateTimer")]
 collision_layer = 0
 script = ExtResource("1_v4rts")
 InputSynchronizer = NodePath("Components/PlayerInputSynchronizerComponent")
 _weaponRoot = NodePath("WeaponRoot")
+_fireRateTimer = NodePath("Components/FireRateTimer")
 
 [node name="Components" type="Node" parent="." unique_id=1871664068]
 
@@ -27,6 +28,11 @@ _weaponRoot = NodePath("../../WeaponRoot")
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components" unique_id=1149182482]
 root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_v4rts")
+
+[node name="FireRateTimer" type="Timer" parent="Components" unique_id=1914613026]
+process_callback = 0
+wait_time = 0.25
+one_shot = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=476116708]
 texture = ExtResource("3_hwyk6")

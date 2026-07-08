@@ -14,11 +14,20 @@ properties/2/path = NodePath(".:rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 0
 
-[node name="Bullet" type="Node2D" unique_id=2005080368]
+[node name="Bullet" type="Node2D" unique_id=2005080368 node_paths=PackedStringArray("_lifeTimer")]
 script = ExtResource("1_a4mbi")
+_lifeTimer = NodePath("Components/LifeTimer")
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=921630815]
+[node name="Components" type="Node" parent="." unique_id=1884197657]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components" unique_id=921630815]
+root_path = NodePath("../..")
 replication_config = SubResource("SceneReplicationConfig_a4mbi")
+
+[node name="LifeTimer" type="Timer" parent="Components" unique_id=486677457]
+wait_time = 2.0
+one_shot = true
+autostart = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=185276910]
 texture = ExtResource("2_225pw")
