@@ -24,11 +24,19 @@ public partial class Bullet : Node2D
 		GlobalPosition += _direction * Speed * (float)delta;
 	}
 
+	// Life计时器结束后调用
 	private void OnLifeTimerTimeout()
 	{
 		QueueFree();
 	}
+
+	// 注册碰撞函数
+	public void RegisterCollision()
+	{
+		QueueFree();
+	}
 	
+	// 初始化子弹
 	public void Initialize(Vector2 direction)
 	{
 		_direction = direction;
