@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c377beggcljm8"]
 
 [ext_resource type="Script" uid="uid://vtru886w7y70" path="res://src/scripts/Main.cs" id="1_ygj5l"]
+[ext_resource type="PackedScene" uid="uid://5arje6x6p862" path="res://src/scenes/enemy.tscn" id="2_rr2wm"]
 
 [node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_spawner")]
 script = ExtResource("1_ygj5l")
@@ -9,3 +10,6 @@ _spawner = NodePath("MultiplayerSpawner")
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=889135955]
 _spawnable_scenes = PackedStringArray("uid://5o1sqv3stj82")
 spawn_path = NodePath("..")
+
+[node name="Enemy" parent="." unique_id=219337708 instance=ExtResource("2_rr2wm")]
+position = Vector2(326, 180)
