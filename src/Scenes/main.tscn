@@ -7,6 +7,5 @@ script = ExtResource("1_ygj5l")
 _spawner = NodePath("MultiplayerSpawner")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=889135955]
+_spawnable_scenes = PackedStringArray("uid://5o1sqv3stj82")
 spawn_path = NodePath("..")
-
-[node name="BulletContainer" type="Node" parent="." unique_id=203630360]

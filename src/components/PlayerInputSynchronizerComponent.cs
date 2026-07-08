@@ -8,6 +8,7 @@ public partial class PlayerInputSynchronizerComponent : MultiplayerSynchronizer
 	
 	public Vector2 MoveDirection { get; set; }
 	public Vector2 AimDirection { get; set; }
+	public bool IsAttackPressed { get; set; }
 
 	public override void _Ready()
 	{
@@ -28,5 +29,6 @@ public partial class PlayerInputSynchronizerComponent : MultiplayerSynchronizer
 	{
 		MoveDirection = Input.GetVector("move_left", "move_right", "move_up", "move_down");
 		AimDirection = _weaponRoot.GlobalPosition.DirectionTo(_weaponRoot.GetGlobalMousePosition());
+		IsAttackPressed = Input.IsActionPressed("attack");
 	}
 }

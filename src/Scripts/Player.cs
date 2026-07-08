@@ -10,25 +10,13 @@ public partial class Player : CharacterBody2D
 	[Export] private Node2D _weaponRoot;
 
 	private PackedScene _bulletScene = ResourceLoader.Load<PackedScene>("uid://5o1sqv3stj82");
-
-	private Node _bulletContainer;
 	
 	public int InputMultiAuthority { get; set; } // 输入权限
 
 	public override void _Ready()
 	{
-		// 初始化节点
-		_bulletContainer = GetTree().CurrentScene.GetNode<Node>("BulletContainer");
-		
 		// 设置输入权限
 		InputSynchronizer.SetMultiplayerAuthority(InputMultiAuthority);
-	}
-
-	public override void _Input(InputEvent @event)
-	{
-		if (@event.IsActionPressed("attack")) {
-			CreateBullet();
-		}
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -38,6 +26,10 @@ public partial class Player : CharacterBody2D
 			// 玩家移动
 			Velocity = InputSynchronizer.MoveDirection * 100;
 			MoveAndSlide();
+			// 玩家射击
+			if (InputSynchronizer.IsAttackPressed) {
+				CreateBullet();
+			}
 		}
 		
 		// 所有对等端实时更新
@@ -50,7 +42,7 @@ public partial class Player : CharacterBody2D
 	{
 		Bullet bullet = (Bullet)_bulletScene.Instantiate();
 		bullet.GlobalPosition = _weaponRoot.GlobalPosition;
-		_bulletContainer.AddChild(bullet);
 		bullet.Initialize(InputSynchronizer.AimDirection);
+		GetParent().AddChild(bullet,true); // 第二个参数为true：会为节点生成一个有效的节点名称
 	}
 }
