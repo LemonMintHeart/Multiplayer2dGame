@@ -1,10 +1,13 @@
-using Godot;
 using System.Diagnostics;
-using Multiplayer2DGame.scripts;
+using Godot;
+
+namespace Multiplayer2DGame.scripts;
 
 public partial class Enemy : CharacterBody2D
 {
     [Export] private Area2D _area2D;
+
+    private int _currentHealth = 5;
 
     public override void _Ready()
     {
@@ -17,10 +20,17 @@ public partial class Enemy : CharacterBody2D
 
     private void OnAreaEntered(Area2D otherArea2D)
     {
-        if (otherArea2D.Owner is Bullet) {
-            Bullet bullet = (Bullet)otherArea2D.Owner;
+        if (otherArea2D.Owner is Bullet bullet) {
             bullet.RegisterCollision();
-            Debug.Print($"碰撞到{bullet.Name}");
+            HandleHit();
+        }
+    }
+
+    private void HandleHit()
+    {
+        _currentHealth -= 1;
+        if (_currentHealth <= 0) {
+            QueueFree();
         }
     }
 }

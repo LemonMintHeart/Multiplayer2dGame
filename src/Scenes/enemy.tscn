@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://io7c2trnqkw3" path="res://src/scripts/Enemy.cs" id="1_43hrp"]
 [ext_resource type="Texture2D" uid="uid://dma8s47tmhb2c" path="res://assets/images/entities/enemy/enemy_medium.png" id="1_e1bd7"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_43hrp"]
+properties/0/path = NodePath(".:global_position")
+properties/0/spawn = true
+properties/0/replication_mode = 0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1bd7"]
 size = Vector2(16, 23)
 
@@ -14,6 +19,12 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_43hrp")
 _area2D = NodePath("Area2D")
+
+[node name="Components" type="Node" parent="." unique_id=541706546]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components" unique_id=556653473]
+root_path = NodePath("../..")
+replication_config = SubResource("SceneReplicationConfig_43hrp")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1026782513]
 collision_layer = 0
