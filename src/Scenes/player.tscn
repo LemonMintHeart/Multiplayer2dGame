@@ -13,10 +13,10 @@ properties/0/replication_mode = 1
 [sub_resource type="CircleShape2D" id="CircleShape2D_630vu"]
 radius = 9.0
 
-[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSync", "_weaponRoot")]
+[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_weaponRoot")]
 collision_layer = 0
 script = ExtResource("1_v4rts")
-InputSync = NodePath("Components/PlayerInputSynchronizerComponent")
+InputSynchronizer = NodePath("Components/PlayerInputSynchronizerComponent")
 _weaponRoot = NodePath("WeaponRoot")
 
 [node name="Components" type="Node" parent="." unique_id=1871664068]

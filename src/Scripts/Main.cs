@@ -6,9 +6,9 @@ namespace Multiplayer2DGame.Scripts;
 
 public partial class Main : Node
 {
-	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("res://src/scenes/player.tscn");
-	
 	[Export] private MultiplayerSpawner _spawner;
+	
+	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -25,17 +25,16 @@ public partial class Main : Node
 			// 实例化并命名节点
 			Player player = (Player)_playerScene.Instantiate();
 			player.Name = "player_" + peerId;
-			// GetNode<Node>("Players").AddChild(player);
 
 			// 将玩家节点的网络权威移交给该对等端
-			player.InputMultiAuth = peerId;
+			player.InputMultiAuthority = peerId;
 
 			// 返回 Variant
 			return player;
 		});
 		
 		// 向服务器远程调用 peerReady 方法
-		RpcId(1, MethodName.peerReady);
+		RpcId(1, MethodName.PeerReady);
 	}
 
 	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用
@@ -51,7 +50,7 @@ public partial class Main : Node
 	//			    = MultiplayerPeer.TransferModeEnum.Unreliable：不可靠传输：不保证到达，也不保证顺序
 	//			    = MultiplayerPeer.TransferModeEnum.UnreliableOrdered：不可靠但保序：保证先发送的包先被处理，但不保证所有包都到达
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-	public void peerReady()
+	private void PeerReady()
 	{
 		long sender_id = Multiplayer.GetRemoteSenderId();
 		Debug.Print($"对等端 {sender_id} 已准备");

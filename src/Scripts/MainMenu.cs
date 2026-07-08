@@ -5,29 +5,29 @@ namespace Multiplayer2DGame.scripts;
 
 public partial class MainMenu : Control
 {
-	private const int PORT = 3000;
-
-	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("res://src/scenes/main.tscn");
-	
 	[Export] private Button _hostButton;
 	[Export] private Button _joinButton;
+	
+	private const int Port = 3000;
+
+	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("uid://c377beggcljm8");
 	
 	// 初始化
 	public override void _Ready()
 	{
 		// 连接信号
-		_hostButton.Pressed += _onHostPressed;
-		_joinButton.Pressed += _onJoinPressed;
-		Multiplayer.ConnectedToServer += _onConnectedToServer;
+		_hostButton.Pressed += OnHostPressed;
+		_joinButton.Pressed += OnJoinPressed;
+		Multiplayer.ConnectedToServer += OnConnectedToServer;
 	}
 
 	// 当按下主机按钮时调用
-	private void _onHostPressed()
+	private void OnHostPressed()
 	{
 		// 创建ENetMultiplayerPeer实例
 		ENetMultiplayerPeer serverPeer = new ENetMultiplayerPeer();
 		// 设置服务器监听端口，等待客户端连接
-		serverPeer.CreateServer(PORT);
+		serverPeer.CreateServer(Port);
 		// 将网络对等端设为服务器，开启网络服务
 		Multiplayer.MultiplayerPeer = serverPeer;
 		// 加载主场景
@@ -35,18 +35,18 @@ public partial class MainMenu : Control
 	}
 	
 	// 当按下加入按钮时调用
-	private void _onJoinPressed()
+	private void OnJoinPressed()
 	{
 		// 创建ENetMultiplayerPeer实例
 		ENetMultiplayerPeer clientPeer = new ENetMultiplayerPeer();
 		// 设置服务器监听端口，连接到服务端
-		clientPeer.CreateClient("127.0.0.1", PORT);
+		clientPeer.CreateClient("127.0.0.1", Port);
 		// 将网络对等端设为客户端，开启网络服务
 		Multiplayer.MultiplayerPeer = clientPeer;
 	}
 	
 	// 当客户端连接到服务器时调用
-	private void _onConnectedToServer()
+	private void OnConnectedToServer()
 	{
 		Debug.Print($"客户端（id={Multiplayer.GetUniqueId()}）已连接到服务器");
 		// 加载主场景                                                                                                               

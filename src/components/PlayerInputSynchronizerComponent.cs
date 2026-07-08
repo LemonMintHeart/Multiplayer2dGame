@@ -20,11 +20,11 @@ public partial class PlayerInputSynchronizerComponent : MultiplayerSynchronizer
 	{
 		// 判断当前对等端是否为多人游戏的权威端
 		if (IsMultiplayerAuthority()) {
-			_gatherInput();
+			GatherInput();
 		}
 	}
 
-	private void _gatherInput()
+	private void GatherInput()
 	{
 		MoveDirection = Input.GetVector("move_left", "move_right", "move_up", "move_down");
 		AimDirection = _weaponRoot.GlobalPosition.DirectionTo(_weaponRoot.GetGlobalMousePosition());
