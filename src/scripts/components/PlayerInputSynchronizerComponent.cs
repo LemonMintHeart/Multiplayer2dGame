@@ -1,14 +1,14 @@
 using Godot;
 
-namespace Multiplayer2DGame.components;
+namespace Multiplayer2DGame.scripts.components;
 
 public partial class PlayerInputSynchronizerComponent : MultiplayerSynchronizer
 {
 	[Export] private Node2D _weaponRoot;
 	
-	public Vector2 MoveDirection { get; set; }
-	public Vector2 AimDirection { get; set; }
-	public bool IsAttackPressed { get; set; }
+	public Vector2 MoveDirection { get; private set; }
+	public Vector2 AimDirection { get; private set; }
+	public bool IsAttackPressed { get; private set; }
 
 	public override void _Ready()
 	{

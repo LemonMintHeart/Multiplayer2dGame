@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://rwvusv81yx3c"]
+
+[ext_resource type="Script" uid="uid://djt4v7um26bu4" path="res://src/scripts/managers/EnemyManager.cs" id="1_gegpo"]
+
+[node name="EnemyManager" type="Node" unique_id=1129145138 node_paths=PackedStringArray("_spawnIntervalTimer")]
+script = ExtResource("1_gegpo")
+_spawnIntervalTimer = NodePath("Components/SpawnIntervalTimer")
+
+[node name="Components" type="Node" parent="." unique_id=764161412]
+
+[node name="SpawnIntervalTimer" type="Timer" parent="Components" unique_id=1473670377]
+autostart = true

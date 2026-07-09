@@ -1,7 +1,6 @@
-using System.Diagnostics;
 using Godot;
 
-namespace Multiplayer2DGame.scripts;
+namespace Multiplayer2DGame.scripts.entities;
 
 public partial class Enemy : CharacterBody2D
 {

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://m3ndd2v02wry"]
 
-[ext_resource type="PackedScene" uid="uid://cov5hchi8bfkk" path="res://src/components/player_input_synchronizer_component.tscn" id="1_cusn3"]
-[ext_resource type="Script" uid="uid://duj2gh3kgq3cd" path="res://src/scripts/Player.cs" id="1_v4rts"]
+[ext_resource type="PackedScene" uid="uid://cov5hchi8bfkk" path="res://src/scenes/player_input_synchronizer_component.tscn" id="1_cusn3"]
+[ext_resource type="Script" uid="uid://duj2gh3kgq3cd" path="res://src/scripts/entities/Player.cs" id="1_v4rts"]
 [ext_resource type="Texture2D" uid="uid://cv8ifn1qxoajp" path="res://assets/images/entities/player/player-medium.png" id="3_hwyk6"]
 [ext_resource type="Texture2D" uid="uid://bg0u17w70jrea" path="res://assets/images/entities/player/rifle.png" id="4_l2v1k"]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://5o1sqv3stj82"]
 
-[ext_resource type="Script" uid="uid://djnvbvsvtmkmx" path="res://src/scripts/Bullet.cs" id="1_a4mbi"]
+[ext_resource type="Script" uid="uid://djnvbvsvtmkmx" path="res://src/scripts/entities/Bullet.cs" id="1_a4mbi"]
 [ext_resource type="Texture2D" uid="uid://26s153x8e6f3" path="res://assets/images/gameObject/bullet/bullet.png" id="2_225pw"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_a4mbi"]

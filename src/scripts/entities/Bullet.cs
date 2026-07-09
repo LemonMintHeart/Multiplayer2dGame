@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Multiplayer2DGame.scripts;
+namespace Multiplayer2DGame.scripts.entities;
 
 public partial class Bullet : Node2D
 {

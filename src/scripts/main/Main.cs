@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using Godot;
 using Godot.Collections;
-using Multiplayer2DGame.scripts;
+using Multiplayer2DGame.scripts.entities;
 
-namespace Multiplayer2DGame.Scripts;
+namespace Multiplayer2DGame.scripts.main;
 
 public partial class Main : Node
 {
@@ -11,7 +11,6 @@ public partial class Main : Node
 	[Export] private Marker2D _playerSpawnPosition;
 	
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
-	private PackedScene _enemyScene = ResourceLoader.Load<PackedScene>("uid://5arje6x6p862");
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -39,16 +38,6 @@ public partial class Main : Node
 		
 		// 向服务器远程调用 peerReady 方法
 		RpcId(1, MethodName.PeerReady);
-
-		if (IsMultiplayerAuthority()) {
-			for (int i = 100; i <= 500; i += 50) {
-				Vector2 pos = new Vector2(i, 180);
-				Enemy enemy = _enemyScene.Instantiate<Enemy>();
-				enemy.GlobalPosition = pos;
-				AddChild(enemy, true);
-			}
-
-		}
 	}
 
 	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用

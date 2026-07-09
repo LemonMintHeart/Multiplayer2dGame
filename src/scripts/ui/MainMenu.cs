@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Godot;
 
-namespace Multiplayer2DGame.scripts;
+namespace Multiplayer2DGame.scripts.ui;
 
 public partial class MainMenu : Control
 {

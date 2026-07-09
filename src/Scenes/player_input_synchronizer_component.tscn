@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cov5hchi8bfkk"]
 
-[ext_resource type="Script" uid="uid://daaswt1wq0pyr" path="res://src/components/PlayerInputSynchronizerComponent.cs" id="1_8vs32"]
+[ext_resource type="Script" uid="uid://daaswt1wq0pyr" path="res://src/scripts/components/PlayerInputSynchronizerComponent.cs" id="1_8vs32"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_sp36u"]
 properties/0/path = NodePath(".:MoveDirection")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://5arje6x6p862"]
 
-[ext_resource type="Script" uid="uid://io7c2trnqkw3" path="res://src/scripts/Enemy.cs" id="1_43hrp"]
+[ext_resource type="Script" uid="uid://io7c2trnqkw3" path="res://src/scripts/entities/Enemy.cs" id="1_43hrp"]
 [ext_resource type="Texture2D" uid="uid://dma8s47tmhb2c" path="res://assets/images/entities/enemy/enemy_medium.png" id="1_e1bd7"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_43hrp"]

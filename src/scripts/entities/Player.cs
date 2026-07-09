@@ -1,8 +1,7 @@
 using Godot;
-using Multiplayer2DGame.components;
-using Multiplayer2DGame.scripts;
+using Multiplayer2DGame.scripts.components;
 
-namespace Multiplayer2DGame.Scripts;
+namespace Multiplayer2DGame.scripts.entities;
 
 public partial class Player : CharacterBody2D
 {
