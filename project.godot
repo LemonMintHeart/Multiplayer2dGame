@@ -67,9 +67,9 @@ attack={
 
 [layer_names]
 
-2d_physics/layer_1="玩家"
-2d_physics/layer_2="子弹"
-2d_physics/layer_3="玩家+子弹"
+2d_physics/layer_1="环境"
+2d_physics/layer_2="玩家"
+2d_physics/layer_3="子弹"
 2d_physics/layer_4="敌人"
 
 [physics]

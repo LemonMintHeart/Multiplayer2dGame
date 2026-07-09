@@ -8,6 +8,7 @@ namespace Multiplayer2DGame.Scripts;
 public partial class Main : Node
 {
 	[Export] private MultiplayerSpawner _spawner;
+	[Export] private Marker2D _playerSpawnPosition;
 	
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
 	private PackedScene _enemyScene = ResourceLoader.Load<PackedScene>("uid://5arje6x6p862");
@@ -24,9 +25,10 @@ public partial class Main : Node
 			// 通过索引器 ["peer_id"] 取出对应值，并强制转换为 int 类型
 			int peerId = (int)dict["peer_id"];
 
-			// 实例化并命名节点
+			// 实例化节点
 			Player player = (Player)_playerScene.Instantiate();
 			player.Name = "player_" + peerId;
+			player.GlobalPosition = _playerSpawnPosition.GlobalPosition;
 
 			// 将玩家节点的网络权威移交给该对等端
 			player.InputMultiAuthority = peerId;

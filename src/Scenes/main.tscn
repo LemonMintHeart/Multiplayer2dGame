@@ -1,11 +1,73 @@
 [gd_scene format=3 uid="uid://c377beggcljm8"]
 
 [ext_resource type="Script" uid="uid://vtru886w7y70" path="res://src/scripts/Main.cs" id="1_ygj5l"]
+[ext_resource type="Texture2D" uid="uid://dmuvvm2f2l2xc" path="res://assets/images/environment/arena.png" id="2_rr2wm"]
 
-[node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_spawner")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32aa5"]
+size = Vector2(32, 314)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5dlwx"]
+size = Vector2(32, 314)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o81g6"]
+size = Vector2(450, 32)
+
+[node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_spawner", "_playerSpawnPosition")]
 script = ExtResource("1_ygj5l")
 _spawner = NodePath("MultiplayerSpawner")
+_playerSpawnPosition = NodePath("PlayerSpawnPosition")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=889135955]
 _spawnable_scenes = PackedStringArray("uid://5o1sqv3stj82", "uid://5arje6x6p862")
 spawn_path = NodePath("..")
+
+[node name="PlayerSpawnPosition" type="Marker2D" parent="." unique_id=1967769786]
+position = Vector2(320, 185)
+metadata/_edit_lock_ = true
+
+[node name="Arena" type="Sprite2D" parent="." unique_id=1991542992]
+position = Vector2(320, 185)
+texture = ExtResource("2_rr2wm")
+metadata/_edit_lock_ = true
+
+[node name="StaticBodies" type="Node2D" parent="." unique_id=2054676430]
+position = Vector2(320, 180)
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D1" type="StaticBody2D" parent="StaticBodies" unique_id=841682923]
+position = Vector2(-241, 5)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBodies/StaticBody2D1" unique_id=400652603]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_32aa5")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBodies" unique_id=645282155]
+position = Vector2(241, 5)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBodies/StaticBody2D2" unique_id=1919050905]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_5dlwx")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="StaticBodies" unique_id=47145184]
+position = Vector2(0, -141)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBodies/StaticBody2D3" unique_id=1885455421]
+shape = SubResource("RectangleShape2D_o81g6")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="StaticBodies" unique_id=1236734722]
+position = Vector2(0, 141)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBodies/StaticBody2D4" unique_id=340220444]
+shape = SubResource("RectangleShape2D_o81g6")
+metadata/_edit_lock_ = true
