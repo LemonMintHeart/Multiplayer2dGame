@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://djt4v7um26bu4" path="res://src/scripts/managers/EnemyManager.cs" id="1_gegpo"]
 
-[node name="EnemyManager" type="Node" unique_id=1129145138 node_paths=PackedStringArray("_spawnIntervalTimer")]
+[node name="EnemyManager" type="Node" unique_id=1129145138 node_paths=PackedStringArray("_spawnIntervalTimer", "_roundTimer")]
 script = ExtResource("1_gegpo")
 _spawnIntervalTimer = NodePath("Components/SpawnIntervalTimer")
+_roundTimer = NodePath("Components/RoundTimer")
 
 [node name="Components" type="Node" parent="." unique_id=764161412]
 
 [node name="SpawnIntervalTimer" type="Timer" parent="Components" unique_id=1473670377]
-autostart = true
+one_shot = true
+
+[node name="RoundTimer" type="Timer" parent="Components" unique_id=446593523]
+one_shot = true

@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using Godot;
-using Godot.Collections;
 using Multiplayer2DGame.scripts.entities;
 
 namespace Multiplayer2DGame.scripts.main;
@@ -20,7 +19,7 @@ public partial class Main : Node
 		{
 			// 解析字典
 			// 将 Variant 显式转换为 Godot Dictionary 类型
-			Dictionary dict = data.As<Dictionary>();
+			Godot.Collections.Dictionary dict = data.As<Godot.Collections.Dictionary>();
 			// 通过索引器 ["peer_id"] 取出对应值，并强制转换为 int 类型
 			int peerId = (int)dict["peer_id"];
 
@@ -57,6 +56,6 @@ public partial class Main : Node
 	{
 		long sender_id = Multiplayer.GetRemoteSenderId();
 		Debug.Print($"对等端 {sender_id} 已准备");
-		_spawner.Spawn(new Dictionary { ["peer_id"] = sender_id });
+		_spawner.Spawn(new Godot.Collections.Dictionary { ["peer_id"] = sender_id });
 	}
 }

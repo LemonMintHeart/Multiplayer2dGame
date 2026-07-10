@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Godot;
 
 namespace Multiplayer2DGame.scripts.entities;
@@ -26,6 +25,14 @@ public partial class Enemy : CharacterBody2D
     {
         Velocity = GlobalPosition.DirectionTo(_targetPosition) * 50;
         MoveAndSlide();
+    }
+    
+    private void HandleHit()
+    {
+        _currentHealth -= 1;
+        if (_currentHealth <= 0) {
+            QueueFree();
+        }
     }
 
     private void OnTargetAcquisitionTimerTimeout()
@@ -67,14 +74,6 @@ public partial class Enemy : CharacterBody2D
         if (otherArea2D.Owner is Bullet bullet) {
             bullet.RegisterCollision();
             HandleHit();
-        }
-    }
-
-    private void HandleHit()
-    {
-        _currentHealth -= 1;
-        if (_currentHealth <= 0) {
-            QueueFree();
         }
     }
 }

@@ -23,6 +23,13 @@ public partial class Bullet : Node2D
 	{
 		GlobalPosition += _direction * Speed * (float)delta;
 	}
+	
+	// 初始化子弹
+	public void Initialize(Vector2 direction)
+	{
+		_direction = direction;
+		Rotation = direction.Angle();
+	}
 
 	// Life计时器结束后调用
 	private void OnLifeTimerTimeout()
@@ -34,12 +41,5 @@ public partial class Bullet : Node2D
 	public void RegisterCollision()
 	{
 		QueueFree();
-	}
-	
-	// 初始化子弹
-	public void Initialize(Vector2 direction)
-	{
-		_direction = direction;
-		Rotation = direction.Angle();
 	}
 }

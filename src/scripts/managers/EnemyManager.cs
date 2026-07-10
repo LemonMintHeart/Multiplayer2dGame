@@ -1,4 +1,4 @@
-using System;
+using System.Diagnostics;
 using Godot;
 using Multiplayer2DGame.scripts.entities;
 
@@ -8,21 +8,44 @@ public partial class EnemyManager : Node
 {
     [Export] private Node _enemySpawnRoot;
     [Export] private Timer _spawnIntervalTimer;
+    [Export] private Timer _roundTimer;
     [Export] private ReferenceRect _spawnRect;
+
+    private const int BaseRoundTime = 10;
+    private const int RoundGrowth = 2;
+    private const float BaseEnemySpawnTime = 2;
+    private const float EnemySpawnTimeGrowth = 0.15f;
     
     private PackedScene _enemyScene = ResourceLoader.Load<PackedScene>("uid://5arje6x6p862");
+    
+    private int _roundCount = 1;
     
     public override void _Ready()
     {
         if (IsMultiplayerAuthority()) {
             _spawnIntervalTimer.Timeout += OnSpawnIntervalTimerTimeout;
+            _roundTimer.Timeout += OnRoundTimerTimeout;
+            
+            BeginRound();
         }
+    }
+    
+    private void BeginRound()
+    {
+        Debug.Print($"回合 {_roundCount} 开始");
+        
+        _roundTimer.WaitTime = BaseRoundTime + _roundCount * RoundGrowth;
+        _roundTimer.Start();
+        
+        _spawnIntervalTimer.WaitTime = BaseEnemySpawnTime - _roundCount * EnemySpawnTimeGrowth;
+        _spawnIntervalTimer.Start();
     }
 
     // SpawnInterval计时器计时结束时调用
     private void OnSpawnIntervalTimerTimeout()
     {
         SpawnEnemy();
+        _spawnIntervalTimer.Start();
     }
 
     // 生成敌人
@@ -41,5 +64,13 @@ public partial class EnemyManager : Node
         float y = rng.RandfRange(0, _spawnRect.Size.Y);
 
         return _spawnRect.GlobalPosition + new Vector2(x, y);
+    }
+
+    private void OnRoundTimerTimeout()
+    {
+        Debug.Print($"回合 {_roundCount} 结束");
+        _spawnIntervalTimer.Stop();
+        
+        _roundCount++;
     }
 }
