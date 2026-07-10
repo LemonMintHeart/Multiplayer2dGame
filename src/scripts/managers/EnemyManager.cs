@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using global::Multiplayer2DGame.scripts.global;
 using Godot;
 using Multiplayer2DGame.scripts.entities;
 
@@ -7,7 +8,7 @@ namespace Multiplayer2DGame.scripts.managers;
 public partial class EnemyManager : Node
 {
     private const int BaseRoundTime = 10;
-    private const int RoundGrowth = 2;
+    private const int RoundGrowth = 1;
     private const float BaseEnemySpawnTime = 2;
     private const float EnemySpawnTimeGrowth = 0.15f;
     
@@ -19,10 +20,12 @@ public partial class EnemyManager : Node
     private PackedScene _enemyScene = ResourceLoader.Load<PackedScene>("uid://5arje6x6p862");
     
     private int _roundCount = 1;
+    private int _spawnEnemyCount = 0;
     
     public override void _Ready()
     {
         if (IsMultiplayerAuthority()) {
+            GameEvents.Instance.EnemyDied += OnEnemyDied;
             _spawnIntervalTimer.Timeout += OnSpawnIntervalTimerTimeout;
             _roundTimer.Timeout += OnRoundTimerTimeout;
             
@@ -32,14 +35,26 @@ public partial class EnemyManager : Node
     
     private void BeginRound()
     {
-        Debug.Print($"回合 {_roundCount} 开始");
-        
-        _roundTimer.WaitTime = BaseRoundTime + _roundCount * RoundGrowth;
+        _roundTimer.WaitTime = BaseRoundTime + (_roundCount-1) * RoundGrowth;
         _roundTimer.Start();
         
-        _spawnIntervalTimer.WaitTime = BaseEnemySpawnTime - _roundCount * EnemySpawnTimeGrowth;
+        _spawnIntervalTimer.WaitTime = BaseEnemySpawnTime - (_roundCount-1) * EnemySpawnTimeGrowth;
         _spawnIntervalTimer.Start();
+        
+        Debug.Print($"回合 {_roundCount} 开始 [波次长度：{_roundTimer.WaitTime}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}]");
     }
+
+    private bool CheckRoundCompleted()
+    {
+        if (_roundTimer.IsStopped() && _spawnEnemyCount == 0) {
+            Debug.Print($"回合 {_roundCount} 结束");
+            _roundCount++;
+            return true;
+        }
+        return false;
+    }
+    
+    
 
     // SpawnInterval计时器计时结束时调用
     private void OnSpawnIntervalTimerTimeout()
@@ -54,6 +69,7 @@ public partial class EnemyManager : Node
         Enemy enemy = (Enemy)_enemyScene.Instantiate();
         enemy.GlobalPosition = GetRandomSpawnPosition();
         _enemySpawnRoot.AddChild(enemy, true);
+        _spawnEnemyCount++;
     }
     
     // 获取敌人生成位置
@@ -65,12 +81,25 @@ public partial class EnemyManager : Node
 
         return _spawnRect.GlobalPosition + new Vector2(x, y);
     }
+    
+    // 当敌人死亡时调用
+    private void OnEnemyDied()
+    {
+        _spawnEnemyCount--;
+        
+        if (CheckRoundCompleted()) {
+            BeginRound();
+        }
+    }
 
+    // 回合计时器计时结束时调用
     private void OnRoundTimerTimeout()
     {
-        Debug.Print($"回合 {_roundCount} 结束");
         _spawnIntervalTimer.Stop();
         
-        _roundCount++;
+        if (CheckRoundCompleted()) {
+            BeginRound();
+        }
     }
+    
 }

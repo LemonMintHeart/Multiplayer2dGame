@@ -1,3 +1,4 @@
+using global::Multiplayer2DGame.scripts.global;
 using Godot;
 using Multiplayer2DGame.scripts.components;
 
@@ -78,6 +79,7 @@ public partial class Enemy : CharacterBody2D
 
     private void OnDied()
     {
+        GameEvents.Instance.EmitEnemyDied();
         QueueFree();
     }
 }
