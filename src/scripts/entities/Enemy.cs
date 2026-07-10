@@ -1,14 +1,15 @@
 using Godot;
+using Multiplayer2DGame.scripts.components;
 
 namespace Multiplayer2DGame.scripts.entities;
 
 public partial class Enemy : CharacterBody2D
 {
+    [Export] private HealthComponent _healthComponent;
     [Export] private Timer _targetAcquisitionTimer;
     [Export] private Area2D _area2D;
 
     private Vector2 _targetPosition;
-    private int _currentHealth = 5;
 
     public override void _Ready()
     {
@@ -16,6 +17,7 @@ public partial class Enemy : CharacterBody2D
         if (IsMultiplayerAuthority()) {
             _area2D.AreaEntered += OnAreaEntered;
             _targetAcquisitionTimer.Timeout += OnTargetAcquisitionTimerTimeout;
+            _healthComponent.Died += OnDied;
         
             AcquireTarget();
         }
@@ -29,10 +31,7 @@ public partial class Enemy : CharacterBody2D
     
     private void HandleHit()
     {
-        _currentHealth -= 1;
-        if (_currentHealth <= 0) {
-            QueueFree();
-        }
+        _healthComponent.TakeDamage(1);
     }
 
     private void OnTargetAcquisitionTimerTimeout()
@@ -75,5 +74,10 @@ public partial class Enemy : CharacterBody2D
             bullet.RegisterCollision();
             HandleHit();
         }
+    }
+
+    private void OnDied()
+    {
+        QueueFree();
     }
 }

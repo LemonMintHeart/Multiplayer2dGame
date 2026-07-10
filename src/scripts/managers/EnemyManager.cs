@@ -6,15 +6,15 @@ namespace Multiplayer2DGame.scripts.managers;
 
 public partial class EnemyManager : Node
 {
-    [Export] private Node _enemySpawnRoot;
-    [Export] private Timer _spawnIntervalTimer;
-    [Export] private Timer _roundTimer;
-    [Export] private ReferenceRect _spawnRect;
-
     private const int BaseRoundTime = 10;
     private const int RoundGrowth = 2;
     private const float BaseEnemySpawnTime = 2;
     private const float EnemySpawnTimeGrowth = 0.15f;
+    
+    [Export] private Node _enemySpawnRoot;
+    [Export] private Timer _spawnIntervalTimer;
+    [Export] private Timer _roundTimer;
+    [Export] private ReferenceRect _spawnRect;
     
     private PackedScene _enemyScene = ResourceLoader.Load<PackedScene>("uid://5arje6x6p862");
     

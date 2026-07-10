@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c377beggcljm8"]
 
 [ext_resource type="Script" uid="uid://vtru886w7y70" path="res://src/scripts/main/Main.cs" id="1_ygj5l"]
-[ext_resource type="PackedScene" uid="uid://rwvusv81yx3c" path="res://src/enemy_manager.tscn" id="2_32aa5"]
+[ext_resource type="PackedScene" uid="uid://rwvusv81yx3c" path="res://src/scenes/enemy_manager.tscn" id="2_32aa5"]
 [ext_resource type="Texture2D" uid="uid://dmuvvm2f2l2xc" path="res://assets/images/environment/arena.png" id="2_rr2wm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32aa5"]

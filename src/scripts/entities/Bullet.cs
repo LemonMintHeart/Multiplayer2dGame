@@ -4,10 +4,10 @@ namespace Multiplayer2DGame.scripts.entities;
 
 public partial class Bullet : Node2D
 {
+	private const int Speed = 600;
+	
 	[Export] private Timer _lifeTimer;
 	
-	private const int Speed = 600;
-
 	private Vector2 _direction;
 	
 	// Called when the node enters the scene tree for the first time.

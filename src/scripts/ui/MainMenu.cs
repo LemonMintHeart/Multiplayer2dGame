@@ -5,10 +5,10 @@ namespace Multiplayer2DGame.scripts.ui;
 
 public partial class MainMenu : Control
 {
+	private const int Port = 3000;
+	
 	[Export] private Button _hostButton;
 	[Export] private Button _joinButton;
-	
-	private const int Port = 3000;
 
 	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("uid://c377beggcljm8");
 	

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://io7c2trnqkw3" path="res://src/scripts/entities/Enemy.cs" id="1_43hrp"]
 [ext_resource type="Texture2D" uid="uid://dma8s47tmhb2c" path="res://assets/images/entities/enemy/enemy_medium.png" id="1_e1bd7"]
+[ext_resource type="PackedScene" uid="uid://cbq8kpkddnpso" path="res://src/scenes/health_component.tscn" id="2_x0mr8"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_43hrp"]
 properties/0/path = NodePath(".:global_position")
@@ -14,14 +15,18 @@ size = Vector2(16, 23)
 [sub_resource type="CircleShape2D" id="CircleShape2D_e1bd7"]
 radius = 5.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_targetAcquisitionTimer", "_area2D")]
+[node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_healthComponent", "_targetAcquisitionTimer", "_area2D")]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_43hrp")
+_healthComponent = NodePath("Components/HealthComponent")
 _targetAcquisitionTimer = NodePath("Components/TargetAcquisitionTimer")
 _area2D = NodePath("Area2D")
 
 [node name="Components" type="Node" parent="." unique_id=541706546]
+
+[node name="HealthComponent" parent="Components" unique_id=1926369725 instance=ExtResource("2_x0mr8")]
+_maxHealth = 2
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components" unique_id=556653473]
 root_path = NodePath("../..")
