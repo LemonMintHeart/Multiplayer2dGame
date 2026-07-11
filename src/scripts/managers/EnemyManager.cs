@@ -20,7 +20,7 @@ public partial class EnemyManager : Node
     private PackedScene _enemyScene = ResourceLoader.Load<PackedScene>("uid://5arje6x6p862");
     
     private int _roundCount = 1;
-    private int _spawnEnemyCount = 0;
+    private int _spawnEnemyCount;
     
     public override void _Ready()
     {
