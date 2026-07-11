@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameEvents="*uid://du73ktlyyyu20"
+Background="*uid://b5a3clhyvlhct"
 
 [display]
 

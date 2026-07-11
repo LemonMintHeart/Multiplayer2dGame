@@ -41,7 +41,7 @@ public partial class EnemyManager : Node
         _spawnIntervalTimer.WaitTime = BaseEnemySpawnTime - (_roundCount-1) * EnemySpawnTimeGrowth;
         _spawnIntervalTimer.Start();
         
-        Debug.Print($"回合 {_roundCount} 开始 [波次长度：{_roundTimer.WaitTime}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}]");
+        Debug.Print($"回合 {_roundCount} 开始 [波次时长：{_roundTimer.WaitTime}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}]");
     }
 
     private bool CheckRoundCompleted()

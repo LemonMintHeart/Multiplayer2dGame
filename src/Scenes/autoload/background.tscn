@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b5a3clhyvlhct"]
+
+[ext_resource type="Shader" uid="uid://dw0u8e5t8agw0" path="res://src/shaders/background.gdshader" id="1_o88xu"]
+[ext_resource type="Texture2D" uid="uid://b2i2niuvudvbr" path="res://assets/images/environment/background.png" id="2_u4tr1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2gsxg"]
+shader = ExtResource("1_o88xu")
+
+[node name="Background" type="Sprite2D" unique_id=1582994449]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_2gsxg")
+position = Vector2(318, 160)
+rotation = -0.7853982
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_u4tr1")
+region_enabled = true
+region_rect = Rect2(0, 0, 2000, 2000)
