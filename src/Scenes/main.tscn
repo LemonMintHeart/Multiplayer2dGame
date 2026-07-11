@@ -21,14 +21,14 @@ _playerSpawnPosition = NodePath("PlayerSpawnPosition")
 [node name="Managers" type="Node" parent="." unique_id=67114727]
 
 [node name="EnemyManager" parent="Managers" unique_id=1129145138 node_paths=PackedStringArray("_enemySpawnRoot", "_spawnRect") instance=ExtResource("2_32aa5")]
-_enemySpawnRoot = NodePath("../..")
+_enemySpawnRoot = NodePath("../../YSortRoot")
 _spawnRect = NodePath("../../SpawnRect")
 
 [node name="Components" type="Node" parent="." unique_id=976840215]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Components" unique_id=889135955]
 _spawnable_scenes = PackedStringArray("uid://5o1sqv3stj82", "uid://5arje6x6p862")
-spawn_path = NodePath("../..")
+spawn_path = NodePath("../../YSortRoot")
 
 [node name="SpawnRect" type="ReferenceRect" parent="." unique_id=1057650064]
 custom_minimum_size = Vector2(414, 216)
@@ -43,13 +43,17 @@ offset_right = 0.27996826
 offset_bottom = -0.08001709
 mouse_filter = 2
 
+[node name="Arena" type="Sprite2D" parent="." unique_id=1991542992]
+position = Vector2(320, 185)
+texture = ExtResource("2_rr2wm")
+metadata/_edit_lock_ = true
+
 [node name="PlayerSpawnPosition" type="Marker2D" parent="." unique_id=1967769786]
 position = Vector2(320, 185)
 metadata/_edit_lock_ = true
 
-[node name="Arena" type="Sprite2D" parent="." unique_id=1991542992]
-position = Vector2(320, 185)
-texture = ExtResource("2_rr2wm")
+[node name="YSortRoot" type="Node2D" parent="." unique_id=1558684636]
+y_sort_enabled = true
 metadata/_edit_lock_ = true
 
 [node name="StaticBodies" type="Node2D" parent="." unique_id=2054676430]
