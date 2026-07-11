@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Godot;
 using Multiplayer2DGame.scripts.components;
 
@@ -6,6 +7,7 @@ namespace Multiplayer2DGame.scripts.entities;
 public partial class Player : CharacterBody2D
 {
 	[Export] public PlayerInputSynchronizerComponent InputSynchronizer { get; set; } // 玩家输入同步组件
+	[Export] private HealthComponent _healthComponent;
 	[Export] private Node2D _weaponRoot;
 	[Export] private Timer _fireRateTimer;
 
@@ -17,6 +19,10 @@ public partial class Player : CharacterBody2D
 	{
 		// 设置输入权限
 		InputSynchronizer.SetMultiplayerAuthority(InputMultiAuthority);
+
+		if (IsMultiplayerAuthority()) {
+			_healthComponent.Died += OnDied;
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -47,5 +53,10 @@ public partial class Player : CharacterBody2D
 		bullet.Initialize(InputSynchronizer.AimDirection);
 		GetParent().AddChild(bullet,true); // 第二个参数为true：会为节点生成一个有效的节点名称
 		_fireRateTimer.Start();
+	}
+
+	private void OnDied()
+	{
+		Debug.Print("玩家死亡");
 	}
 }

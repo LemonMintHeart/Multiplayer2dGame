@@ -36,6 +36,7 @@ one_shot = true
 autostart = true
 
 [node name="HitBoxComponent" parent="." unique_id=421397226 instance=ExtResource("2_mnfp2")]
+collision_layer = 4
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="HitBoxComponent" unique_id=1752140166]
 rotation = 1.5707964

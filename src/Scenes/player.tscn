@@ -2,26 +2,35 @@
 
 [ext_resource type="PackedScene" uid="uid://cov5hchi8bfkk" path="res://src/scenes/player_input_synchronizer_component.tscn" id="1_cusn3"]
 [ext_resource type="Script" uid="uid://duj2gh3kgq3cd" path="res://src/scripts/entities/Player.cs" id="1_v4rts"]
+[ext_resource type="PackedScene" uid="uid://cbq8kpkddnpso" path="res://src/scenes/health_component.tscn" id="2_0qy4j"]
 [ext_resource type="Texture2D" uid="uid://cv8ifn1qxoajp" path="res://assets/images/entities/player/player-medium.png" id="3_hwyk6"]
 [ext_resource type="Texture2D" uid="uid://bg0u17w70jrea" path="res://assets/images/entities/player/rifle.png" id="4_l2v1k"]
+[ext_resource type="PackedScene" uid="uid://bl7tgbs7eta5y" path="res://src/scenes/hurt_box_component.tscn" id="6_8v6aa"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_v4rts"]
 properties/0/path = NodePath(".:global_position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_4pcbe"]
+radius = 5.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_630vu"]
 radius = 7.0
 
-[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_weaponRoot", "_fireRateTimer") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_healthComponent", "_weaponRoot", "_fireRateTimer") groups=["Player"]]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_v4rts")
 InputSynchronizer = NodePath("Components/PlayerInputSynchronizerComponent")
+_healthComponent = NodePath("Components/HealthComponent")
 _weaponRoot = NodePath("WeaponRoot")
 _fireRateTimer = NodePath("Components/FireRateTimer")
 
 [node name="Components" type="Node" parent="." unique_id=1871664068]
+
+[node name="HealthComponent" parent="Components" unique_id=1926369725 instance=ExtResource("2_0qy4j")]
+_maxHealth = 5
 
 [node name="PlayerInputSynchronizerComponent" parent="Components" unique_id=1204757671 node_paths=PackedStringArray("_weaponRoot") instance=ExtResource("1_cusn3")]
 _weaponRoot = NodePath("../../WeaponRoot")
@@ -49,7 +58,14 @@ rotation = -0.0014068746
 texture = ExtResource("4_l2v1k")
 offset = Vector2(7, 0)
 
+[node name="HurtBoxComponent" parent="." unique_id=1221046782 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("6_8v6aa")]
+position = Vector2(0, -10)
+collision_mask = 8
+_healthComponent = NodePath("../Components/HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=2108341535]
+shape = SubResource("CircleShape2D_4pcbe")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=917518008]
-visible = false
-position = Vector2(0, -9)
+position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_630vu")
