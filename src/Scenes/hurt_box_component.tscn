@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bl7tgbs7eta5y"]
+
+[ext_resource type="Script" uid="uid://be5y2e668cyya" path="res://src/scripts/components/HurtBoxComponent.cs" id="1_pdebu"]
+
+[node name="HurtBoxComponent" type="Area2D" unique_id=1221046782]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_pdebu")

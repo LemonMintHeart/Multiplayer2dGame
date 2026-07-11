@@ -1,5 +1,5 @@
 using System.Diagnostics;
-using global::Multiplayer2DGame.scripts.global;
+using Multiplayer2DGame.scripts.global;
 using Godot;
 using Multiplayer2DGame.scripts.entities;
 

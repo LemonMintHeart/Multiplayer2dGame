@@ -3,25 +3,25 @@
 [ext_resource type="Script" uid="uid://io7c2trnqkw3" path="res://src/scripts/entities/Enemy.cs" id="1_43hrp"]
 [ext_resource type="Texture2D" uid="uid://dma8s47tmhb2c" path="res://assets/images/entities/enemy/enemy_medium.png" id="1_e1bd7"]
 [ext_resource type="PackedScene" uid="uid://cbq8kpkddnpso" path="res://src/scenes/health_component.tscn" id="2_x0mr8"]
+[ext_resource type="PackedScene" uid="uid://bl7tgbs7eta5y" path="res://src/scenes/hurt_box_component.tscn" id="3_qedtn"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_43hrp"]
 properties/0/path = NodePath(".:global_position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1bd7"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uaspr"]
 size = Vector2(16, 23)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e1bd7"]
 radius = 5.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_healthComponent", "_targetAcquisitionTimer", "_area2D")]
+[node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_healthComponent", "_targetAcquisitionTimer")]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_43hrp")
 _healthComponent = NodePath("Components/HealthComponent")
 _targetAcquisitionTimer = NodePath("Components/TargetAcquisitionTimer")
-_area2D = NodePath("Area2D")
 
 [node name="Components" type="Node" parent="." unique_id=541706546]
 
@@ -36,13 +36,12 @@ replication_config = SubResource("SceneReplicationConfig_43hrp")
 wait_time = 0.2
 autostart = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1026782513]
-collision_layer = 0
-collision_mask = 4
+[node name="HurtBoxComponent" parent="." unique_id=1221046782 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("3_qedtn")]
+_healthComponent = NodePath("../Components/HealthComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=548110004]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=642723691]
 position = Vector2(0, -11.5)
-shape = SubResource("RectangleShape2D_e1bd7")
+shape = SubResource("RectangleShape2D_uaspr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1302885535]
 texture = ExtResource("1_e1bd7")

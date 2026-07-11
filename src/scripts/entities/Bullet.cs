@@ -1,4 +1,5 @@
 using Godot;
+using Multiplayer2DGame.scripts.components;
 
 namespace Multiplayer2DGame.scripts.entities;
 
@@ -7,6 +8,7 @@ public partial class Bullet : Node2D
 	private const int Speed = 600;
 	
 	[Export] private Timer _lifeTimer;
+	[Export] private HitBoxComponent _hitBoxComponent;
 	
 	private Vector2 _direction;
 	
@@ -16,6 +18,7 @@ public partial class Bullet : Node2D
 		// 只有服务器端才连接计时器信号，接收信号后同步到客户端销毁子弹
 		if (IsMultiplayerAuthority()) {
 			_lifeTimer.Timeout += OnLifeTimerTimeout;
+			_hitBoxComponent.HitHurtBox += OnHitHurtBox;
 		}
 	}
 
@@ -37,8 +40,14 @@ public partial class Bullet : Node2D
 		QueueFree();
 	}
 
+	// 击中受击框组件时调用
+	private void OnHitHurtBox(HurtBoxComponent hurtBoxComponent)
+	{
+		RegisterCollision();
+	}
+
 	// 注册碰撞函数
-	public void RegisterCollision()
+	private void RegisterCollision()
 	{
 		QueueFree();
 	}
