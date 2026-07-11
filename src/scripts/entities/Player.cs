@@ -8,6 +8,7 @@ public partial class Player : CharacterBody2D
 {
 	[Export] public PlayerInputSynchronizerComponent InputSynchronizer { get; set; } // 玩家输入同步组件
 	[Export] private HealthComponent _healthComponent;
+	[Export] private Node2D _visuals;
 	[Export] private Node2D _weaponRoot;
 	[Export] private Timer _fireRateTimer;
 
@@ -39,8 +40,16 @@ public partial class Player : CharacterBody2D
 		}
 		
 		// 所有对等端实时更新
+		UpdateAimPosition();
+	}
+
+	// 更新瞄准位置
+	private void UpdateAimPosition()
+	{
 		// 武器瞄准
-		Vector2 aimPosition = _weaponRoot.GlobalPosition + InputSynchronizer.AimDirection;
+		Vector2 aimDirection = InputSynchronizer.AimDirection;
+		Vector2 aimPosition = _weaponRoot.GlobalPosition + aimDirection;
+		_visuals.Scale = aimDirection.X > 0 ? new Vector2(1, 1) : new Vector2(-1, 1);
 		_weaponRoot.LookAt(aimPosition);
 	}
 

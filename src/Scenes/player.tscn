@@ -18,13 +18,14 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_630vu"]
 radius = 7.0
 
-[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_healthComponent", "_weaponRoot", "_fireRateTimer") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_healthComponent", "_visuals", "_weaponRoot", "_fireRateTimer") groups=["Player"]]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_v4rts")
 InputSynchronizer = NodePath("Components/PlayerInputSynchronizerComponent")
 _healthComponent = NodePath("Components/HealthComponent")
-_weaponRoot = NodePath("WeaponRoot")
+_visuals = NodePath("Visuals")
+_weaponRoot = NodePath("Visuals/WeaponRoot")
 _fireRateTimer = NodePath("Components/FireRateTimer")
 
 [node name="Components" type="Node" parent="." unique_id=1871664068]
@@ -33,7 +34,7 @@ _fireRateTimer = NodePath("Components/FireRateTimer")
 _maxHealth = 5
 
 [node name="PlayerInputSynchronizerComponent" parent="Components" unique_id=1204757671 node_paths=PackedStringArray("_weaponRoot") instance=ExtResource("1_cusn3")]
-_weaponRoot = NodePath("../../WeaponRoot")
+_weaponRoot = NodePath("../../Visuals/WeaponRoot")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components" unique_id=1149182482]
 root_path = NodePath("../..")
@@ -44,16 +45,18 @@ process_callback = 0
 wait_time = 0.25
 one_shot = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=476116708]
+[node name="Visuals" type="Node2D" parent="." unique_id=1053679844]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=476116708]
 texture = ExtResource("3_hwyk6")
 centered = false
-offset = Vector2(-9, -26)
+offset = Vector2(-8, -26)
 
-[node name="WeaponRoot" type="Node2D" parent="." unique_id=1325150114]
+[node name="WeaponRoot" type="Node2D" parent="Visuals" unique_id=1325150114]
 position = Vector2(0, -6)
 rotation = 6.995975e-05
 
-[node name="Sprite2D" type="Sprite2D" parent="WeaponRoot" unique_id=1749271157]
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/WeaponRoot" unique_id=1749271157]
 rotation = -0.0014068746
 texture = ExtResource("4_l2v1k")
 offset = Vector2(7, 0)
