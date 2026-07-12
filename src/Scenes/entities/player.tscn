@@ -80,7 +80,7 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_630vu"]
 radius = 7.0
 
-[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_healthComponent", "_animationPlayer", "_visuals", "_weaponRoot", "_fireRateTimer") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_healthComponent", "_animationPlayer", "_visuals", "_weaponRoot", "_fireRateTimer", "_barrelPosition") groups=["Player"]]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_lvvd8")
@@ -90,6 +90,7 @@ _animationPlayer = NodePath("AnimationPlayer")
 _visuals = NodePath("Visuals")
 _weaponRoot = NodePath("Visuals/WeaponRoot")
 _fireRateTimer = NodePath("Components/FireRateTimer")
+_barrelPosition = NodePath("Visuals/WeaponRoot/WeaponAnimationRoot/BarrelPosition")
 
 [node name="Components" type="Node" parent="." unique_id=1871664068]
 
@@ -129,6 +130,9 @@ position = Vector2(7, 0)
 rotation = -0.0014068746
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("5_qh5pu")
+
+[node name="BarrelPosition" type="Marker2D" parent="Visuals/WeaponRoot/WeaponAnimationRoot" unique_id=1357538005]
+position = Vector2(13, -2.5)
 
 [node name="HurtBoxComponent" parent="." unique_id=1221046782 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("6_ddkw8")]
 position = Vector2(0, -10)

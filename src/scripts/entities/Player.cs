@@ -12,8 +12,10 @@ public partial class Player : CharacterBody2D
 	[Export] private Node2D _visuals;
 	[Export] private Node2D _weaponRoot;
 	[Export] private Timer _fireRateTimer;
+	[Export] private Marker2D _barrelPosition;
 
 	private PackedScene _bulletScene = ResourceLoader.Load<PackedScene>("uid://5o1sqv3stj82");
+	private PackedScene _muzzleFlashScene = ResourceLoader.Load<PackedScene>("uid://beuujk5188e2g");
 	
 	public int InputMultiAuthority { get; set; } // 输入权限
 
@@ -63,12 +65,15 @@ public partial class Player : CharacterBody2D
 		
 		// 播放开火动画
 		Rpc(MethodName.PlayFireAnimation);
+		
+		// 播放枪口火焰特效
+		Rpc(MethodName.PlayMuzzleFlashEffect);
 	}
 
 	private void CreateBullet()
 	{
 		Bullet bullet = (Bullet)_bulletScene.Instantiate();
-		bullet.GlobalPosition = _weaponRoot.GlobalPosition;
+		bullet.GlobalPosition = _barrelPosition.GlobalPosition;
 		bullet.Initialize(InputSynchronizer.AimDirection);
 		GetParent().AddChild(bullet,true); // 第二个参数为true：会为节点生成一个有效的节点名称
 		_fireRateTimer.Start();
@@ -81,6 +86,15 @@ public partial class Player : CharacterBody2D
 			_animationPlayer.Stop();
 		}
 		_animationPlayer.Play("fire");
+	}
+
+	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
+	private void PlayMuzzleFlashEffect()
+	{
+		GpuParticles2D muzzleFlash = (GpuParticles2D)_muzzleFlashScene.Instantiate();
+		muzzleFlash.GlobalPosition = _barrelPosition.GlobalPosition;
+		muzzleFlash.Rotation = _barrelPosition.GlobalRotation;
+		GetParent().AddChild(muzzleFlash);
 	}
 
 	private void OnDied()
