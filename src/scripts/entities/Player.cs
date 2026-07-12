@@ -59,13 +59,24 @@ public partial class Player : CharacterBody2D
 		if (!_fireRateTimer.IsStopped()) return;
 		
 		// 创建子弹
+		CreateBullet();
+		
+		// 播放开火动画
+		Rpc(MethodName.PlayFireAnimation);
+	}
+
+	private void CreateBullet()
+	{
 		Bullet bullet = (Bullet)_bulletScene.Instantiate();
 		bullet.GlobalPosition = _weaponRoot.GlobalPosition;
 		bullet.Initialize(InputSynchronizer.AimDirection);
 		GetParent().AddChild(bullet,true); // 第二个参数为true：会为节点生成一个有效的节点名称
 		_fireRateTimer.Start();
-		
-		// 播放开火动画
+	}
+
+	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
+	private void PlayFireAnimation()
+	{
 		if (_animationPlayer.IsPlaying()) {
 			_animationPlayer.Stop();
 		}
