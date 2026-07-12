@@ -8,6 +8,7 @@ public partial class Player : CharacterBody2D
 {
 	[Export] public PlayerInputSynchronizerComponent InputSynchronizer { get; set; } // 玩家输入同步组件
 	[Export] private HealthComponent _healthComponent;
+	[Export] private AnimationPlayer _animationPlayer;
 	[Export] private Node2D _visuals;
 	[Export] private Node2D _weaponRoot;
 	[Export] private Timer _fireRateTimer;
@@ -35,7 +36,7 @@ public partial class Player : CharacterBody2D
 			MoveAndSlide();
 			// 玩家射击
 			if (InputSynchronizer.IsAttackPressed) {
-				TryCreateBullet();
+				TryFire();
 			}
 		}
 		
@@ -53,15 +54,22 @@ public partial class Player : CharacterBody2D
 		_weaponRoot.LookAt(aimPosition);
 	}
 
-	private void TryCreateBullet()
+	private void TryFire()
 	{
 		if (!_fireRateTimer.IsStopped()) return;
 		
+		// 创建子弹
 		Bullet bullet = (Bullet)_bulletScene.Instantiate();
 		bullet.GlobalPosition = _weaponRoot.GlobalPosition;
 		bullet.Initialize(InputSynchronizer.AimDirection);
 		GetParent().AddChild(bullet,true); // 第二个参数为true：会为节点生成一个有效的节点名称
 		_fireRateTimer.Start();
+		
+		// 播放开火动画
+		if (_animationPlayer.IsPlaying()) {
+			_animationPlayer.Stop();
+		}
+		_animationPlayer.Play("fire");
 	}
 
 	private void OnDied()
