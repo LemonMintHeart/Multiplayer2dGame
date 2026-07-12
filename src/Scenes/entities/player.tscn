@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://m3ndd2v02wry"]
 
-[ext_resource type="PackedScene" uid="uid://cov5hchi8bfkk" path="res://src/scenes/player_input_synchronizer_component.tscn" id="1_cusn3"]
-[ext_resource type="Script" uid="uid://duj2gh3kgq3cd" path="res://src/scripts/entities/Player.cs" id="1_v4rts"]
-[ext_resource type="PackedScene" uid="uid://cbq8kpkddnpso" path="res://src/scenes/health_component.tscn" id="2_0qy4j"]
-[ext_resource type="Texture2D" uid="uid://cv8ifn1qxoajp" path="res://assets/images/entities/player/player-medium.png" id="3_hwyk6"]
-[ext_resource type="Texture2D" uid="uid://bg0u17w70jrea" path="res://assets/images/entities/player/rifle.png" id="4_l2v1k"]
-[ext_resource type="PackedScene" uid="uid://bl7tgbs7eta5y" path="res://src/scenes/hurt_box_component.tscn" id="6_8v6aa"]
+[ext_resource type="Script" uid="uid://duj2gh3kgq3cd" path="res://src/scripts/entities/Player.cs" id="1_lvvd8"]
+[ext_resource type="PackedScene" uid="uid://cbq8kpkddnpso" path="res://src/scenes/components/health_component.tscn" id="2_7ucdj"]
+[ext_resource type="PackedScene" uid="uid://cov5hchi8bfkk" path="res://src/scenes/components/player_input_synchronizer_component.tscn" id="3_d2anq"]
+[ext_resource type="Texture2D" uid="uid://cv8ifn1qxoajp" path="res://assets/images/entities/player/player-medium.png" id="4_1hd0g"]
+[ext_resource type="Texture2D" uid="uid://bg0u17w70jrea" path="res://assets/images/entities/player/rifle.png" id="5_qh5pu"]
+[ext_resource type="PackedScene" uid="uid://bl7tgbs7eta5y" path="res://src/scenes/components/hurt_box_component.tscn" id="6_ddkw8"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_v4rts"]
 properties/0/path = NodePath(".:global_position")
@@ -83,7 +83,7 @@ radius = 7.0
 [node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "_healthComponent", "_animationPlayer", "_visuals", "_weaponRoot", "_fireRateTimer") groups=["Player"]]
 collision_layer = 0
 motion_mode = 1
-script = ExtResource("1_v4rts")
+script = ExtResource("1_lvvd8")
 InputSynchronizer = NodePath("Components/PlayerInputSynchronizerComponent")
 _healthComponent = NodePath("Components/HealthComponent")
 _animationPlayer = NodePath("AnimationPlayer")
@@ -93,10 +93,10 @@ _fireRateTimer = NodePath("Components/FireRateTimer")
 
 [node name="Components" type="Node" parent="." unique_id=1871664068]
 
-[node name="HealthComponent" parent="Components" unique_id=1926369725 instance=ExtResource("2_0qy4j")]
+[node name="HealthComponent" parent="Components" unique_id=1926369725 instance=ExtResource("2_7ucdj")]
 _maxHealth = 5
 
-[node name="PlayerInputSynchronizerComponent" parent="Components" unique_id=1204757671 node_paths=PackedStringArray("_weaponRoot") instance=ExtResource("1_cusn3")]
+[node name="PlayerInputSynchronizerComponent" parent="Components" unique_id=1204757671 node_paths=PackedStringArray("_weaponRoot") instance=ExtResource("3_d2anq")]
 _weaponRoot = NodePath("../../Visuals/WeaponRoot")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components" unique_id=1149182482]
@@ -114,7 +114,7 @@ libraries/ = SubResource("AnimationLibrary_4pcbe")
 [node name="Visuals" type="Node2D" parent="." unique_id=1053679844]
 
 [node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=476116708]
-texture = ExtResource("3_hwyk6")
+texture = ExtResource("4_1hd0g")
 centered = false
 offset = Vector2(-8, -26)
 
@@ -128,9 +128,9 @@ position = Vector2(7, 0)
 [node name="Sprite2D" type="Sprite2D" parent="Visuals/WeaponRoot/WeaponAnimationRoot" unique_id=1749271157]
 rotation = -0.0014068746
 scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("4_l2v1k")
+texture = ExtResource("5_qh5pu")
 
-[node name="HurtBoxComponent" parent="." unique_id=1221046782 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("6_8v6aa")]
+[node name="HurtBoxComponent" parent="." unique_id=1221046782 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("6_ddkw8")]
 position = Vector2(0, -10)
 collision_mask = 8
 _healthComponent = NodePath("../Components/HealthComponent")

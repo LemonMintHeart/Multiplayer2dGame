@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://5arje6x6p862"]
 
-[ext_resource type="Script" uid="uid://io7c2trnqkw3" path="res://src/scripts/entities/Enemy.cs" id="1_43hrp"]
-[ext_resource type="Texture2D" uid="uid://dma8s47tmhb2c" path="res://assets/images/entities/enemy/enemy_medium.png" id="1_e1bd7"]
-[ext_resource type="PackedScene" uid="uid://cbq8kpkddnpso" path="res://src/scenes/health_component.tscn" id="2_x0mr8"]
-[ext_resource type="PackedScene" uid="uid://bl7tgbs7eta5y" path="res://src/scenes/hurt_box_component.tscn" id="3_qedtn"]
-[ext_resource type="PackedScene" uid="uid://tyqfehtijpsp" path="res://src/scenes/hit_box_component.tscn" id="4_uaspr"]
+[ext_resource type="Script" uid="uid://io7c2trnqkw3" path="res://src/scripts/entities/Enemy.cs" id="1_ab5mc"]
+[ext_resource type="PackedScene" uid="uid://cbq8kpkddnpso" path="res://src/scenes/components/health_component.tscn" id="2_kfuw5"]
+[ext_resource type="Texture2D" uid="uid://dma8s47tmhb2c" path="res://assets/images/entities/enemy/enemy_medium.png" id="3_dkt1s"]
+[ext_resource type="PackedScene" uid="uid://tyqfehtijpsp" path="res://src/scenes/components/hit_box_component.tscn" id="4_pqhrd"]
+[ext_resource type="PackedScene" uid="uid://bl7tgbs7eta5y" path="res://src/scenes/components/hurt_box_component.tscn" id="5_xyh8c"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_43hrp"]
 properties/0/path = NodePath(".:global_position")
@@ -23,13 +23,13 @@ radius = 5.0
 [node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_healthComponent", "_targetAcquisitionTimer")]
 collision_layer = 0
 motion_mode = 1
-script = ExtResource("1_43hrp")
+script = ExtResource("1_ab5mc")
 _healthComponent = NodePath("Components/HealthComponent")
 _targetAcquisitionTimer = NodePath("Components/TargetAcquisitionTimer")
 
 [node name="Components" type="Node" parent="." unique_id=541706546]
 
-[node name="HealthComponent" parent="Components" unique_id=1926369725 instance=ExtResource("2_x0mr8")]
+[node name="HealthComponent" parent="Components" unique_id=1926369725 instance=ExtResource("2_kfuw5")]
 _maxHealth = 2
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components" unique_id=556653473]
@@ -41,18 +41,18 @@ wait_time = 0.2
 autostart = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1302885535]
-texture = ExtResource("1_e1bd7")
+texture = ExtResource("3_dkt1s")
 centered = false
 offset = Vector2(-8, -23)
 
-[node name="HitBoxComponent" parent="." unique_id=421397226 instance=ExtResource("4_uaspr")]
+[node name="HitBoxComponent" parent="." unique_id=421397226 instance=ExtResource("4_pqhrd")]
 position = Vector2(0, -10)
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent" unique_id=246793819]
 shape = SubResource("RectangleShape2D_k517k")
 
-[node name="HurtBoxComponent" parent="." unique_id=1221046782 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("3_qedtn")]
+[node name="HurtBoxComponent" parent="." unique_id=1221046782 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("5_xyh8c")]
 position = Vector2(0, -11.5)
 collision_mask = 4
 _healthComponent = NodePath("../Components/HealthComponent")
