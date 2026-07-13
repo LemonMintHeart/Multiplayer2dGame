@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://vtru886w7y70" path="res://src/scripts/main/Main.cs" id="1_ygj5l"]
 [ext_resource type="PackedScene" uid="uid://rwvusv81yx3c" path="res://src/scenes/managers/enemy_manager.tscn" id="2_32aa5"]
 [ext_resource type="Texture2D" uid="uid://dmuvvm2f2l2xc" path="res://assets/images/environment/arena.png" id="2_rr2wm"]
+[ext_resource type="PackedScene" uid="uid://bcml465adnfw4" path="res://src/scenes/ui/game_ui.tscn" id="3_fub2y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32aa5"]
 size = Vector2(32, 314)
@@ -27,8 +28,10 @@ _spawnRect = NodePath("../../SpawnRect")
 [node name="Components" type="Node" parent="." unique_id=976840215]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Components" unique_id=889135955]
-_spawnable_scenes = PackedStringArray("res://src/scenes/bullet.tscn", "res://src/scenes/enemy.tscn")
 spawn_path = NodePath("../../YSortRoot")
+
+[node name="GameUI" parent="." unique_id=294853529 node_paths=PackedStringArray("_enemyManager") instance=ExtResource("3_fub2y")]
+_enemyManager = NodePath("../Managers/EnemyManager")
 
 [node name="SpawnRect" type="ReferenceRect" parent="." unique_id=1057650064]
 custom_minimum_size = Vector2(414, 216)

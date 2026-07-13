@@ -12,6 +12,9 @@ public partial class EnemyManager : Node
     private const float BaseEnemySpawnTime = 2;
     private const float EnemySpawnTimeGrowth = 0.15f;
     
+    [Signal]
+    public delegate void RoundBeginEventHandler(int roundNumber);
+    
     [Export] private Node _enemySpawnRoot;
     [Export] private Timer _spawnIntervalTimer;
     [Export] private Timer _roundTimer;
@@ -40,7 +43,8 @@ public partial class EnemyManager : Node
         
         _spawnIntervalTimer.WaitTime = BaseEnemySpawnTime - (_roundCount-1) * EnemySpawnTimeGrowth;
         _spawnIntervalTimer.Start();
-        
+
+        EmitSignal(nameof(RoundBegin), _roundCount);
         Debug.Print($"回合 {_roundCount} 开始 [波次时长：{_roundTimer.WaitTime}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}]");
     }
 
@@ -100,6 +104,12 @@ public partial class EnemyManager : Node
         if (CheckRoundCompleted()) {
             BeginRound();
         }
+    }
+    
+    // 获取回合计时器的剩余事件
+    public double GetRoundTimerRemaining()
+    {
+        return _roundTimer.TimeLeft;
     }
     
 }

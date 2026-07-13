@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b3fev7vdur0bc"]
+
+[ext_resource type="FontFile" uid="uid://dq4yfy5x6p5dm" path="res://assets/fonts/HYPixel9pxJ-2.ttf" id="1_2dlla"]
+
+[resource]
+default_font = ExtResource("1_2dlla")
+default_font_size = 18
