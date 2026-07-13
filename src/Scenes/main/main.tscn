@@ -14,8 +14,9 @@ size = Vector2(32, 314)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o81g6"]
 size = Vector2(450, 32)
 
-[node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_spawner", "_playerSpawnPosition")]
+[node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_enemyManager", "_spawner", "_playerSpawnPosition")]
 script = ExtResource("1_ygj5l")
+_enemyManager = NodePath("Managers/EnemyManager")
 _spawner = NodePath("Components/MultiplayerSpawner")
 _playerSpawnPosition = NodePath("PlayerSpawnPosition")
 
@@ -28,6 +29,7 @@ _spawnRect = NodePath("../../SpawnRect")
 [node name="Components" type="Node" parent="." unique_id=976840215]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Components" unique_id=889135955]
+_spawnable_scenes = PackedStringArray("uid://5arje6x6p862", "uid://5o1sqv3stj82")
 spawn_path = NodePath("../../YSortRoot")
 
 [node name="GameUI" parent="." unique_id=294853529 node_paths=PackedStringArray("_enemyManager") instance=ExtResource("3_fub2y")]

@@ -1,11 +1,13 @@
 using System.Diagnostics;
 using Godot;
 using Multiplayer2DGame.scripts.entities;
+using Multiplayer2DGame.scripts.managers;
 
 namespace Multiplayer2DGame.scripts.main;
 
 public partial class Main : Node
 {
+	[Export] private EnemyManager _enemyManager;
 	[Export] private MultiplayerSpawner _spawner;
 	[Export] private Marker2D _playerSpawnPosition;
 	
@@ -56,6 +58,11 @@ public partial class Main : Node
 	{
 		long sender_id = Multiplayer.GetRemoteSenderId();
 		Debug.Print($"对等端 {sender_id} 已准备");
+		
+		// 实例化玩家
 		_spawner.Spawn(new Godot.Collections.Dictionary { ["peer_id"] = sender_id });
+		
+		// 同步回合状态
+		_enemyManager.PushRoundState((int)sender_id);
 	}
 }

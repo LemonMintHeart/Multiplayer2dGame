@@ -13,7 +13,7 @@ public partial class GameUI : CanvasLayer
 
     public override void _Ready()
     {
-        _enemyManager.RoundBegin += OnRoundBegin;
+        _enemyManager.RoundChanged += OnRoundBegin;
     }
 
     public override void _Process(double delta)

@@ -13,7 +13,7 @@ public partial class EnemyManager : Node
     private const float EnemySpawnTimeGrowth = 0.15f;
     
     [Signal]
-    public delegate void RoundBeginEventHandler(int roundNumber);
+    public delegate void RoundChangedEventHandler(int roundNumber);
     
     [Export] private Node _enemySpawnRoot;
     [Export] private Timer _spawnIntervalTimer;
@@ -21,10 +21,20 @@ public partial class EnemyManager : Node
     [Export] private ReferenceRect _spawnRect;
     
     private PackedScene _enemyScene = ResourceLoader.Load<PackedScene>("uid://5arje6x6p862");
-    
+
     private int _roundCount = 1;
     private int _spawnEnemyCount;
-    
+
+    private int RoundCount
+    {
+        get => _roundCount;
+        set
+        {
+            _roundCount = value;
+            EmitSignal(nameof(RoundChanged), _roundCount);
+        }
+    }
+
     public override void _Ready()
     {
         if (IsMultiplayerAuthority()) {
@@ -38,24 +48,55 @@ public partial class EnemyManager : Node
     
     private void BeginRound()
     {
-        _roundTimer.WaitTime = BaseRoundTime + (_roundCount-1) * RoundGrowth;
+        _roundTimer.WaitTime = BaseRoundTime + (RoundCount-1) * RoundGrowth;
         _roundTimer.Start();
         
-        _spawnIntervalTimer.WaitTime = BaseEnemySpawnTime - (_roundCount-1) * EnemySpawnTimeGrowth;
+        _spawnIntervalTimer.WaitTime = BaseEnemySpawnTime - (RoundCount-1) * EnemySpawnTimeGrowth;
         _spawnIntervalTimer.Start();
-
-        EmitSignal(nameof(RoundBegin), _roundCount);
-        Debug.Print($"回合 {_roundCount} 开始 [波次时长：{_roundTimer.WaitTime}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}]");
+        
+        PushRoundState();
+        Debug.Print($"回合 {RoundCount} 开始 [波次时长：{_roundTimer.WaitTime}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}]");
     }
 
     private bool CheckRoundCompleted()
     {
         if (_roundTimer.IsStopped() && _spawnEnemyCount == 0) {
-            Debug.Print($"回合 {_roundCount} 结束");
-            _roundCount++;
+            Debug.Print($"回合 {RoundCount} 结束");
+            RoundCount++;
             return true;
         }
         return false;
+    }
+    
+    public void PushRoundState(int toPeerId = -1)
+    {
+        if (!IsMultiplayerAuthority())
+            return;
+
+        var data = new Godot.Collections.Dictionary
+        {
+            ["round_timer_is_running"] = !_roundTimer.IsStopped(),
+            ["round_timer_time_left"] = _roundTimer.TimeLeft,
+            ["round_count"] = RoundCount
+        };
+
+        if (toPeerId > -1 && toPeerId != 1) { 
+            // 新玩家加入时，只为新玩家同步
+            RpcId(toPeerId, MethodName.ApplyRoundState, data);
+        } else { 
+            // 回合变化时，为所有玩家同步
+            Rpc(MethodName.ApplyRoundState, data);
+        }
+    }
+
+    [Rpc(CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void ApplyRoundState(Godot.Collections.Dictionary data)
+    {
+        // 从字典读取数据并应用
+        _roundTimer.WaitTime = (float)data["round_timer_time_left"];
+        if ((bool)data["round_timer_is_running"])
+            _roundTimer.Start();
+        RoundCount = (int)data["round_count"];
     }
     
     
