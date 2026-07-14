@@ -79,7 +79,8 @@ attack={
 2d_physics/layer_1="环境"
 2d_physics/layer_2="玩家"
 2d_physics/layer_3="子弹"
-2d_physics/layer_4="敌人"
+2d_physics/layer_4="敌人伤害盒"
+2d_physics/layer_5="敌人体积盒"
 
 [physics]
 

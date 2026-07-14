@@ -93,9 +93,16 @@ public partial class EnemyManager : Node
     private void ApplyRoundState(Godot.Collections.Dictionary data)
     {
         // 从字典读取数据并应用
-        _roundTimer.WaitTime = (float)data["round_timer_time_left"];
-        if ((bool)data["round_timer_is_running"])
+        float waitTime = (float)data["round_timer_time_left"];
+        if (waitTime > 0) {
+            _roundTimer.WaitTime = waitTime;
+        }
+
+        bool roundTimerIsRunning = (bool)data["round_timer_is_running"];
+        if (roundTimerIsRunning) {
             _roundTimer.Start();
+        }
+            
         RoundCount = (int)data["round_count"];
     }
     
