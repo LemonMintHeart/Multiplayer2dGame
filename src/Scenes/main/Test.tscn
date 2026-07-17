@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://3nsnx34o7tmj"]
+
+[ext_resource type="Script" uid="uid://b3mnfjuldlv68" path="res://src/scripts/main/Test.cs" id="1_l3jm0"]
+
+[node name="Test" type="Node" unique_id=594762853 node_paths=PackedStringArray("_ySortRoot", "_playerSpawnPosition", "_enemySpawnPosition")]
+script = ExtResource("1_l3jm0")
+_ySortRoot = NodePath("YSortRoot")
+_playerSpawnPosition = NodePath("PlayerSpawnPosition")
+_enemySpawnPosition = NodePath("EnemySpawnPosition")
+
+[node name="YSortRoot" type="Node2D" parent="." unique_id=1239788400]
+y_sort_enabled = true
+metadata/_edit_lock_ = true
+
+[node name="PlayerSpawnPosition" type="Marker2D" parent="." unique_id=1705414398]
+position = Vector2(100, 185)
+metadata/_edit_lock_ = true
+
+[node name="EnemySpawnPosition" type="Marker2D" parent="." unique_id=2074513196]
+position = Vector2(540, 185)
+metadata/_edit_lock_ = true

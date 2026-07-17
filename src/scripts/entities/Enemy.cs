@@ -1,8 +1,10 @@
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Multiplayer2DGame.scripts.global;
 using Godot;
 using Multiplayer2DGame.scripts.components;
 using Multiplayer2DGame.scripts.fsm;
+using Multiplayer2DGame.scripts.utils;
 
 namespace Multiplayer2DGame.scripts.entities;
 
@@ -11,26 +13,34 @@ public partial class Enemy : CharacterBody2D
     private enum EnemyState
     {
         Spawn,
-        Normal
+        Normal,
+        Charge,
+        Attack
     }
     
     [Export] private HealthComponent _healthComponent;
     [Export] private Timer _targetAcquisitionTimer;
+    [Export] private Timer _attackCooldownTimer;
+    [Export] private Timer _chargeTimer;
     [Export] private Node2D _visuals;
+    [Export] private CollisionShape2D _hitBoxCollisionShape;
     
     private CallableStateMachine<EnemyState> _stateMachine;
 
     private Vector2 _targetPosition;
+    private uint _defaultCollisionLayer;
+    private uint _defaultCollisionMask;
 
     public override void _Ready()
     {
         // 只有服务器端才处理碰撞逻辑，接收信号后同步到客户端
         if (IsMultiplayerAuthority()) {
-            _targetAcquisitionTimer.Timeout += OnTargetAcquisitionTimerTimeout;
             _healthComponent.Died += OnDied;
         }
         
         InitializeStateMachine();
+        _defaultCollisionLayer = CollisionLayer;
+        _defaultCollisionMask = CollisionMask;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -40,45 +50,122 @@ public partial class Enemy : CharacterBody2D
         if (IsMultiplayerAuthority()) {
             MoveAndSlide();
         }
+        
+        // Debug.Print($"当前状态:{_stateMachine.GetCurrentState()}, 敌人位置:{GlobalPosition.X}, 目标位置:{_targetPosition.X}");
     }
     
     #region 状态机
     // 初始化状态机
     private void InitializeStateMachine()
     {
+        // 实例化状态机
         _stateMachine = new CallableStateMachine<EnemyState>();
 		
         // 添加生成状态
-        _stateMachine.AddStates(EnemyState.Spawn, new Callable(this, nameof(ProcessSpawn)), new Callable(this, nameof(EnterSpawn)), new Callable());
+        _stateMachine.AddStates(EnemyState.Spawn, new Callable(this, nameof(ProcessSpawn)), new Callable(this, nameof(EnterSpawn)), new Callable(this, nameof(ExitSpawn)));
         // 添加普通状态
         _stateMachine.AddStates(EnemyState.Normal, new Callable(this, nameof(ProcessNormal)), new Callable(this, nameof(EnterNormal)), new Callable());
+        // 添加蓄力状态
+        _stateMachine.AddStates(EnemyState.Charge, new Callable(this, nameof(ProcessCharge)), new Callable(this, nameof(EnterCharge)), new Callable());
+        // 添加攻击状态
+        _stateMachine.AddStates(EnemyState.Attack, new Callable(this, nameof(ProcessAttack)), new Callable(this, nameof(EnterAttack)), new Callable(this, nameof(ExitAttack)));
         
+        // 注册普通=>蓄力条件
+        _stateMachine.AddTransition(EnemyState.Normal, EnemyState.Charge, new Callable(this, nameof(CanNormalToCharge)));
+        // 注册蓄力=>攻击条件
+        _stateMachine.AddTransition(EnemyState.Charge, EnemyState.Attack, new Callable(this, nameof(CanChargeToAttack)));
+        // 注册攻击=>普通条件
+        _stateMachine.AddTransition(EnemyState.Attack, EnemyState.Normal, new Callable(this, nameof(CanAttackToNormal)));
+        
+        // 设置初始条件
         _stateMachine.SetInitialState(EnemyState.Spawn);
     }
 
+    // 注册状态
     private async void EnterSpawn()
     {
+        _hitBoxCollisionShape.Disabled = true;
         await PlaySpawnAnimationAsync();
         _stateMachine.ChangeState(EnemyState.Normal);
     }
 
     private void ProcessSpawn() { }
 
+    private void ExitSpawn()
+    {
+        _hitBoxCollisionShape.Disabled = false;
+    }
+
     private void EnterNormal()
     {
         if (IsMultiplayerAuthority()) {
             AcquireTarget();
+            _targetAcquisitionTimer.Start();
         }
     }
 
     private void ProcessNormal()
     {
         if (IsMultiplayerAuthority()) {
-            Velocity = GlobalPosition.DirectionTo(_targetPosition) * 50;    
+            Velocity = GlobalPosition.DirectionTo(_targetPosition) * 50;
+            if (_targetAcquisitionTimer.IsStopped()) {
+                AcquireTarget();
+                _targetAcquisitionTimer.Start();
+            }
+            _stateMachine.ChangeState(EnemyState.Charge);
         }
         
         Flip();
     }
+    
+    private void EnterCharge()
+    {
+        if (IsMultiplayerAuthority()) {
+            AcquireTarget();
+            _chargeTimer.Start();
+        }
+    }
+
+    private void ProcessCharge()
+    {
+        if (IsMultiplayerAuthority()) {
+            Velocity = Velocity.Lerp(Vector2.Zero, 1.0f - Mathf.Exp(-15f * (float)GetProcessDeltaTime()));
+            _stateMachine.ChangeState(EnemyState.Attack);
+        }
+    }
+    
+    private void EnterAttack()
+    {
+        if (IsMultiplayerAuthority()) {
+            CollisionLayer = 0;
+            CollisionMask = 1 << 0;
+            Velocity = GlobalPosition.DirectionTo(_targetPosition) * 300;
+        }
+    }
+
+    private void ProcessAttack()
+    {
+        if (IsMultiplayerAuthority()) {
+            Velocity = Velocity.Lerp(Vector2.Zero, 1.0f - Mathf.Exp(-4f * (float)GetProcessDeltaTime()));
+            _stateMachine.ChangeState(EnemyState.Normal);
+        }
+    }
+
+    private void ExitAttack()
+    {
+        if (IsMultiplayerAuthority()) {
+            CollisionLayer = _defaultCollisionLayer;
+            CollisionMask = _defaultCollisionMask;
+            _attackCooldownTimer.Start();
+        }
+    }
+    
+    // 注册条件
+    private bool CanNormalToCharge() => _attackCooldownTimer.IsStopped() && GlobalPosition.DistanceTo(_targetPosition) <= 150;
+
+    private bool CanChargeToAttack() => _chargeTimer.IsStopped();
+
+    private bool CanAttackToNormal() => Velocity.Length() <= 25;
     #endregion
     
     // 播放生成动画
@@ -98,12 +185,6 @@ public partial class Enemy : CharacterBody2D
     private void Flip()
     {
         _visuals.Scale = _targetPosition.X > GlobalPosition.X ? new Vector2(1, 1) : new Vector2(-1, 1);
-    }
-    
-    // TargetAcquisitionTimer计时器计时结束后调用
-    private void OnTargetAcquisitionTimerTimeout()
-    {
-        AcquireTarget();
     }
 
     // 查询目标位置
