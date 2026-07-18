@@ -1,10 +1,8 @@
-using System.Diagnostics;
 using System.Threading.Tasks;
 using Multiplayer2DGame.scripts.global;
 using Godot;
 using Multiplayer2DGame.scripts.components;
 using Multiplayer2DGame.scripts.fsm;
-using Multiplayer2DGame.scripts.utils;
 
 namespace Multiplayer2DGame.scripts.entities;
 
@@ -24,10 +22,12 @@ public partial class Enemy : CharacterBody2D
     [Export] private Timer _chargeTimer;
     [Export] private Node2D _visuals;
     [Export] private CollisionShape2D _hitBoxCollisionShape;
+    [Export] private Sprite2D _attackAlertSprite;
     
     private CallableStateMachine<EnemyState> _stateMachine;
 
     private Vector2 _targetPosition;
+    private Tween _attackAlertTween;
     private uint _defaultCollisionLayer;
     private uint _defaultCollisionMask;
 
@@ -41,6 +41,7 @@ public partial class Enemy : CharacterBody2D
         InitializeStateMachine();
         _defaultCollisionLayer = CollisionLayer;
         _defaultCollisionMask = CollisionMask;
+        _attackAlertSprite.Scale = Vector2.Zero;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -66,7 +67,7 @@ public partial class Enemy : CharacterBody2D
         // 添加普通状态
         _stateMachine.AddStates(EnemyState.Normal, new Callable(this, nameof(ProcessNormal)), new Callable(this, nameof(EnterNormal)), new Callable());
         // 添加蓄力状态
-        _stateMachine.AddStates(EnemyState.Charge, new Callable(this, nameof(ProcessCharge)), new Callable(this, nameof(EnterCharge)), new Callable());
+        _stateMachine.AddStates(EnemyState.Charge, new Callable(this, nameof(ProcessCharge)), new Callable(this, nameof(EnterCharge)), new Callable(this, nameof(ExitCharge)));
         // 添加攻击状态
         _stateMachine.AddStates(EnemyState.Attack, new Callable(this, nameof(ProcessAttack)), new Callable(this, nameof(EnterAttack)), new Callable(this, nameof(ExitAttack)));
         
@@ -124,6 +125,15 @@ public partial class Enemy : CharacterBody2D
             AcquireTarget();
             _chargeTimer.Start();
         }
+        
+        // 显示攻击预警
+        if (_attackAlertTween != null && _attackAlertTween.IsValid()) {
+            _attackAlertTween.Kill();
+        }
+        _attackAlertTween = CreateTween();
+        _attackAlertTween.TweenProperty(_attackAlertSprite, "scale", Vector2.One, 0.2f)
+            .SetEase(Tween.EaseType.Out)
+            .SetTrans(Tween.TransitionType.Back);
     }
 
     private void ProcessCharge()
@@ -132,6 +142,18 @@ public partial class Enemy : CharacterBody2D
             Velocity = Velocity.Lerp(Vector2.Zero, 1.0f - Mathf.Exp(-15f * (float)GetProcessDeltaTime()));
             _stateMachine.ChangeState(EnemyState.Attack);
         }
+    }
+
+    private void ExitCharge()
+    {
+        // 关闭攻击预警
+        if (_attackAlertTween != null && _attackAlertTween.IsValid()) {
+            _attackAlertTween.Kill();
+        }
+        _attackAlertTween = CreateTween();
+        _attackAlertTween.TweenProperty(_attackAlertSprite, "scale", Vector2.Zero, 0.2f)
+            .SetEase(Tween.EaseType.In)
+            .SetTrans(Tween.TransitionType.Back);
     }
     
     private void EnterAttack()

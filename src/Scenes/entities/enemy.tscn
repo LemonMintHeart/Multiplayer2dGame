@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://io7c2trnqkw3" path="res://src/scripts/entities/Enemy.cs" id="1_ab5mc"]
 [ext_resource type="PackedScene" uid="uid://cbq8kpkddnpso" path="res://src/scenes/components/health_component.tscn" id="2_kfuw5"]
 [ext_resource type="Texture2D" uid="uid://dma8s47tmhb2c" path="res://assets/images/entities/enemy/enemy_medium.png" id="3_dkt1s"]
+[ext_resource type="Texture2D" uid="uid://ojlgdhfd7ipc" path="res://assets/images/entities/enemy/attack_alert.png" id="4_kfuw5"]
 [ext_resource type="PackedScene" uid="uid://tyqfehtijpsp" path="res://src/scenes/components/hit_box_component.tscn" id="4_pqhrd"]
 [ext_resource type="PackedScene" uid="uid://bl7tgbs7eta5y" path="res://src/scenes/components/hurt_box_component.tscn" id="5_xyh8c"]
 
@@ -23,7 +24,7 @@ size = Vector2(16, 23)
 [sub_resource type="CircleShape2D" id="CircleShape2D_e1bd7"]
 radius = 5.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_healthComponent", "_targetAcquisitionTimer", "_attackCooldownTimer", "_chargeTimer", "_visuals", "_hitBoxCollisionShape")]
+[node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_healthComponent", "_targetAcquisitionTimer", "_attackCooldownTimer", "_chargeTimer", "_visuals", "_hitBoxCollisionShape", "_attackAlertSprite")]
 collision_layer = 16
 collision_mask = 17
 motion_mode = 1
@@ -34,6 +35,7 @@ _attackCooldownTimer = NodePath("Components/AttackCooldownTimer")
 _chargeTimer = NodePath("Components/ChargeTimer")
 _visuals = NodePath("Visuals")
 _hitBoxCollisionShape = NodePath("HitBoxComponent/HitBoxCollisionShape")
+_attackAlertSprite = NodePath("Visuals/AttackAlertSprite")
 
 [node name="Components" type="Node" parent="." unique_id=541706546]
 
@@ -59,10 +61,14 @@ one_shot = true
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1079996994]
 
-[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=1302885535]
+[node name="EnemyBodySprite" type="Sprite2D" parent="Visuals" unique_id=1302885535]
 texture = ExtResource("3_dkt1s")
 centered = false
 offset = Vector2(-8, -23)
+
+[node name="AttackAlertSprite" type="Sprite2D" parent="Visuals" unique_id=680431861]
+position = Vector2(0, -30)
+texture = ExtResource("4_kfuw5")
 
 [node name="HitBoxComponent" parent="." unique_id=421397226 instance=ExtResource("4_pqhrd")]
 position = Vector2(0, -10)
