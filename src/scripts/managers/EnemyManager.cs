@@ -14,6 +14,9 @@ public partial class EnemyManager : Node
     
     [Signal]
     public delegate void RoundChangedEventHandler(int roundNumber);
+
+    [Signal]
+    public delegate void RoundCompletedEventHandler();
     
     [Export] private Node _enemySpawnRoot;
     [Export] private Timer _spawnIntervalTimer;
@@ -62,6 +65,7 @@ public partial class EnemyManager : Node
     {
         if (_roundTimer.IsStopped() && _spawnEnemyCount == 0) {
             Debug.Print($"回合 {RoundCount} 结束");
+            EmitSignal(nameof(RoundCompleted));
             RoundCount++;
             return true;
         }

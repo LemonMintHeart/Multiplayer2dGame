@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Godot;
+using Godot.Collections;
 using Multiplayer2DGame.scripts.entities;
 using Multiplayer2DGame.scripts.managers;
 
@@ -12,6 +13,8 @@ public partial class Main : Node
 	[Export] private Marker2D _playerSpawnPosition;
 	
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
+
+	private Array<int> _diedPeerIds = new Array<int>();
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -21,9 +24,9 @@ public partial class Main : Node
 		{
 			// 解析字典
 			// 将 Variant 显式转换为 Godot Dictionary 类型
-			Godot.Collections.Dictionary dict = data.As<Godot.Collections.Dictionary>();
-			// 通过索引器 ["peer_id"] 取出对应值，并强制转换为 int 类型
-			int peerId = (int)dict["peer_id"];
+			Dictionary dict = data.As<Dictionary>();
+			// 通过索引器 ["peerId"] 取出对应值，并强制转换为 int 类型
+			int peerId = (int)dict["peerId"];
 
 			// 实例化节点
 			Player player = (Player)_playerScene.Instantiate();
@@ -33,12 +36,18 @@ public partial class Main : Node
 			// 将玩家节点的网络权威移交给该对等端
 			player.InputMultiAuthority = peerId;
 
+			if (IsMultiplayerAuthority()) {
+				player.PlayerDied += () => OnPlayerDied(peerId);
+			}
+
 			// 返回 Variant
 			return player;
 		});
 		
 		// 向服务器远程调用 peerReady 方法
 		RpcId(1, MethodName.PeerReady);
+
+		_enemyManager.RoundCompleted += OnRoundCompleted;
 	}
 
 	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用
@@ -56,13 +65,31 @@ public partial class Main : Node
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
 	private void PeerReady()
 	{
-		long sender_id = Multiplayer.GetRemoteSenderId();
-		Debug.Print($"对等端 {sender_id} 已准备");
+		long senderId = Multiplayer.GetRemoteSenderId();
+		Debug.Print($"对等端 {senderId} 已准备");
 		
 		// 实例化玩家
-		_spawner.Spawn(new Godot.Collections.Dictionary { ["peer_id"] = sender_id });
+		_spawner.Spawn(new Dictionary { ["peerId"] = senderId });
 		
 		// 同步回合状态
-		_enemyManager.PushRoundState((int)sender_id);
+		_enemyManager.PushRoundState((int)senderId);
+	}
+
+	private void RespawnDeadPeers()
+	{
+		foreach (int peerId in _diedPeerIds) {
+			_spawner.Spawn(new Dictionary { ["peerId"] = peerId });
+		}
+		_diedPeerIds.Clear();
+	}
+
+	private void OnPlayerDied(int peerId)
+	{
+		_diedPeerIds.Add(peerId);
+	}
+
+	private void OnRoundCompleted()
+	{
+		RespawnDeadPeers();
 	}
 }

@@ -6,6 +6,9 @@ namespace Multiplayer2DGame.scripts.entities;
 
 public partial class Player : CharacterBody2D
 {
+	[Signal]
+	public delegate void PlayerDiedEventHandler();
+	
 	[Export] public PlayerInputSynchronizerComponent InputSynchronizer { get; set; } // 玩家输入同步组件
 	[Export] private HealthComponent _healthComponent;
 	[Export] private AnimationPlayer _animationPlayer;
@@ -99,6 +102,11 @@ public partial class Player : CharacterBody2D
 
 	private void OnDied()
 	{
-		Debug.Print("玩家死亡");
+		EmitSignal(nameof(PlayerDied));
+
+		Visible = false;
+		SetProcess(false);
+
+		CallDeferred(Node.MethodName.QueueFree);
 	}
 }

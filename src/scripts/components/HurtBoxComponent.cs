@@ -13,11 +13,16 @@ public partial class HurtBoxComponent : Area2D
         }
     }
 
+    private void HandleHurt(HitBoxComponent hitBoxComponent)
+    {
+        hitBoxComponent.RegisterHitHurtBox(this);
+        _healthComponent.TakeDamage(hitBoxComponent.HitDamage);
+    }
+
     private void OnAreaEntered(Area2D otherArea)
     {
         if (otherArea is not HitBoxComponent hitBoxComponent) return;
-        
-        hitBoxComponent.RegisterHitHurtBox(this);
-        _healthComponent.TakeDamage(hitBoxComponent.HitDamage);
+
+        CallDeferred(nameof(HandleHurt), hitBoxComponent);
     }
 }
