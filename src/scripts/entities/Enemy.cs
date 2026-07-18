@@ -2,20 +2,13 @@ using System.Threading.Tasks;
 using Multiplayer2DGame.scripts.global;
 using Godot;
 using Multiplayer2DGame.scripts.components;
+using Multiplayer2DGame.scripts.enums;
 using Multiplayer2DGame.scripts.fsm;
 
 namespace Multiplayer2DGame.scripts.entities;
 
 public partial class Enemy : CharacterBody2D
 {
-    private enum EnemyState
-    {
-        Spawn,
-        Normal,
-        Charge,
-        Attack
-    }
-    
     [Export] private HealthComponent _healthComponent;
     [Export] private Timer _targetAcquisitionTimer;
     [Export] private Timer _attackCooldownTimer;
@@ -23,22 +16,42 @@ public partial class Enemy : CharacterBody2D
     [Export] private Node2D _visuals;
     [Export] private CollisionShape2D _hitBoxCollisionShape;
     [Export] private Sprite2D _attackAlertSprite;
+
+    public EnemyState CurrentState
+    {
+        get => _stateMachine.GetCurrentState();
+        set => _stateMachine.ChangeState(value);
+    }
     
     private CallableStateMachine<EnemyState> _stateMachine;
-
     private Vector2 _targetPosition;
     private Tween _attackAlertTween;
     private uint _defaultCollisionLayer;
     private uint _defaultCollisionMask;
+
+    // 在场景刚被实例化，没有添加到场景树之前调用，用于初始化状态机
+    // public override void _Notification(int what)
+    // {
+    //     if (what == NotificationSceneInstantiated) {
+    //         InitializeStateMachine();
+    //     }
+    //     
+    //     base._Notification(what);
+    // }
+
+    public override void _EnterTree()
+    {
+        InitializeStateMachine();
+    }
 
     public override void _Ready()
     {
         // 只有服务器端才处理碰撞逻辑，接收信号后同步到客户端
         if (IsMultiplayerAuthority()) {
             _healthComponent.Died += OnDied;
+            _stateMachine.SetInitialState(EnemyState.Spawn);
         }
         
-        InitializeStateMachine();
         _defaultCollisionLayer = CollisionLayer;
         _defaultCollisionMask = CollisionMask;
         _attackAlertSprite.Scale = Vector2.Zero;
@@ -77,9 +90,6 @@ public partial class Enemy : CharacterBody2D
         _stateMachine.AddTransition(EnemyState.Charge, EnemyState.Attack, new Callable(this, nameof(CanChargeToAttack)));
         // 注册攻击=>普通条件
         _stateMachine.AddTransition(EnemyState.Attack, EnemyState.Normal, new Callable(this, nameof(CanAttackToNormal)));
-        
-        // 设置初始条件
-        _stateMachine.SetInitialState(EnemyState.Spawn);
     }
 
     // 注册状态
