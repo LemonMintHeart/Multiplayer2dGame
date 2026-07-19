@@ -49,6 +49,14 @@ public partial class EnemyManager : Node
         }
     }
     
+    // 场景销毁时取消订阅，避免旧的 EnemyManager 还接收信号
+    public override void _ExitTree()
+    {
+        if (GameEvents.Instance != null) {
+            GameEvents.Instance.EnemyDied -= OnEnemyDied;
+        }
+    }
+    
     private void BeginRound()
     {
         _roundTimer.WaitTime = BaseRoundTime + (RoundCount-1) * RoundGrowth;

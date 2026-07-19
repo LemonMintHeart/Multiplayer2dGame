@@ -13,12 +13,16 @@ public partial class Main : Node
 	[Export] private Marker2D _playerSpawnPosition;
 	
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
+	private PackedScene _mainMenuScene = ResourceLoader.Load<PackedScene>("uid://b5ttth2y22gm");
 
 	private Array<int> _diedPeerIds = new Array<int>();
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_enemyManager.RoundCompleted += OnRoundCompleted;
+		Multiplayer.ServerDisconnected += OnServerDisconnected;
+		
 		// 为 MultiplayerSpawner 设置自定义生成函数
 		_spawner.SpawnFunction = Callable.From((Variant data) =>
 		{
@@ -46,8 +50,6 @@ public partial class Main : Node
 		
 		// 向服务器远程调用 peerReady 方法
 		RpcId(1, MethodName.PeerReady);
-
-		_enemyManager.RoundCompleted += OnRoundCompleted;
 	}
 
 	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用
@@ -83,13 +85,52 @@ public partial class Main : Node
 		_diedPeerIds.Clear();
 	}
 
+	private bool CheckGameOver()
+	{
+		if (_diedPeerIds == null) {
+			return false;
+		}
+		
+		Array<int> allPeers = new Array<int>(Multiplayer.GetPeers());
+		allPeers.Add(Multiplayer.GetUniqueId());
+
+		foreach (int peerId in allPeers) {
+			if (!_diedPeerIds.Contains(peerId)) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	private void EndGame()
+	{
+		// 关闭服务器
+		Multiplayer.MultiplayerPeer.Close();
+		Multiplayer.MultiplayerPeer = null;
+		// 加载主菜单场景
+		GetTree().ChangeSceneToPacked(_mainMenuScene);
+		
+		Debug.Print("游戏结束");
+	}
+
 	private void OnPlayerDied(int peerId)
 	{
 		_diedPeerIds.Add(peerId);
+
+		if (CheckGameOver()) {
+			Rpc(MethodName.EndGame);
+		}
 	}
 
 	private void OnRoundCompleted()
 	{
 		RespawnDeadPeers();
+	}
+	
+	private void OnServerDisconnected()
+	{
+		EndGame();
 	}
 }
