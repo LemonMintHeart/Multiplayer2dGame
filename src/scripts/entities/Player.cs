@@ -19,6 +19,7 @@ public partial class Player : CharacterBody2D
 
 	private PackedScene _bulletScene = ResourceLoader.Load<PackedScene>("uid://5o1sqv3stj82");
 	private PackedScene _muzzleFlashScene = ResourceLoader.Load<PackedScene>("uid://beuujk5188e2g");
+	private bool _isDying;
 	
 	public int InputMultiAuthority { get; set; } // 输入权限
 
@@ -28,7 +29,7 @@ public partial class Player : CharacterBody2D
 		InputSynchronizer.SetMultiplayerAuthority(InputMultiAuthority);
 
 		if (IsMultiplayerAuthority()) {
-			_healthComponent.Died += OnDied;
+			_healthComponent.Died += OnDiedAsync;
 		}
 	}
 
@@ -100,13 +101,22 @@ public partial class Player : CharacterBody2D
 		GetParent().AddChild(muzzleFlash);
 	}
 
-	private void OnDied()
+	private async void OnDiedAsync()
 	{
+		Rpc(MethodName.Die);
+		await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
+		
 		EmitSignal(nameof(PlayerDied));
-
-		Visible = false;
-		SetProcess(false);
-
 		CallDeferred(Node.MethodName.QueueFree);
+	}
+
+	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	private void Die()
+	{
+		_isDying = true;
+		
+		Visible = false;
+		SetPhysicsProcess(false);
+		InputSynchronizer.PublicVisibility = false;
 	}
 }
