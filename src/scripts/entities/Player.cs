@@ -109,10 +109,7 @@ public partial class Player : CharacterBody2D
 
 	public void kill()
 	{
-		if (!IsMultiplayerAuthority()) {
-			GD.PrintErr("不能在非服务端调用kill方法！");
-			return;
-		}
+		if (!IsMultiplayerAuthority()) return;
 		
 		_isDying = true;
 		

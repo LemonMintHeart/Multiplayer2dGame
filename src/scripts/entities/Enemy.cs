@@ -206,8 +206,8 @@ public partial class Enemy : CharacterBody2D
         Tween tween = CreateTween();
         tween.TweenProperty(_visuals, "scale", Vector2.One, 0.4f)
             .From(Vector2.Zero)
-            .SetEase(Tween.EaseType.Out)
-            .SetTrans(Tween.TransitionType.Back);
+            .SetTrans(Tween.TransitionType.Back)
+            .SetEase(Tween.EaseType.Out);
 
         // 等待补间动画完成
         await ToSignal(tween, Tween.SignalName.Finished);

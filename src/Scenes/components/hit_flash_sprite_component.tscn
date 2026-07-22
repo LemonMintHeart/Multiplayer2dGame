@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bh4lllovg4gxv"]
+
+[ext_resource type="Shader" uid="uid://do3p3eqhhtax8" path="res://src/shaders/hit_flash.gdshader" id="1_60d77"]
+[ext_resource type="Script" uid="uid://csnwfqyc85ar7" path="res://src/scripts/components/HitFlashSpriteComponent.cs" id="2_vpe2f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vpe2f"]
+resource_local_to_scene = true
+shader = ExtResource("1_60d77")
+shader_parameter/percent = 0.0
+
+[node name="HitFlashSpriteComponent" type="Sprite2D" unique_id=650898252]
+material = SubResource("ShaderMaterial_vpe2f")
+script = ExtResource("2_vpe2f")

@@ -119,8 +119,6 @@ public partial class Main : Node
 		Multiplayer.MultiplayerPeer = null;
 		// 加载主菜单场景
 		GetTree().ChangeSceneToPacked(_mainMenuScene);
-		
-		Debug.Print("游戏结束");
 	}
 
 	private void OnPlayerDied(int peerId)
@@ -140,6 +138,7 @@ public partial class Main : Node
 	private void OnServerDisconnected()
 	{
 		EndGame();
+		Debug.Print("游戏结束");
 	}
 
 	private void OnPeerDisconnected(int peerId)

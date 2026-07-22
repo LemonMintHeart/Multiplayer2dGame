@@ -114,7 +114,7 @@ libraries/ = SubResource("AnimationLibrary_4pcbe")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1053679844]
 
-[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=476116708]
+[node name="PlayerBodySprite2D" type="Sprite2D" parent="Visuals" unique_id=985407133]
 texture = ExtResource("4_1hd0g")
 centered = false
 offset = Vector2(-8, -26)
