@@ -100,6 +100,26 @@ public partial class Player : CharacterBody2D
 		muzzleFlash.Rotation = _barrelPosition.GlobalRotation;
 		GetParent().AddChild(muzzleFlash);
 	}
+	
+	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	private void Die()
+	{
+		kill();
+	}
+
+	public void kill()
+	{
+		if (!IsMultiplayerAuthority()) {
+			GD.PrintErr("不能在非服务端调用kill方法！");
+			return;
+		}
+		
+		_isDying = true;
+		
+		Visible = false;
+		SetPhysicsProcess(false);
+		InputSynchronizer.PublicVisibility = false;
+	}
 
 	private async void OnDiedAsync()
 	{
@@ -108,15 +128,5 @@ public partial class Player : CharacterBody2D
 		
 		EmitSignal(nameof(PlayerDied));
 		CallDeferred(Node.MethodName.QueueFree);
-	}
-
-	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-	private void Die()
-	{
-		_isDying = true;
-		
-		Visible = false;
-		SetPhysicsProcess(false);
-		InputSynchronizer.PublicVisibility = false;
 	}
 }

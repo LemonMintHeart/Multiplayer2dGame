@@ -15,6 +15,7 @@ public partial class Main : Node
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
 	private PackedScene _mainMenuScene = ResourceLoader.Load<PackedScene>("uid://b5ttth2y22gm");
 
+	private Dictionary<int, Player> _players = new Dictionary<int, Player>();
 	private Array<int> _diedPeerIds = new Array<int>();
 	
 	// Called when the node enters the scene tree for the first time.
@@ -44,6 +45,7 @@ public partial class Main : Node
 				player.PlayerDied += () => OnPlayerDied(peerId);
 			}
 
+			_players[peerId] = player;
 			// 返回 Variant
 			return player;
 		});
@@ -79,9 +81,13 @@ public partial class Main : Node
 
 	private void RespawnDeadPeers()
 	{
+		Array<int> allPeers = GetAllPeers();
+		
 		foreach (int peerId in _diedPeerIds) {
+			if (!allPeers.Contains(peerId)) continue;
 			_spawner.Spawn(new Dictionary { ["peerId"] = peerId });
 		}
+		
 		_diedPeerIds.Clear();
 	}
 
@@ -91,16 +97,18 @@ public partial class Main : Node
 			return false;
 		}
 		
-		Array<int> allPeers = new Array<int>(Multiplayer.GetPeers());
-		allPeers.Add(Multiplayer.GetUniqueId());
-
-		foreach (int peerId in allPeers) {
+		foreach (int peerId in GetAllPeers()) {
 			if (!_diedPeerIds.Contains(peerId)) {
 				return false;
 			}
 		}
 
 		return true;
+	}
+
+	private Array<int> GetAllPeers()
+	{
+		return new Array<int>(Multiplayer.GetPeers()) { Multiplayer.GetUniqueId() };
 	}
 
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -132,5 +140,18 @@ public partial class Main : Node
 	private void OnServerDisconnected()
 	{
 		EndGame();
+	}
+
+	private void OnPeerDisconnected(int peerId)
+	{
+		if (!_players.ContainsKey(peerId)) return;
+
+		if (_players.TryGetValue(peerId, out Player player)) {
+			if (IsInstanceValid(player)) {
+				player.kill();
+			}
+
+			_players.Remove(peerId);
+		}
 	}
 }
