@@ -1,6 +1,6 @@
-using System.Diagnostics;
 using Godot;
 using Multiplayer2DGame.scripts.components;
+using Multiplayer2DGame.scripts.main;
 
 namespace Multiplayer2DGame.scripts.entities;
 
@@ -72,6 +72,9 @@ public partial class Player : CharacterBody2D
 		
 		// 播放枪口火焰特效
 		Rpc(MethodName.PlayMuzzleFlashEffect);
+		
+		// 相机抖动
+		RpcId(InputMultiAuthority, MethodName.ShakeCamera);
 	}
 
 	private void CreateBullet()
@@ -99,6 +102,12 @@ public partial class Player : CharacterBody2D
 		muzzleFlash.GlobalPosition = _barrelPosition.GlobalPosition;
 		muzzleFlash.Rotation = _barrelPosition.GlobalRotation;
 		GetParent().AddChild(muzzleFlash);
+	}
+	
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true)]
+	private void ShakeCamera()
+	{
+		GameCamera.Shake(1);
 	}
 	
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]

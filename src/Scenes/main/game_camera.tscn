@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bp1qls3o88pv5"]
+
+[ext_resource type="Script" uid="uid://c3fisreoufm18" path="res://src/scripts/main/GameCamera.cs" id="1_l3cdl"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3awg4"]
+noise_type = 3
+
+[node name="GameCamera" type="Camera2D" unique_id=187102335]
+script = ExtResource("1_l3cdl")
+_noiseTexture = SubResource("FastNoiseLite_3awg4")
