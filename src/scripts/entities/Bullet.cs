@@ -18,7 +18,7 @@ public partial class Bullet : Node2D
 		// 只有服务器端才连接计时器信号，接收信号后同步到客户端销毁子弹
 		if (IsMultiplayerAuthority()) {
 			_lifeTimer.Timeout += OnLifeTimerTimeout;
-			_hitBoxComponent.HitHurtBox += OnHitHurtBox;
+			_hitBoxComponent.HitDetected += OnHitHurtBox;
 		}
 	}
 

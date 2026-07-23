@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Multiplayer2DGame.scripts.global;
 using Godot;
@@ -15,19 +16,22 @@ public partial class Enemy : CharacterBody2D
     [Export] private Timer _chargeTimer;
     [Export] private Node2D _visuals;
     [Export] private CollisionShape2D _hitBoxCollisionShape;
+    [Export] private HurtBoxComponent _hurtBoxComponent;
     [Export] private Sprite2D _attackAlertSprite;
-
-    public EnemyState CurrentState
-    {
-        get => _stateMachine.GetCurrentState();
-        set => _stateMachine.ChangeState(value);
-    }
+    
+    private PackedScene _impactParticlesScene = ResourceLoader.Load<PackedScene>("uid://d34lp4kelagdg");
     
     private CallableStateMachine<EnemyState> _stateMachine;
     private Vector2 _targetPosition;
     private Tween _attackAlertTween;
     private uint _defaultCollisionLayer;
     private uint _defaultCollisionMask;
+    
+    public EnemyState CurrentState
+    {
+        get => _stateMachine.GetCurrentState();
+        set => _stateMachine.ChangeState(value);
+    }
 
     // 在场景刚被实例化，没有添加到场景树之前调用，用于初始化状态机
     // public override void _Notification(int what)
@@ -49,6 +53,7 @@ public partial class Enemy : CharacterBody2D
         // 只有服务器端才处理碰撞逻辑，接收信号后同步到客户端
         if (IsMultiplayerAuthority()) {
             _healthComponent.Died += OnDied;
+            _hurtBoxComponent.HurtReceived += OnHurtReceived;
             _stateMachine.SetInitialState(EnemyState.Spawn);
         }
         
@@ -247,6 +252,20 @@ public partial class Enemy : CharacterBody2D
         if (nearestPlayer != null) {
             _targetPosition = nearestPlayer.GlobalPosition;
         }
+    }
+    
+    // 敌人受击时调用
+    private void OnHurtReceived()
+    {
+        Rpc(MethodName.SpawnHitParticles);
+    }
+
+    [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
+    private void SpawnHitParticles()
+    {
+        GpuParticles2D hitParticles = (GpuParticles2D)_impactParticlesScene.Instantiate();
+        hitParticles.GlobalPosition = _hurtBoxComponent.GlobalPosition;
+        GetParent().AddChild(hitParticles);
     }
 
     // 敌人死亡时调用
