@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://rwvusv81yx3c" path="res://src/scenes/managers/enemy_manager.tscn" id="2_32aa5"]
 [ext_resource type="Texture2D" uid="uid://dmuvvm2f2l2xc" path="res://assets/images/environment/arena.png" id="2_rr2wm"]
 [ext_resource type="PackedScene" uid="uid://bcml465adnfw4" path="res://src/scenes/ui/game_ui.tscn" id="3_fub2y"]
+[ext_resource type="Texture2D" uid="uid://does24cgbwlq4" path="res://assets/images/environment/clip_mask.png" id="5_fub2y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32aa5"]
 size = Vector2(32, 314)
@@ -14,11 +15,13 @@ size = Vector2(32, 314)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o81g6"]
 size = Vector2(450, 32)
 
-[node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_enemyManager", "_spawner", "_playerSpawnPosition")]
+[node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_enemyManager", "_spawner", "_playerSpawnPosition", "_backgroundRoot", "_backgroundMask")]
 script = ExtResource("1_ygj5l")
 _enemyManager = NodePath("Managers/EnemyManager")
 _spawner = NodePath("Components/MultiplayerSpawner")
 _playerSpawnPosition = NodePath("PlayerSpawnPosition")
+_backgroundRoot = NodePath("BackgroundRoot")
+_backgroundMask = NodePath("BackgroundRoot/BackgroundMask")
 
 [node name="Managers" type="Node" parent="." unique_id=67114727]
 
@@ -55,6 +58,15 @@ metadata/_edit_lock_ = true
 
 [node name="PlayerSpawnPosition" type="Marker2D" parent="." unique_id=1967769786]
 position = Vector2(320, 185)
+metadata/_edit_lock_ = true
+
+[node name="BackgroundRoot" type="Node2D" parent="." unique_id=927381381]
+metadata/_edit_lock_ = true
+
+[node name="BackgroundMask" type="Sprite2D" parent="BackgroundRoot" unique_id=1954626153]
+clip_children = 1
+texture = ExtResource("5_fub2y")
+offset = Vector2(320, 180)
 metadata/_edit_lock_ = true
 
 [node name="YSortRoot" type="Node2D" parent="." unique_id=1558684636]

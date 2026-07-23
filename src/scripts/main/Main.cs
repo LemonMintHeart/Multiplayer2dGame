@@ -8,9 +8,14 @@ namespace Multiplayer2DGame.scripts.main;
 
 public partial class Main : Node
 {
+	public static Node2D BackgroundRoot { get; private set; }
+	public static Sprite2D BackgroundMask { get; private set; }
+	
 	[Export] private EnemyManager _enemyManager;
 	[Export] private MultiplayerSpawner _spawner;
 	[Export] private Marker2D _playerSpawnPosition;
+	[Export] private Node2D _backgroundRoot;
+	[Export] private Sprite2D _backgroundMask;
 	
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
 	private PackedScene _mainMenuScene = ResourceLoader.Load<PackedScene>("uid://b5ttth2y22gm");
@@ -23,6 +28,9 @@ public partial class Main : Node
 	{
 		_enemyManager.RoundCompleted += OnRoundCompleted;
 		Multiplayer.ServerDisconnected += OnServerDisconnected;
+
+		BackgroundRoot = _backgroundRoot;
+		BackgroundMask = _backgroundMask;
 		
 		// 为 MultiplayerSpawner 设置自定义生成函数
 		_spawner.SpawnFunction = Callable.From((Variant data) =>

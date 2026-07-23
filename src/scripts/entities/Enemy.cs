@@ -1,10 +1,10 @@
-using System.Diagnostics;
 using System.Threading.Tasks;
 using Multiplayer2DGame.scripts.global;
 using Godot;
 using Multiplayer2DGame.scripts.components;
 using Multiplayer2DGame.scripts.enums;
 using Multiplayer2DGame.scripts.fsm;
+using Multiplayer2DGame.scripts.main;
 
 namespace Multiplayer2DGame.scripts.entities;
 
@@ -20,6 +20,7 @@ public partial class Enemy : CharacterBody2D
     [Export] private Sprite2D _attackAlertSprite;
     
     private PackedScene _impactParticlesScene = ResourceLoader.Load<PackedScene>("uid://d34lp4kelagdg");
+    private PackedScene _groundParticlesScene = ResourceLoader.Load<PackedScene>("uid://dxv6184y4etk4");
     
     private CallableStateMachine<EnemyState> _stateMachine;
     private Vector2 _targetPosition;
@@ -260,6 +261,7 @@ public partial class Enemy : CharacterBody2D
         Rpc(MethodName.SpawnHitParticles);
     }
 
+    // 生成敌人受击粒子
     [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
     private void SpawnHitParticles()
     {
@@ -271,7 +273,24 @@ public partial class Enemy : CharacterBody2D
     // 敌人死亡时调用
     private void OnDied()
     {
+        Rpc(MethodName.SpawnGroundParticles);
         GameEvents.Instance.EmitEnemyDied();
         QueueFree();
+    }
+    
+    // 生成敌人死亡后地面粒子
+    [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
+    private void SpawnGroundParticles()
+    {
+        GpuParticles2D groundParticles = (GpuParticles2D)_groundParticlesScene.Instantiate();
+        groundParticles.GlobalPosition = GlobalPosition;
+        
+        Node2D background = Main.BackgroundMask;
+        if (IsInstanceValid(background)) {
+            background.AddChild(groundParticles);
+        } else {
+            GD.PushWarning("粒子未找到背景根节点！");
+            GetParent().AddChild(groundParticles);
+        }
     }
 }

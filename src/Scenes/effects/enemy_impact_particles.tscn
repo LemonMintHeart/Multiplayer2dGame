@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d34lp4kelagdg"]
 
-[ext_resource type="Texture2D" uid="uid://cgyie0g8ltlyy" path="res://assets/images/effects/particles.png" id="1_ej1vn"]
+[ext_resource type="Texture2D" uid="uid://cgyie0g8ltlyy" path="res://assets/images/effects/particles.png" id="1_lgonk"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qv3id"]
 particles_animation = true
@@ -40,7 +40,7 @@ color_initial_ramp = SubResource("GradientTexture1D_10k1c")
 anim_offset_max = 1.0
 
 [sub_resource type="Animation" id="Animation_s5ifg"]
-length = 0.5
+length = 1.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -60,7 +60,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(1.4),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -104,10 +104,10 @@ _data = {
 &"default": SubResource("Animation_at1ag")
 }
 
-[node name="EnemyImpact" type="GPUParticles2D" unique_id=2118970545]
+[node name="EnemyImpactParticles" type="GPUParticles2D" unique_id=2118970545]
 material = SubResource("CanvasItemMaterial_qv3id")
 amount = 3
-texture = ExtResource("1_ej1vn")
+texture = ExtResource("1_lgonk")
 lifetime = 0.4
 one_shot = true
 explosiveness = 0.9
