@@ -26,7 +26,6 @@ public partial class Main : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_enemyManager.RoundCompleted += OnRoundCompleted;
 		Multiplayer.ServerDisconnected += OnServerDisconnected;
 
 		BackgroundRoot = _backgroundRoot;
@@ -50,6 +49,8 @@ public partial class Main : Node
 			player.InputMultiAuthority = peerId;
 
 			if (IsMultiplayerAuthority()) {
+				_enemyManager.RoundCompleted += OnRoundCompleted;
+				_enemyManager.GameCompleted += OnGameCompleted;
 				player.PlayerDied += () => OnPlayerDied(peerId);
 			}
 
@@ -125,6 +126,7 @@ public partial class Main : Node
 		// 关闭服务器
 		Multiplayer.MultiplayerPeer.Close();
 		Multiplayer.MultiplayerPeer = null;
+		
 		// 加载主菜单场景
 		GetTree().ChangeSceneToPacked(_mainMenuScene);
 	}
@@ -160,5 +162,13 @@ public partial class Main : Node
 
 			_players.Remove(peerId);
 		}
+	}
+	
+	private void OnGameCompleted()
+	{
+		if(!IsInsideTree()) return;
+		
+		EndGame();
+		Debug.Print("游戏胜利");
 	}
 }

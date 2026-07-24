@@ -14,14 +14,16 @@ public partial class EnemyManager : Node
     
     [Signal]
     public delegate void RoundChangedEventHandler(int roundNumber);
-
     [Signal]
     public delegate void RoundCompletedEventHandler();
+    [Signal]
+    public delegate void GameCompletedEventHandler();
     
     [Export] private Node _enemySpawnRoot;
     [Export] private Timer _spawnIntervalTimer;
     [Export] private Timer _roundTimer;
     [Export] private ReferenceRect _spawnRect;
+    [Export] private int _maxRounds = 15;
     
     private PackedScene _enemyScene = ResourceLoader.Load<PackedScene>("uid://5arje6x6p862");
 
@@ -57,6 +59,7 @@ public partial class EnemyManager : Node
         }
     }
     
+    // 回合开始
     private void BeginRound()
     {
         _roundTimer.WaitTime = BaseRoundTime + (RoundCount-1) * RoundGrowth;
@@ -69,6 +72,7 @@ public partial class EnemyManager : Node
         Debug.Print($"回合 {RoundCount} 开始 [波次时长：{_roundTimer.WaitTime}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}]");
     }
 
+    // 检查回合是否完成
     private bool CheckRoundCompleted()
     {
         if (_roundTimer.IsStopped() && _spawnEnemyCount == 0) {
@@ -80,6 +84,7 @@ public partial class EnemyManager : Node
         return false;
     }
     
+    // 同步回合状态
     public void PushRoundState(int toPeerId = -1)
     {
         if (!IsMultiplayerAuthority())
@@ -101,6 +106,7 @@ public partial class EnemyManager : Node
         }
     }
 
+    // 同步回合状态
     [Rpc(CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void ApplyRoundState(Godot.Collections.Dictionary data)
     {
@@ -117,8 +123,6 @@ public partial class EnemyManager : Node
             
         RoundCount = (int)data["round_count"];
     }
-    
-    
 
     // SpawnInterval计时器计时结束时调用
     private void OnSpawnIntervalTimerTimeout()
@@ -146,13 +150,24 @@ public partial class EnemyManager : Node
         return _spawnRect.GlobalPosition + new Vector2(x, y);
     }
     
+    // 游戏胜利
+    private async void CompleteGameAsync()
+    {
+        await ToSignal(GetTree().CreateTimer(2), SceneTreeTimer.SignalName.Timeout);
+        EmitSignal(nameof(GameCompleted));
+    }
+    
     // 当敌人死亡时调用
     private void OnEnemyDied()
     {
         _spawnEnemyCount--;
         
         if (CheckRoundCompleted()) {
-            BeginRound();
+            if (_roundCount >= _maxRounds) {
+                CompleteGameAsync();
+            } else {
+                BeginRound();
+            }
         }
     }
 
@@ -162,7 +177,11 @@ public partial class EnemyManager : Node
         _spawnIntervalTimer.Stop();
         
         if (CheckRoundCompleted()) {
-            BeginRound();
+            if (_roundCount >= _maxRounds) {
+                CompleteGameAsync();
+            } else {
+                BeginRound();
+            }
         }
     }
     

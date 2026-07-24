@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bv6lqntm7ddtv"]
+
+[ext_resource type="Script" uid="uid://cqcerybss1vcc" path="res://src/scripts/test/TestPlayer.cs" id="1_18jog"]
+[ext_resource type="Texture2D" uid="uid://cu301v3cft5sc" path="res://icon.svg" id="2_jfdkt"]
+
+[node name="TestPlayer" type="CharacterBody2D" unique_id=1907309467]
+script = ExtResource("1_18jog")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=520746515]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_jfdkt")
