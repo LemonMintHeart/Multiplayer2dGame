@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dwv4m7e36g5gx" path="res://assets/images/ui/buttons.png" id="1_0ev50"]
 [ext_resource type="FontFile" uid="uid://dq4yfy5x6p5dm" path="res://assets/fonts/HYPixel9pxJ-2.ttf" id="1_2dlla"]
+[ext_resource type="Texture2D" uid="uid://dxsocx6fv7jhq" path="res://assets/images/ui/panel.png" id="2_lopt8"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0ev50"]
 load_path = "res://.godot/imported/buttons.png-a8a3958a31ce6b78b22f34c20eb8d759.ctex"
@@ -46,6 +47,14 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(32, 2, 16, 16)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o10lr"]
+texture = ExtResource("2_lopt8")
+texture_margin_left = 4.0
+texture_margin_top = 5.0
+texture_margin_right = 4.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(0, 0, 32, 32)
+
 [resource]
 default_font = ExtResource("1_2dlla")
 default_font_size = 18
@@ -58,3 +67,4 @@ Button/styles/focus = SubResource("StyleBoxEmpty_7gg3c")
 Button/styles/hover = SubResource("StyleBoxTexture_7gg3c")
 Button/styles/normal = SubResource("StyleBoxTexture_6i1ty")
 Button/styles/pressed = SubResource("StyleBoxTexture_tgbjr")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_o10lr")
