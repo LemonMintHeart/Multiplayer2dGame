@@ -13,20 +13,63 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 script = ExtResource("1_x76iw")
-_hostButton = NodePath("HBoxContainer/HostButton")
-_joinButton = NodePath("HBoxContainer/JoinButton")
+_hostButton = NodePath("MainVBoxContainer/HBoxContainer/PortVBoxContainer/HostButton")
+_joinButton = NodePath("MainVBoxContainer/HBoxContainer/IPAddressVBoxContainer/JoinButton")
 _backButton = NodePath("BackButton")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1161198618]
+[node name="MainVBoxContainer" type="VBoxContainer" parent="." unique_id=1761589458]
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 16
 
-[node name="HostButton" type="Button" parent="HBoxContainer" unique_id=193632335]
+[node name="PlayerNameVBoxContainer" type="VBoxContainer" parent="MainVBoxContainer" unique_id=1276599855]
+layout_mode = 2
+
+[node name="PlayerNameLabel" type="Label" parent="MainVBoxContainer/PlayerNameVBoxContainer" unique_id=956821817]
+layout_mode = 2
+text = "玩家名称："
+
+[node name="PlayerNameTextEdit" type="TextEdit" parent="MainVBoxContainer/PlayerNameVBoxContainer" unique_id=1372060452]
+layout_mode = 2
+placeholder_text = "请输入文本"
+scroll_fit_content_height = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainVBoxContainer" unique_id=1161198618]
+layout_mode = 2
+
+[node name="PortVBoxContainer" type="VBoxContainer" parent="MainVBoxContainer/HBoxContainer" unique_id=1492558906]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PortLabel" type="Label" parent="MainVBoxContainer/HBoxContainer/PortVBoxContainer" unique_id=2097720415]
+layout_mode = 2
+text = "端口号："
+
+[node name="PortTextEdit" type="TextEdit" parent="MainVBoxContainer/HBoxContainer/PortVBoxContainer" unique_id=1917376803]
+layout_mode = 2
+placeholder_text = "请输入文本"
+scroll_fit_content_height = true
+
+[node name="HostButton" type="Button" parent="MainVBoxContainer/HBoxContainer/PortVBoxContainer" unique_id=193632335]
 layout_mode = 2
 text = "主机"
 
-[node name="JoinButton" type="Button" parent="HBoxContainer" unique_id=1719849241]
+[node name="IPAddressVBoxContainer" type="VBoxContainer" parent="MainVBoxContainer/HBoxContainer" unique_id=1035268070]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IPAddressLabel" type="Label" parent="MainVBoxContainer/HBoxContainer/IPAddressVBoxContainer" unique_id=370240074]
+layout_mode = 2
+text = "IP地址："
+
+[node name="IPAddressTextEdit" type="TextEdit" parent="MainVBoxContainer/HBoxContainer/IPAddressVBoxContainer" unique_id=130840808]
+layout_mode = 2
+placeholder_text = "请输入文本"
+scroll_fit_content_height = true
+
+[node name="JoinButton" type="Button" parent="MainVBoxContainer/HBoxContainer/IPAddressVBoxContainer" unique_id=1719849241]
 layout_mode = 2
 text = "加入"
 
