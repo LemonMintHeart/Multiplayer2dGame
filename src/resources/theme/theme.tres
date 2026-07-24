@@ -1,7 +1,60 @@
 [gd_resource type="Theme" format=3 uid="uid://b3fev7vdur0bc"]
 
+[ext_resource type="Texture2D" uid="uid://dwv4m7e36g5gx" path="res://assets/images/ui/buttons.png" id="1_0ev50"]
 [ext_resource type="FontFile" uid="uid://dq4yfy5x6p5dm" path="res://assets/fonts/HYPixel9pxJ-2.ttf" id="1_2dlla"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0ev50"]
+load_path = "res://.godot/imported/buttons.png-a8a3958a31ce6b78b22f34c20eb8d759.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lopt8"]
+texture = SubResource("CompressedTexture2D_0ev50")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(48, 2, 16, 16)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7gg3c"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lopt8"]
+load_path = "res://.godot/imported/buttons.png-a8a3958a31ce6b78b22f34c20eb8d759.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7gg3c"]
+texture = SubResource("CompressedTexture2D_lopt8")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(16, 2, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6i1ty"]
+texture = ExtResource("1_0ev50")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(0, 2, 16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o10lr"]
+load_path = "res://.godot/imported/buttons.png-a8a3958a31ce6b78b22f34c20eb8d759.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tgbjr"]
+texture = SubResource("CompressedTexture2D_o10lr")
+texture_margin_left = 4.0
+texture_margin_top = 5.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(32, 2, 16, 16)
 
 [resource]
 default_font = ExtResource("1_2dlla")
 default_font_size = 18
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.83137256, 0.17254902, 0.30980393, 1)
+Button/styles/disabled = SubResource("StyleBoxTexture_lopt8")
+Button/styles/focus = SubResource("StyleBoxEmpty_7gg3c")
+Button/styles/hover = SubResource("StyleBoxTexture_7gg3c")
+Button/styles/normal = SubResource("StyleBoxTexture_6i1ty")
+Button/styles/pressed = SubResource("StyleBoxTexture_tgbjr")

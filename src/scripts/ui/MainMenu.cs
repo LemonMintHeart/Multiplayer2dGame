@@ -7,8 +7,12 @@ public partial class MainMenu : Control
 {
 	private const int Port = 3000;
 	
-	[Export] private Button _hostButton;
-	[Export] private Button _joinButton;
+	// [Export] private Button _hostButton;
+	// [Export] private Button _joinButton;
+	[Export] private Button _singlePlayerButton;
+	[Export] private Button _multiPlayerButton;
+	[Export] private Button _quitButton;
+	
 
 	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("uid://c377beggcljm8");
 	
@@ -16,10 +20,29 @@ public partial class MainMenu : Control
 	public override void _Ready()
 	{
 		// 连接信号
-		_hostButton.Pressed += OnHostPressed;
-		_joinButton.Pressed += OnJoinPressed;
+		// _hostButton.Pressed += OnHostPressed;
+		// _joinButton.Pressed += OnJoinPressed;
+		_singlePlayerButton.Pressed += OnSinglePlayerButtonPressed;
+		_multiPlayerButton.Pressed += OnMultiPlayerButtonPressed;
+		_quitButton.Pressed += OnQuitButtonPressed;
 		Multiplayer.ConnectedToServer += OnConnectedToServer;
 	}
+	
+	private void OnSinglePlayerButtonPressed()
+	{
+		GetTree().ChangeSceneToPacked(_mainScene);
+	}
+	
+	private void OnMultiPlayerButtonPressed()
+	{
+		
+	}
+	
+	private void OnQuitButtonPressed()
+	{
+		GetTree().Quit();
+	}
+	
 
 	// 当按下主机按钮时调用
 	private void OnHostPressed()
