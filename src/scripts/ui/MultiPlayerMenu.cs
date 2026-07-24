@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using Godot;
+using Multiplayer2DGame.scripts.entities;
 
 namespace Multiplayer2DGame.scripts.ui;
 
@@ -21,8 +22,6 @@ public partial class MultiPlayerMenu : MarginContainer
 	private PackedScene _mainScene = ResourceLoader.Load<PackedScene>("uid://c377beggcljm8");
 	private PackedScene _mainMenuScene = ResourceLoader.Load<PackedScene>("uid://b5ttth2y22gm");
 	
-	private int _port = 3000;
-	private string _ipAddress = "127.0.0.1";
 	private bool _isConnecting;
 
 	private bool IsConnecting
@@ -32,7 +31,7 @@ public partial class MultiPlayerMenu : MarginContainer
 		{
 			_isConnecting = value;
 			if (_isConnecting) {
-				_connectionStatusLabel.Text = $"正在连接----{_ipAddress}:{_port}···";
+				_connectionStatusLabel.Text = $"正在连接----{MultiPlayerConfig.IPAddress}:{MultiPlayerConfig.Port}···";
 				_connectionStatusLabel.Visible = true;
 			} else {
 				_connectionStatusLabel.Visible = false;
@@ -53,6 +52,10 @@ public partial class MultiPlayerMenu : MarginContainer
 		
 		Multiplayer.ConnectedToServer += OnConnectedToServer;
 		Multiplayer.ConnectionFailed += OnConnectionFailed;
+
+		_playerNameLineEdit.Text = MultiPlayerConfig.PlayerName;
+		_ipAddressLineEdit.Text = MultiPlayerConfig.IPAddress;
+		_portLineEdit.Text = MultiPlayerConfig.Port.ToString();
 		
 		_hostButton.Disabled = true;
 		_joinButton.Disabled = true;
@@ -69,9 +72,9 @@ public partial class MultiPlayerMenu : MarginContainer
 		    int.TryParse(portText, out int portNumber) && 
 		    portNumber is > 0 and <= 65535) 
 		{
-			_port = portNumber;
+			MultiPlayerConfig.Port = portNumber;
 		} else {
-			_port = -1;
+			MultiPlayerConfig.Port = -1;
 		}
 
 		string ipText = _ipAddressLineEdit.Text.Trim();
@@ -79,13 +82,15 @@ public partial class MultiPlayerMenu : MarginContainer
 		    IPAddress.TryParse(ipText, out IPAddress ip) &&
 		    ipText.Split('.').Length == 4)
 		{
-			_ipAddress = ip.ToString();   // 保存标准格式（如 "192.168.1.1"）
+			MultiPlayerConfig.IPAddress = ip.ToString();   // 保存标准格式（如 "192.168.1.1"）
 		} else {
-			_ipAddress = string.Empty;
+			MultiPlayerConfig.IPAddress = string.Empty;
 		}
 		
-		_hostButton.Disabled = IsConnecting || _port <= 0;
-		_joinButton.Disabled = IsConnecting || _port <= 0 || string.IsNullOrEmpty(_ipAddress);
+		MultiPlayerConfig.PlayerName = _playerNameLineEdit.Text;
+		
+		_hostButton.Disabled = IsConnecting || MultiPlayerConfig.Port <= 0;
+		_joinButton.Disabled = IsConnecting || MultiPlayerConfig.Port <= 0 || string.IsNullOrEmpty(MultiPlayerConfig.IPAddress);
 	}
 
 	private void ShowServerError(Error error)
@@ -110,7 +115,7 @@ public partial class MultiPlayerMenu : MarginContainer
 		// 创建ENetMultiplayerPeer实例
 		ENetMultiplayerPeer serverPeer = new ENetMultiplayerPeer();
 		// 设置服务器监听端口，等待客户端连接
-		Error error = serverPeer.CreateServer(_port);
+		Error error = serverPeer.CreateServer(MultiPlayerConfig.Port);
 		
 		if (error != Error.Ok) {
 			ShowServerError(error);
@@ -129,7 +134,7 @@ public partial class MultiPlayerMenu : MarginContainer
 		// 创建ENetMultiplayerPeer实例
 		ENetMultiplayerPeer clientPeer = new ENetMultiplayerPeer();
 		// 设置服务器监听端口，连接到服务端
-		Error error = clientPeer.CreateClient(_ipAddress, _port);
+		Error error = clientPeer.CreateClient(MultiPlayerConfig.IPAddress, MultiPlayerConfig.Port);
 		
 		if (error != Error.Ok) {
 			ShowClientError(error);

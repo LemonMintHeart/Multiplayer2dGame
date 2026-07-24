@@ -21,6 +21,7 @@ public partial class Main : Node
 	private PackedScene _mainMenuScene = ResourceLoader.Load<PackedScene>("uid://b5ttth2y22gm");
 
 	private Dictionary<int, Player> _players = new Dictionary<int, Player>();
+	private Dictionary<int, string> _playerNames = new Dictionary<int, string>();
 	private Array<int> _diedPeerIds = new Array<int>();
 	
 	// Called when the node enters the scene tree for the first time.
@@ -39,10 +40,12 @@ public partial class Main : Node
 			Dictionary dict = data.As<Dictionary>();
 			// 通过索引器 ["peerId"] 取出对应值，并强制转换为 int 类型
 			int peerId = (int)dict["peerId"];
+			string playerName = (string)dict["playerName"];
 
 			// 实例化节点
 			Player player = (Player)_playerScene.Instantiate();
 			player.Name = "player_" + peerId;
+			player.SetPlayerNameLabel(playerName);
 			player.GlobalPosition = _playerSpawnPosition.GlobalPosition;
 
 			// 将玩家节点的网络权威移交给该对等端
@@ -60,7 +63,7 @@ public partial class Main : Node
 		});
 		
 		// 向服务器远程调用 peerReady 方法
-		RpcId(1, MethodName.PeerReady);
+		RpcId(1, MethodName.PeerReady, MultiPlayerConfig.PlayerName);
 	}
 
 	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用
@@ -76,16 +79,17 @@ public partial class Main : Node
 	//			    = MultiplayerPeer.TransferModeEnum.Unreliable：不可靠传输：不保证到达，也不保证顺序
 	//			    = MultiplayerPeer.TransferModeEnum.UnreliableOrdered：不可靠但保序：保证先发送的包先被处理，但不保证所有包都到达
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-	private void PeerReady()
+	private void PeerReady(string playerName)
 	{
-		long senderId = Multiplayer.GetRemoteSenderId();
+		int senderId = Multiplayer.GetRemoteSenderId();
+		_playerNames[senderId] = string.IsNullOrEmpty(playerName) ? "玩家_"+senderId : playerName;
 		Debug.Print($"对等端 {senderId} 已准备");
 		
 		// 实例化玩家
-		_spawner.Spawn(new Dictionary { ["peerId"] = senderId });
+		_spawner.Spawn(new Dictionary { ["peerId"] = senderId, ["playerName"] = _playerNames[senderId] });
 		
 		// 同步回合状态
-		_enemyManager.PushRoundState((int)senderId);
+		_enemyManager.PushRoundState(senderId);
 	}
 
 	private void RespawnDeadPeers()
@@ -94,7 +98,7 @@ public partial class Main : Node
 		
 		foreach (int peerId in _diedPeerIds) {
 			if (!allPeers.Contains(peerId)) continue;
-			_spawner.Spawn(new Dictionary { ["peerId"] = peerId });
+			_spawner.Spawn(new Dictionary { ["peerId"] = peerId, ["playerName"] = _playerNames[peerId] });
 		}
 		
 		_diedPeerIds.Clear();

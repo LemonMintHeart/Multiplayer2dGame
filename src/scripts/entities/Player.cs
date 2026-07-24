@@ -16,9 +16,11 @@ public partial class Player : CharacterBody2D
 	[Export] private Node2D _weaponRoot;
 	[Export] private Timer _fireRateTimer;
 	[Export] private Marker2D _barrelPosition;
+	[Export] private Label _playerNameLabel;
 
 	private PackedScene _bulletScene = ResourceLoader.Load<PackedScene>("uid://5o1sqv3stj82");
 	private PackedScene _muzzleFlashScene = ResourceLoader.Load<PackedScene>("uid://beuujk5188e2g");
+	private string _displayName;
 	private bool _isDying;
 	
 	public int InputMultiAuthority { get; set; } // 输入权限
@@ -27,6 +29,8 @@ public partial class Player : CharacterBody2D
 	{
 		// 设置输入权限
 		InputSynchronizer.SetMultiplayerAuthority(InputMultiAuthority);
+		// 设置显示名称
+		_playerNameLabel.Text = _displayName;
 
 		if (IsMultiplayerAuthority()) {
 			_healthComponent.Died += OnDiedAsync;
@@ -134,5 +138,10 @@ public partial class Player : CharacterBody2D
 		
 		EmitSignal(nameof(PlayerDied));
 		CallDeferred(Node.MethodName.QueueFree);
+	}
+
+	public void SetPlayerNameLabel(string playerName)
+	{
+		_displayName = playerName;
 	}
 }
