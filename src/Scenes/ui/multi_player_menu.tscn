@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bogrs85dut3i7"]
+
+[ext_resource type="Script" uid="uid://lnah7o2bjpmv" path="res://src/scripts/ui/MultiPlayerMenu.cs" id="1_x76iw"]
+
+[node name="MultiPlayerMenu" type="MarginContainer" unique_id=379689803 node_paths=PackedStringArray("_hostButton", "_joinButton", "_backButton")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_x76iw")
+_hostButton = NodePath("HBoxContainer/HostButton")
+_joinButton = NodePath("HBoxContainer/JoinButton")
+_backButton = NodePath("BackButton")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1161198618]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HostButton" type="Button" parent="HBoxContainer" unique_id=193632335]
+layout_mode = 2
+text = "主机"
+
+[node name="JoinButton" type="Button" parent="HBoxContainer" unique_id=1719849241]
+layout_mode = 2
+text = "加入"
+
+[node name="BackButton" type="Button" parent="." unique_id=1358395071]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "<返回"
