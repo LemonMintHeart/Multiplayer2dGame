@@ -1,6 +1,8 @@
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using Godot;
+using Multiplayer2DGame.scripts.entities;
 using Multiplayer2DGame.scripts.managers;
 
 namespace Multiplayer2DGame.scripts.ui;
@@ -10,6 +12,8 @@ public partial class GameUI : CanvasLayer
     [Export] private EnemyManager _enemyManager;
     [Export] private Label _roundLabel;
     [Export] private Label _timerLabel;
+    [Export] private Label _playerNameLabel;
+    [Export] private ProgressBar _healthProgressBar;
 
     public override void _Ready()
     {
@@ -21,9 +25,29 @@ public partial class GameUI : CanvasLayer
         _timerLabel.Text = Math.Ceiling(_enemyManager.GetRoundTimerRemaining()).ToString(CultureInfo.CurrentCulture);
     }
 
+    public void ConnectPlayer(Player player)
+    {
+        Callable.From(() =>
+        {
+            player.HealthComponent.HealthChanged += OnHealthChanged;
+            _playerNameLabel.Text = player.DisplayName;
+            OnHealthChanged(player.HealthComponent.CurrentHealth, player.HealthComponent.MaxHealth);
+        }).CallDeferred();
+    }
 
     private void OnRoundBegin(int roundNumber)
     {
         _roundLabel.Text = $"回合 {roundNumber}";
+    }
+    
+    private void OnHealthChanged(int currentHealth, int maxHealth)
+    {
+        if (maxHealth != 0) {
+            _healthProgressBar.Value = (float)currentHealth / maxHealth;
+            
+        } else {
+            _healthProgressBar.Value = 0;
+            GD.PushError("最大生命值为0！");
+        }
     }
 }

@@ -3,6 +3,7 @@ using Godot;
 using Godot.Collections;
 using Multiplayer2DGame.scripts.entities;
 using Multiplayer2DGame.scripts.managers;
+using Multiplayer2DGame.scripts.ui;
 
 namespace Multiplayer2DGame.scripts.main;
 
@@ -16,6 +17,7 @@ public partial class Main : Node
 	[Export] private Marker2D _playerSpawnPosition;
 	[Export] private Node2D _backgroundRoot;
 	[Export] private Sprite2D _backgroundMask;
+	[Export] private GameUI _gameUI;
 	
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
 	private PackedScene _mainMenuScene = ResourceLoader.Load<PackedScene>("uid://b5ttth2y22gm");
@@ -41,11 +43,12 @@ public partial class Main : Node
 			// 通过索引器 ["peerId"] 取出对应值，并强制转换为 int 类型
 			int peerId = (int)dict["peerId"];
 			string playerName = (string)dict["playerName"];
+			bool isRespawning = (bool)dict["isRespawning"];
 
 			// 实例化节点
 			Player player = (Player)_playerScene.Instantiate();
 			player.Name = "player_" + peerId;
-			player.SetPlayerNameLabel(playerName);
+			player.DisplayName = playerName;
 			player.GlobalPosition = _playerSpawnPosition.GlobalPosition;
 
 			// 将玩家节点的网络权威移交给该对等端
@@ -55,6 +58,12 @@ public partial class Main : Node
 				_enemyManager.RoundCompleted += OnRoundCompleted;
 				_enemyManager.GameCompleted += OnGameCompleted;
 				player.PlayerDied += () => OnPlayerDied(peerId);
+
+				player.IsRespawn = isRespawning;
+			}
+
+			if (Multiplayer.MultiplayerPeer.GetUniqueId() == peerId) {
+				_gameUI.ConnectPlayer(player);
 			}
 
 			_players[peerId] = player;
@@ -86,7 +95,11 @@ public partial class Main : Node
 		Debug.Print($"对等端 {senderId} 已准备");
 		
 		// 实例化玩家
-		_spawner.Spawn(new Dictionary { ["peerId"] = senderId, ["playerName"] = _playerNames[senderId] });
+		_spawner.Spawn(new Dictionary {
+			["peerId"] = senderId, 
+			["playerName"] = _playerNames[senderId],
+			["isRespawning"] = false
+		});
 		
 		// 同步回合状态
 		_enemyManager.PushRoundState(senderId);
@@ -98,7 +111,11 @@ public partial class Main : Node
 		
 		foreach (int peerId in _diedPeerIds) {
 			if (!allPeers.Contains(peerId)) continue;
-			_spawner.Spawn(new Dictionary { ["peerId"] = peerId, ["playerName"] = _playerNames[peerId] });
+			_spawner.Spawn(new Dictionary {
+				["peerId"] = peerId, 
+				["playerName"] = _playerNames[peerId],
+				["isRespawning"] = true
+			});
 		}
 		
 		_diedPeerIds.Clear();

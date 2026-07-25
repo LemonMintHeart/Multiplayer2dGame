@@ -10,7 +10,7 @@ public partial class Player : CharacterBody2D
 	public delegate void PlayerDiedEventHandler();
 	
 	[Export] public PlayerInputSynchronizerComponent InputSynchronizer { get; set; } // 玩家输入同步组件
-	[Export] private HealthComponent _healthComponent;
+	[Export] public HealthComponent HealthComponent { get; private set; }
 	[Export] private AnimationPlayer _animationPlayer;
 	[Export] private Node2D _visuals;
 	[Export] private Node2D _weaponRoot;
@@ -20,26 +20,32 @@ public partial class Player : CharacterBody2D
 
 	private PackedScene _bulletScene = ResourceLoader.Load<PackedScene>("uid://5o1sqv3stj82");
 	private PackedScene _muzzleFlashScene = ResourceLoader.Load<PackedScene>("uid://beuujk5188e2g");
-	private string _displayName;
 	private bool _isDying;
 	
 	public int InputMultiAuthority { get; set; } // 输入权限
+	public string DisplayName { get; set; }
+	public bool IsRespawn { get; set; }
 
 	public override void _Ready()
 	{
 		if (IsMultiplayerAuthority()) {
-			_healthComponent.Died += OnDiedAsync;
+			HealthComponent.Died += OnDiedAsync;
+
+			if (IsRespawn) {
+				HealthComponent.CurrentHealth = 1;
+			}
 		}
 		
 		// 设置输入权限
 		InputSynchronizer.SetMultiplayerAuthority(InputMultiAuthority);
 
-		// 判断是否为多人游戏
-		if (Multiplayer.MultiplayerPeer is OfflineMultiplayerPeer) {
-			_playerNameLabel.Visible = false;
-		} else {
-			// 设置显示名称
-			_playerNameLabel.Text = _displayName;
+		// 判断是否显示玩家名称
+		if (Multiplayer.MultiplayerPeer is OfflineMultiplayerPeer || // 如果是单人游戏
+		    InputSynchronizer.IsMultiplayerAuthority()) // 如果是多人游戏中的当前玩家
+		{
+			_playerNameLabel.Visible = false; // 不显示名称
+		} else { // 如果是多人游戏中的其他玩家
+			_playerNameLabel.Text = DisplayName; // 显示名称
 		}
 	}
 
@@ -144,10 +150,5 @@ public partial class Player : CharacterBody2D
 		
 		EmitSignal(nameof(PlayerDied));
 		CallDeferred(Node.MethodName.QueueFree);
-	}
-
-	public void SetPlayerNameLabel(string playerName)
-	{
-		_displayName = playerName;
 	}
 }

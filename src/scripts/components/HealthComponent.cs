@@ -4,26 +4,35 @@ namespace Multiplayer2DGame.scripts.components;
 
 public partial class HealthComponent : Node
 {
-    [Signal]
-    public delegate void DamagedEventHandler(int amount);
-    [Signal]
-    public delegate void DiedEventHandler();
+    [Signal] public delegate void DamagedEventHandler(int amount);
+    [Signal] public delegate void DiedEventHandler();
+    [Signal] public delegate void HealthChangedEventHandler(int currentHealth, int maxHealth);
     
-    [Export] private int _maxHealth = 1;
-    
+    [Export] public int MaxHealth { get; private set; } = 1;
+
     private int _currentHealth;
+
+    public int CurrentHealth
+    {
+        get => _currentHealth;
+        set
+        {
+            _currentHealth = value;
+            EmitSignal(nameof(HealthChanged), _currentHealth, MaxHealth);
+        }
+    }
 
     public override void _Ready()
     {
-        _currentHealth = _maxHealth;
+        CurrentHealth = MaxHealth;
     }
 
     public void TakeDamage(int amount)
     {
-        _currentHealth = int.Clamp(_currentHealth - amount, 0, _maxHealth);
+        CurrentHealth = int.Clamp(CurrentHealth - amount, 0, MaxHealth);
         EmitSignal(nameof(Damaged), amount);
 
-        if (_currentHealth == 0) {
+        if (CurrentHealth == 0) {
             EmitSignal(nameof(Died));
         }
     }
