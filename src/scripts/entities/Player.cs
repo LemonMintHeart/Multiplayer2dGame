@@ -27,13 +27,19 @@ public partial class Player : CharacterBody2D
 
 	public override void _Ready()
 	{
-		// 设置输入权限
-		InputSynchronizer.SetMultiplayerAuthority(InputMultiAuthority);
-		// 设置显示名称
-		_playerNameLabel.Text = _displayName;
-
 		if (IsMultiplayerAuthority()) {
 			_healthComponent.Died += OnDiedAsync;
+		}
+		
+		// 设置输入权限
+		InputSynchronizer.SetMultiplayerAuthority(InputMultiAuthority);
+
+		// 判断是否为多人游戏
+		if (Multiplayer.MultiplayerPeer is OfflineMultiplayerPeer) {
+			_playerNameLabel.Visible = false;
+		} else {
+			// 设置显示名称
+			_playerNameLabel.Text = _displayName;
 		}
 	}
 

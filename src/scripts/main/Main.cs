@@ -129,7 +129,7 @@ public partial class Main : Node
 	{
 		// 关闭服务器
 		Multiplayer.MultiplayerPeer.Close();
-		Multiplayer.MultiplayerPeer = null;
+		Multiplayer.MultiplayerPeer = new OfflineMultiplayerPeer();
 		
 		// 加载主菜单场景
 		GetTree().ChangeSceneToPacked(_mainMenuScene);
