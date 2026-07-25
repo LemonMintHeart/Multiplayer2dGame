@@ -19,6 +19,8 @@ public partial class Enemy : CharacterBody2D
     [Export] private HurtBoxComponent _hurtBoxComponent;
     [Export] private Sprite2D _attackAlertSprite;
     
+    public static int ExtraMaxHealth = 0;
+    
     private PackedScene _impactParticlesScene = ResourceLoader.Load<PackedScene>("uid://d34lp4kelagdg");
     private PackedScene _groundParticlesScene = ResourceLoader.Load<PackedScene>("uid://dxv6184y4etk4");
     
@@ -57,6 +59,8 @@ public partial class Enemy : CharacterBody2D
             _hurtBoxComponent.HurtReceived += OnHurtReceived;
             _stateMachine.SetInitialState(EnemyState.Spawn);
         }
+        
+        _healthComponent.AddMaxHealth(ExtraMaxHealth);
         
         _defaultCollisionLayer = CollisionLayer;
         _defaultCollisionMask = CollisionMask;

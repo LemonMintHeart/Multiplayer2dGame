@@ -51,7 +51,6 @@ _attackAlertSprite = NodePath("Visuals/AttackAlertSprite")
 [node name="Components" type="Node" parent="." unique_id=541706546]
 
 [node name="HealthComponent" parent="Components" unique_id=1926369725 instance=ExtResource("2_kfuw5")]
-MaxHealth = 2
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components" unique_id=556653473]
 root_path = NodePath("../..")

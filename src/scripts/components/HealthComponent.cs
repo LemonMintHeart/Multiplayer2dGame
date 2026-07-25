@@ -36,4 +36,10 @@ public partial class HealthComponent : Node
             EmitSignal(nameof(Died));
         }
     }
+    
+    public void AddMaxHealth(int amount)
+    {
+        MaxHealth += amount;
+        CurrentHealth = int.Clamp(CurrentHealth + amount, 0, MaxHealth);
+    }
 }

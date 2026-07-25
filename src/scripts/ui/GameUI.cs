@@ -30,7 +30,13 @@ public partial class GameUI : CanvasLayer
         Callable.From(() =>
         {
             player.HealthComponent.HealthChanged += OnHealthChanged;
-            _playerNameLabel.Text = player.DisplayName;
+            
+            if (Multiplayer.MultiplayerPeer is OfflineMultiplayerPeer) {
+                _playerNameLabel.Text = "玩家";
+            } else {
+                _playerNameLabel.Text = player.DisplayName;
+            }
+            
             OnHealthChanged(player.HealthComponent.CurrentHealth, player.HealthComponent.MaxHealth);
         }).CallDeferred();
     }

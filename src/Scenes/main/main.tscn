@@ -30,7 +30,7 @@ _gameUI = NodePath("GameUI")
 [node name="EnemyManager" parent="Managers" unique_id=1129145138 node_paths=PackedStringArray("_enemySpawnRoot", "_spawnRect") instance=ExtResource("2_32aa5")]
 _enemySpawnRoot = NodePath("../../YSortRoot")
 _spawnRect = NodePath("../../SpawnRect")
-_maxRounds = 10
+_maxRounds = 100
 
 [node name="Components" type="Node" parent="." unique_id=976840215]
 

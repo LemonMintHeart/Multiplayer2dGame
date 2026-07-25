@@ -7,17 +7,16 @@ namespace Multiplayer2DGame.scripts.managers;
 
 public partial class EnemyManager : Node
 {
-    private const int BaseRoundTime = 10;
-    private const int RoundGrowth = 1;
+    private const float BaseRoundTime = 5;
+    private const float RoundGrowth = 0.5f;
     private const float BaseEnemySpawnTime = 2;
-    private const float EnemySpawnTimeGrowth = 0.15f;
+    private const float Alpha = 0.8f;  // 衰减系数 α
+    private const float Beta = 0.25f;  // 缩放系数 β
+    private const float Gamma = 2;     // 增长倍数 γ
     
-    [Signal]
-    public delegate void RoundChangedEventHandler(int roundNumber);
-    [Signal]
-    public delegate void RoundCompletedEventHandler();
-    [Signal]
-    public delegate void GameCompletedEventHandler();
+    [Signal] public delegate void RoundChangedEventHandler(int roundNumber);
+    [Signal] public delegate void RoundCompletedEventHandler();
+    [Signal] public delegate void GameCompletedEventHandler();
     
     [Export] private Node _enemySpawnRoot;
     [Export] private Timer _spawnIntervalTimer;
@@ -42,6 +41,8 @@ public partial class EnemyManager : Node
 
     public override void _Ready()
     {
+        Enemy.ExtraMaxHealth = 0;
+        
         if (IsMultiplayerAuthority()) {
             GameEvents.Instance.EnemyDied += OnEnemyDied;
             _spawnIntervalTimer.Timeout += OnSpawnIntervalTimerTimeout;
@@ -64,12 +65,12 @@ public partial class EnemyManager : Node
     {
         _roundTimer.WaitTime = BaseRoundTime + (RoundCount-1) * RoundGrowth;
         _roundTimer.Start();
-        
-        _spawnIntervalTimer.WaitTime = BaseEnemySpawnTime - (RoundCount-1) * EnemySpawnTimeGrowth;
+
+        _spawnIntervalTimer.WaitTime = _roundCount == 1 ? BaseEnemySpawnTime : CalculateEnemySpawnTime((float)_spawnIntervalTimer.WaitTime);
         _spawnIntervalTimer.Start();
         
         PushRoundState();
-        Debug.Print($"回合 {RoundCount} 开始 [波次时长：{_roundTimer.WaitTime}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}]");
+        Debug.Print($"回合 {RoundCount} 开始 [波次时长：{_roundTimer.WaitTime:F1}] [敌人刷新频率：{_spawnIntervalTimer.WaitTime:F2}] [敌人额外生命值：{Enemy.ExtraMaxHealth}]");
     }
 
     // 检查回合是否完成
@@ -122,6 +123,18 @@ public partial class EnemyManager : Node
         }
             
         RoundCount = (int)data["round_count"];
+    }
+
+    // 计算敌人生成间隔
+    private float CalculateEnemySpawnTime(float x)
+    {
+        x -= Alpha * Mathf.Log(1f + Beta * x);
+        if ((_roundCount-1) % 5 == 0) {
+            Enemy.ExtraMaxHealth++;
+            x *= Gamma;
+        }
+
+        return x;
     }
 
     // SpawnInterval计时器计时结束时调用
