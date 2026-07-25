@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://bcml465adnfw4"]
 
 [ext_resource type="Script" uid="uid://kvtt0ulejfai" path="res://src/scripts/ui/GameUI.cs" id="1_ai8uf"]
+[ext_resource type="Texture2D" uid="uid://17m4o4hgwgnd" path="res://assets/images/ui/portrait.png" id="2_pvefv"]
+[ext_resource type="Texture2D" uid="uid://bfiefh5mhh0l7" path="res://assets/images/ui/portrait_clip_mask.png" id="3_qijp4"]
+[ext_resource type="Texture2D" uid="uid://cv8ifn1qxoajp" path="res://assets/images/entities/player/player-medium.png" id="4_inc0m"]
 
 [node name="GameUI" type="CanvasLayer" unique_id=294853529 node_paths=PackedStringArray("_roundLabel", "_timerLabel")]
 script = ExtResource("1_ai8uf")
-_roundLabel = NodePath("MarginContainer/VBoxContainer/RoundLabel")
-_timerLabel = NodePath("MarginContainer/VBoxContainer/TimerLabel")
+_roundLabel = NodePath("MarginContainer/RoundVBoxContainer/RoundLabel")
+_timerLabel = NodePath("MarginContainer/RoundVBoxContainer/TimerLabel")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1245324543]
 anchors_preset = 15
@@ -13,22 +16,70 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_top = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 32
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=706625870]
+[node name="RoundVBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=706625870]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_constants/separation = 0
+mouse_filter = 2
+theme_override_constants/separation = -5
 
-[node name="RoundLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=200477995]
+[node name="RoundLabel" type="Label" parent="MarginContainer/RoundVBoxContainer" unique_id=200477995]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "回合 1"
 
-[node name="TimerLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=721520249]
+[node name="TimerLabel" type="Label" parent="MarginContainer/RoundVBoxContainer" unique_id=721520249]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "10"
+
+[node name="HealthBarHBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1290736533]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HealthBarHBoxContainer" unique_id=1735621974]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("2_pvefv")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HealthBarHBoxContainer/TextureRect" unique_id=836807970]
+clip_children = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("3_qijp4")
+
+[node name="Sprite2D" type="Sprite2D" parent="MarginContainer/HealthBarHBoxContainer/TextureRect/TextureRect" unique_id=512546549]
+position = Vector2(20, 16)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("4_inc0m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HealthBarHBoxContainer" unique_id=618041316]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="MarginContainer/HealthBarHBoxContainer/VBoxContainer" unique_id=1828057774]
+layout_mode = 2
+text = "玩家名字"
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/HealthBarHBoxContainer/VBoxContainer" unique_id=375872787]
+custom_minimum_size = Vector2(128, 8)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+value = 0.5
+show_percentage = false
