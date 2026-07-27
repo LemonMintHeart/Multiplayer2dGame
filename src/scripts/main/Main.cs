@@ -18,6 +18,7 @@ public partial class Main : Node
 	[Export] private Node2D _backgroundRoot;
 	[Export] private Sprite2D _backgroundMask;
 	[Export] private GameUI _gameUI;
+	[Export] private PauseMenu _pauseMenu;
 	
 	private PackedScene _playerScene = ResourceLoader.Load<PackedScene>("uid://m3ndd2v02wry");
 	private PackedScene _mainMenuScene = ResourceLoader.Load<PackedScene>("uid://b5ttth2y22gm");
@@ -30,6 +31,8 @@ public partial class Main : Node
 	public override void _Ready()
 	{
 		Multiplayer.ServerDisconnected += OnServerDisconnected;
+		Multiplayer.PeerDisconnected += OnPeerDisconnected;
+		_pauseMenu.QuitRequested += OnQuitRequested;
 
 		BackgroundRoot = _backgroundRoot;
 		BackgroundMask = _backgroundMask;
@@ -94,6 +97,9 @@ public partial class Main : Node
 		_playerNames[senderId] = string.IsNullOrEmpty(playerName) ? "玩家_"+senderId : playerName;
 		Debug.Print($"对等端 {senderId} 已准备");
 		
+		// 同步暂停状态
+		_pauseMenu.SyncToNewPeer(senderId);
+		
 		// 实例化玩家
 		_spawner.Spawn(new Dictionary {
 			["peerId"] = senderId, 
@@ -144,12 +150,40 @@ public partial class Main : Node
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
 	private void EndGame()
 	{
+		GetTree().Paused = false;
+		
 		// 关闭服务器
 		Multiplayer.MultiplayerPeer.Close();
 		Multiplayer.MultiplayerPeer = new OfflineMultiplayerPeer();
 		
 		// 加载主菜单场景
 		GetTree().ChangeSceneToPacked(_mainMenuScene);
+	}
+	
+	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	private void RemovePlayer(int peerId)
+	{
+		TryRemovePlayer(peerId);
+
+		// 退出方：取消暂停、断开连接、返回主菜单
+		if (peerId == Multiplayer.GetUniqueId()) {
+			GetTree().Paused = false;
+			Multiplayer.MultiplayerPeer.Close();
+			Multiplayer.MultiplayerPeer = new OfflineMultiplayerPeer();
+			GetTree().ChangeSceneToPacked(_mainMenuScene);
+		}
+	}
+
+	private void TryRemovePlayer(int peerId)
+	{
+		if (_players.TryGetValue(peerId, out Player player)) {
+			if (IsInstanceValid(player)) {
+				player.QueueFree();
+			}
+			_players.Remove(peerId);
+		}
+		_playerNames.Remove(peerId);
+		_diedPeerIds.Remove(peerId);
 	}
 
 	private void OnPlayerDied(int peerId)
@@ -172,17 +206,11 @@ public partial class Main : Node
 		Debug.Print("游戏结束");
 	}
 
-	private void OnPeerDisconnected(int peerId)
+	private void OnPeerDisconnected(long peerId)
 	{
-		if (!_players.ContainsKey(peerId)) return;
+		if (!_players.ContainsKey((int)peerId)) return;
 
-		if (_players.TryGetValue(peerId, out Player player)) {
-			if (IsInstanceValid(player)) {
-				player.kill();
-			}
-
-			_players.Remove(peerId);
-		}
+		TryRemovePlayer((int)peerId);
 	}
 	
 	private void OnGameCompleted()
@@ -191,5 +219,16 @@ public partial class Main : Node
 		
 		EndGame();
 		Debug.Print("游戏胜利");
+	}
+	
+	private void OnQuitRequested(long peerId)
+	{
+		if (peerId == MultiplayerPeer.TargetPeerServer) {
+			// 服务器退出 → 结束整场游戏
+			Rpc(MethodName.EndGame);
+		} else {
+			// 客户端退出 → 仅移除该客户端玩家
+			Rpc(MethodName.RemovePlayer, (int)peerId);
+		}
 	}
 }

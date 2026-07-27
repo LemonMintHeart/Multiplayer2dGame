@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://ctf3fi2ifpby"]
 
-[node name="PauseMenu" type="CanvasLayer" unique_id=878441027]
+[ext_resource type="Script" uid="uid://d086lopojlrsq" path="res://src/scripts/ui/PauseMenu.cs" id="1_glk6x"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=878441027 node_paths=PackedStringArray("_pauseLabel", "_resumeButton", "_quitButton")]
+process_mode = 3
+script = ExtResource("1_glk6x")
+_pauseLabel = NodePath("MarginContainer/PauseVBoxContainer/PauseLabel")
+_resumeButton = NodePath("MarginContainer/PauseVBoxContainer/ResumeButton")
+_quitButton = NodePath("MarginContainer/PauseVBoxContainer/QuitButton")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1721033278]
 anchors_preset = 15
@@ -17,23 +24,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1790439777]
+[node name="PauseVBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1790439777]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=523691135]
+[node name="PauseLabel" type="Label" parent="MarginContainer/PauseVBoxContainer" unique_id=523691135]
 layout_mode = 2
-text = "-暂停-"
+text = "-暂停中-"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1990946349]
+[node name="ResumeButton" type="Button" parent="MarginContainer/PauseVBoxContainer" unique_id=1990946349]
 layout_mode = 2
 text = "返回"
 
-[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=886149230]
+[node name="QuitButton" type="Button" parent="MarginContainer/PauseVBoxContainer" unique_id=886149230]
 layout_mode = 2
 text = "退出到主菜单"
