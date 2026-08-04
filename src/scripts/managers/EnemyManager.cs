@@ -5,6 +5,7 @@ using Multiplayer2DGame.scripts.entities;
 
 namespace Multiplayer2DGame.scripts.managers;
 
+[GlobalClass, Icon("res://addons/at-icons/node/ghost.svg")]
 public partial class EnemyManager : Node
 {
     private const float BaseRoundTime = 5;
@@ -47,8 +48,6 @@ public partial class EnemyManager : Node
             GameEvents.Instance.EnemyDied += OnEnemyDied;
             _spawnIntervalTimer.Timeout += OnSpawnIntervalTimerTimeout;
             _roundTimer.Timeout += OnRoundTimerTimeout;
-            
-            BeginRound();
         }
     }
     
@@ -57,6 +56,13 @@ public partial class EnemyManager : Node
     {
         if (GameEvents.Instance != null) {
             GameEvents.Instance.EnemyDied -= OnEnemyDied;
+        }
+    }
+
+    public void StartGame()
+    {
+        if (IsMultiplayerAuthority()) {
+            BeginRound();
         }
     }
     

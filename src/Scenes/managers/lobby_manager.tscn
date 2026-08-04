@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d2dnjwv474lu2"]
+
+[ext_resource type="Script" uid="uid://0nui470qdinq" path="res://src/scripts/managers/LobbyManager.cs" id="1_qro33"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qro33"]
+properties/0/path = NodePath(".:_isLobbyClosed")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="LobbyManager" type="Node" unique_id=947681695]
+script = ExtResource("1_qro33")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1418507549]
+replication_config = SubResource("SceneReplicationConfig_qro33")

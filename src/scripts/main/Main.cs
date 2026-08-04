@@ -13,6 +13,7 @@ public partial class Main : Node
 	public static Sprite2D BackgroundMask { get; private set; }
 	
 	[Export] private EnemyManager _enemyManager;
+	[Export] private LobbyManager _lobbyManager;
 	[Export] private MultiplayerSpawner _spawner;
 	[Export] private Marker2D _playerSpawnPosition;
 	[Export] private Node2D _backgroundRoot;
@@ -32,6 +33,7 @@ public partial class Main : Node
 	{
 		Multiplayer.ServerDisconnected += OnServerDisconnected;
 		Multiplayer.PeerDisconnected += OnPeerDisconnected;
+		_lobbyManager.AllPeersReady += OnAllPeersReady;
 		_pauseMenu.QuitRequested += OnQuitRequested;
 
 		BackgroundRoot = _backgroundRoot;
@@ -144,7 +146,7 @@ public partial class Main : Node
 
 	private Array<int> GetAllPeers()
 	{
-		return new Array<int>(Multiplayer.GetPeers()) { Multiplayer.GetUniqueId() };
+		return new Array<int>(Multiplayer.GetPeers()) { (int)MultiplayerPeer.TargetPeerServer };
 	}
 
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -184,6 +186,12 @@ public partial class Main : Node
 		}
 		_playerNames.Remove(peerId);
 		_diedPeerIds.Remove(peerId);
+	}
+	
+	private void OnAllPeersReady()
+	{
+		_lobbyManager.CloseLobby();
+		_enemyManager.StartGame();
 	}
 
 	private void OnPlayerDied(int peerId)
