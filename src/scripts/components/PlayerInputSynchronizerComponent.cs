@@ -2,6 +2,7 @@ using Godot;
 
 namespace Multiplayer2DGame.scripts.components;
 
+[GlobalClass, Icon("res://addons/at-icons/node/joypad.svg")]
 public partial class PlayerInputSynchronizerComponent : MultiplayerSynchronizer
 {
 	[Export] private Node2D _weaponRoot;

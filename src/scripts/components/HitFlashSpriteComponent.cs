@@ -1,8 +1,8 @@
 using Godot;
-using Multiplayer2DGame.scripts.entities;
 
 namespace Multiplayer2DGame.scripts.components;
 
+[GlobalClass, Icon("res://addons/at-icons/node2d/area.svg")]
 public partial class HitFlashSpriteComponent : Sprite2D
 {
 	[Export] private HealthComponent _healthComponent;

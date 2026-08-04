@@ -2,6 +2,7 @@ using Godot;
 
 namespace Multiplayer2DGame.scripts.components;
 
+[GlobalClass, Icon("res://addons/at-icons/node/heart.svg")]
 public partial class HealthComponent : Node
 {
     [Signal] public delegate void DamagedEventHandler(int amount);

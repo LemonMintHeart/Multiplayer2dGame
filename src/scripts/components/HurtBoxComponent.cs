@@ -2,6 +2,7 @@ using Godot;
 
 namespace Multiplayer2DGame.scripts.components;
 
+[GlobalClass, Icon("res://addons/at-icons/node2d/box_wireframe.svg")]
 public partial class HurtBoxComponent : Area2D
 {
     [Signal]
