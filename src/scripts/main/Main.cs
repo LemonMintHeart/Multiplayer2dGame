@@ -4,6 +4,7 @@ using Godot.Collections;
 using Multiplayer2DGame.scripts.entities;
 using Multiplayer2DGame.scripts.managers;
 using Multiplayer2DGame.scripts.ui;
+using Multiplayer2DGame.scripts.utils;
 
 namespace Multiplayer2DGame.scripts.main;
 
@@ -115,7 +116,7 @@ public partial class Main : Node
 
 	private void RespawnDeadPeers()
 	{
-		Array<int> allPeers = GetAllPeers();
+		Array<int> allPeers = MultiplayerUtil.GetAllPeers(GetTree());
 		
 		foreach (int peerId in _diedPeerIds) {
 			if (!allPeers.Contains(peerId)) continue;
@@ -135,18 +136,13 @@ public partial class Main : Node
 			return false;
 		}
 		
-		foreach (int peerId in GetAllPeers()) {
+		foreach (int peerId in MultiplayerUtil.GetAllPeers(GetTree())) {
 			if (!_diedPeerIds.Contains(peerId)) {
 				return false;
 			}
 		}
 
 		return true;
-	}
-
-	private Array<int> GetAllPeers()
-	{
-		return new Array<int>(Multiplayer.GetPeers()) { (int)MultiplayerPeer.TargetPeerServer };
 	}
 
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]

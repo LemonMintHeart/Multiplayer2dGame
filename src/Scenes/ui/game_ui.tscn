@@ -5,10 +5,16 @@
 [ext_resource type="Texture2D" uid="uid://bfiefh5mhh0l7" path="res://assets/images/ui/portrait_clip_mask.png" id="3_qijp4"]
 [ext_resource type="Texture2D" uid="uid://cv8ifn1qxoajp" path="res://assets/images/entities/player/player-medium.png" id="4_inc0m"]
 
-[node name="GameUI" type="CanvasLayer" unique_id=294853529 node_paths=PackedStringArray("_roundLabel", "_timerLabel", "_playerNameLabel", "_healthProgressBar")]
+[node name="GameUI" type="CanvasLayer" unique_id=294853529 node_paths=PackedStringArray("_roundLabel", "_timerLabel", "_readyVBoxContainer", "_readyLabel", "_notReadyLabel", "_tipLabel", "_readyCountLabel", "_roundVBoxContainer", "_playerNameLabel", "_healthProgressBar")]
 script = ExtResource("1_ai8uf")
 _roundLabel = NodePath("MarginContainer/RoundVBoxContainer/RoundLabel")
 _timerLabel = NodePath("MarginContainer/RoundVBoxContainer/TimerLabel")
+_readyVBoxContainer = NodePath("MarginContainer/ReadyVBoxContainer")
+_readyLabel = NodePath("MarginContainer/ReadyVBoxContainer/ReadyLabel")
+_notReadyLabel = NodePath("MarginContainer/ReadyVBoxContainer/NotReadyLabel")
+_tipLabel = NodePath("MarginContainer/ReadyVBoxContainer/TipLabel")
+_readyCountLabel = NodePath("MarginContainer/ReadyVBoxContainer/ReadyCountLabel")
+_roundVBoxContainer = NodePath("MarginContainer/RoundVBoxContainer")
 _playerNameLabel = NodePath("MarginContainer/HealthHBoxContainer/VBoxContainer/PlayerNameLabel")
 _healthProgressBar = NodePath("MarginContainer/HealthHBoxContainer/VBoxContainer/HealthProgressBar")
 
@@ -23,7 +29,42 @@ theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 32
 
+[node name="ReadyVBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1751851834]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = -5
+
+[node name="ReadyLabel" type="Label" parent="MarginContainer/ReadyVBoxContainer" unique_id=1142974395]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.09019608, 0.7294118, 0.49019608, 1)
+text = "已准备"
+
+[node name="NotReadyLabel" type="Label" parent="MarginContainer/ReadyVBoxContainer" unique_id=1738028172]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 0.33551362, 0.2695955, 1)
+text = "未准备"
+
+[node name="TipLabel" type="Label" parent="MarginContainer/ReadyVBoxContainer" unique_id=1935942919]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "按下“R”键准备"
+
+[node name="ReadyCountLabel" type="Label" parent="MarginContainer/ReadyVBoxContainer" unique_id=8055420]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "0/1 已准备"
+
 [node name="RoundVBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=706625870]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0

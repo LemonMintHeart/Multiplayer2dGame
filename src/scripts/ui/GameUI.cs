@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Globalization;
 using Godot;
 using Multiplayer2DGame.scripts.entities;
@@ -10,19 +9,41 @@ namespace Multiplayer2DGame.scripts.ui;
 public partial class GameUI : CanvasLayer
 {
     [Export] private EnemyManager _enemyManager;
+    [Export] private LobbyManager _lobbyManager;
+    // 回合信息UI
     [Export] private Label _roundLabel;
     [Export] private Label _timerLabel;
+    // 准备信息UI
+    [Export] private VBoxContainer _readyVBoxContainer;
+    [Export] private Label _readyLabel;
+    [Export] private Label _notReadyLabel;
+    [Export] private Label _tipLabel;
+    [Export] private Label _readyCountLabel;
+    // 玩家信息UI
+    [Export] private VBoxContainer _roundVBoxContainer;
     [Export] private Label _playerNameLabel;
     [Export] private ProgressBar _healthProgressBar;
 
     public override void _Ready()
     {
         _enemyManager.RoundChanged += OnRoundBegin;
+        _lobbyManager.SelfPeerReady += OnSelfPeerReady;
+        _lobbyManager.LobbyClosed += OnLobbyClosed;
+        
+        InitView();
     }
 
     public override void _Process(double delta)
     {
         _timerLabel.Text = Math.Ceiling(_enemyManager.GetRoundTimerRemaining()).ToString(CultureInfo.CurrentCulture);
+    }
+
+    private void InitView()
+    {
+        _readyVBoxContainer.Visible = true;
+        _roundVBoxContainer.Visible = false;
+        _notReadyLabel.Visible = true;
+        _readyLabel.Visible = false;
     }
 
     public void ConnectPlayer(Player player)
@@ -39,6 +60,19 @@ public partial class GameUI : CanvasLayer
             
             OnHealthChanged(player.HealthComponent.CurrentHealth, player.HealthComponent.MaxHealth);
         }).CallDeferred();
+    }
+    
+    private void OnSelfPeerReady(int peerId)
+    {
+        _readyLabel.Visible = true;
+        _notReadyLabel.Visible = false;
+        _tipLabel.Visible = false;
+    }
+    
+    private void OnLobbyClosed()
+    {
+        _readyVBoxContainer.Visible = false;
+        _roundVBoxContainer.Visible = true;
     }
 
     private void OnRoundBegin(int roundNumber)

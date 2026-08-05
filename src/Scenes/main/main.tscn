@@ -44,8 +44,9 @@ _maxRounds = 100
 _spawnable_scenes = PackedStringArray("uid://5arje6x6p862", "uid://5o1sqv3stj82")
 spawn_path = NodePath("../../YSortRoot")
 
-[node name="GameUI" parent="." unique_id=294853529 node_paths=PackedStringArray("_enemyManager") instance=ExtResource("3_fub2y")]
+[node name="GameUI" parent="." unique_id=294853529 node_paths=PackedStringArray("_enemyManager", "_lobbyManager") instance=ExtResource("3_fub2y")]
 _enemyManager = NodePath("../Managers/EnemyManager")
+_lobbyManager = NodePath("../Managers/LobbyManager")
 
 [node name="PauseMenu" parent="." unique_id=878441027 instance=ExtResource("4_cx4eu")]
 layer = 2
