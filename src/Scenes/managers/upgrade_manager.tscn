@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c1b6k83o7sj2g"]
+
+[ext_resource type="Script" uid="uid://2t2rpfe7vmyq" path="res://src/scripts/managers/UpgradeManager.cs" id="1_re113"]
+[ext_resource type="Resource" uid="uid://dkafxanue7dlf" path="res://src/resources/upgrade/fire_rate.tres" id="2_r1aij"]
+
+[node name="UpgradeManager" type="Node" unique_id=728940529]
+script = ExtResource("1_re113")
+_availableUpgrades = Array[Object]([ExtResource("2_r1aij")])

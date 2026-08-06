@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dmuvvm2f2l2xc" path="res://assets/images/environment/arena.png" id="2_rr2wm"]
 [ext_resource type="PackedScene" uid="uid://bcml465adnfw4" path="res://src/scenes/ui/game_ui.tscn" id="3_fub2y"]
 [ext_resource type="PackedScene" uid="uid://bp1qls3o88pv5" path="res://src/scenes/main/game_camera.tscn" id="4_3q0a4"]
+[ext_resource type="PackedScene" uid="uid://c1b6k83o7sj2g" path="res://src/scenes/managers/upgrade_manager.tscn" id="4_4harg"]
 [ext_resource type="PackedScene" uid="uid://ctf3fi2ifpby" path="res://src/scenes/ui/pause_menu.tscn" id="4_cx4eu"]
 [ext_resource type="Texture2D" uid="uid://does24cgbwlq4" path="res://assets/images/environment/clip_mask.png" id="5_fub2y"]
 
@@ -18,12 +19,12 @@ size = Vector2(32, 314)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o81g6"]
 size = Vector2(450, 32)
 
-[node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_enemyManager", "_lobbyManager", "_spawner", "_playerSpawnPosition", "_backgroundRoot", "_backgroundMask", "_gameUI", "_pauseMenu")]
+[node name="Main" type="Node" unique_id=604678430 node_paths=PackedStringArray("_enemyManager", "_lobbyManager", "_spawner", "_centerPosition", "_backgroundRoot", "_backgroundMask", "_gameUI", "_pauseMenu")]
 script = ExtResource("1_ygj5l")
 _enemyManager = NodePath("Managers/EnemyManager")
 _lobbyManager = NodePath("Managers/LobbyManager")
 _spawner = NodePath("Components/MultiplayerSpawner")
-_playerSpawnPosition = NodePath("PlayerSpawnPosition")
+_centerPosition = NodePath("CenterPosition")
 _backgroundRoot = NodePath("BackgroundRoot")
 _backgroundMask = NodePath("BackgroundRoot/BackgroundMask")
 _gameUI = NodePath("GameUI")
@@ -37,6 +38,11 @@ _pauseMenu = NodePath("PauseMenu")
 _enemySpawnRoot = NodePath("../../YSortRoot")
 _spawnRect = NodePath("../../SpawnRect")
 _maxRounds = 100
+
+[node name="UpgradeManager" parent="Managers" unique_id=728940529 node_paths=PackedStringArray("_enemyManager", "_spawnRoot", "_spawnPosition") instance=ExtResource("4_4harg")]
+_enemyManager = NodePath("../EnemyManager")
+_spawnRoot = NodePath("../../YSortRoot")
+_spawnPosition = NodePath("../../CenterPosition")
 
 [node name="Components" type="Node" parent="." unique_id=976840215]
 
@@ -73,7 +79,7 @@ position = Vector2(320, 185)
 texture = ExtResource("2_rr2wm")
 metadata/_edit_lock_ = true
 
-[node name="PlayerSpawnPosition" type="Marker2D" parent="." unique_id=1967769786]
+[node name="CenterPosition" type="Marker2D" parent="." unique_id=1967769786]
 position = Vector2(320, 185)
 metadata/_edit_lock_ = true
 

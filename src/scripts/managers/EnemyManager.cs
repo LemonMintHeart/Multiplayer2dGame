@@ -16,6 +16,7 @@ public partial class EnemyManager : Node
     private const float Gamma = 2;     // 增长倍数 γ
     
     [Signal] public delegate void RoundChangedEventHandler(int roundNumber);
+    [Signal] public delegate void RoundClearedEventHandler();
     [Signal] public delegate void RoundCompletedEventHandler();
     [Signal] public delegate void GameCompletedEventHandler();
     
@@ -84,11 +85,9 @@ public partial class EnemyManager : Node
     private bool CheckRoundCompleted()
     {
         if (_roundTimer.IsStopped() && _spawnEnemyCount == 0) {
-            Debug.Print($"回合 {RoundCount} 结束");
-            EmitSignal(nameof(RoundCompleted));
-            RoundCount++;
             return true;
         }
+        
         return false;
     }
     
@@ -169,6 +168,13 @@ public partial class EnemyManager : Node
 
         return _spawnRect.GlobalPosition + new Vector2(x, y);
     }
+
+    private void EndRound()
+    {
+        Debug.Print($"回合 {RoundCount} 结束");
+        EmitSignal(nameof(RoundCompleted));
+        RoundCount++;
+    }
     
     // 游戏胜利
     private async void CompleteGameAsync()
@@ -186,6 +192,8 @@ public partial class EnemyManager : Node
             if (_roundCount >= _maxRounds) {
                 CompleteGameAsync();
             } else {
+                EmitSignal(nameof(RoundCleared));
+                EndRound();
                 BeginRound();
             }
         }
@@ -200,6 +208,8 @@ public partial class EnemyManager : Node
             if (_roundCount >= _maxRounds) {
                 CompleteGameAsync();
             } else {
+                EmitSignal(nameof(RoundCleared));
+                EndRound();
                 BeginRound();
             }
         }

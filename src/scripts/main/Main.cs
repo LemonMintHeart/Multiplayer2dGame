@@ -16,7 +16,7 @@ public partial class Main : Node
 	[Export] private EnemyManager _enemyManager;
 	[Export] private LobbyManager _lobbyManager;
 	[Export] private MultiplayerSpawner _spawner;
-	[Export] private Marker2D _playerSpawnPosition;
+	[Export] private Marker2D _centerPosition;
 	[Export] private Node2D _backgroundRoot;
 	[Export] private Sprite2D _backgroundMask;
 	[Export] private GameUI _gameUI;
@@ -55,7 +55,7 @@ public partial class Main : Node
 			Player player = (Player)_playerScene.Instantiate();
 			player.Name = "player_" + peerId;
 			player.DisplayName = playerName;
-			player.GlobalPosition = _playerSpawnPosition.GlobalPosition;
+			player.GlobalPosition = _centerPosition.GlobalPosition;
 
 			// 将玩家节点的网络权威移交给该对等端
 			player.InputMultiAuthority = peerId;

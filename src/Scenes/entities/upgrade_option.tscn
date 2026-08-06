@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://drobbco3f1ps8"]
+
+[ext_resource type="Script" uid="uid://bwl578debot50" path="res://src/scripts/entities/UpgradeOption.cs" id="1_ma7oj"]
+[ext_resource type="Script" uid="uid://cpn8ic8pwrw4a" path="res://src/scripts/components/HealthComponent.cs" id="2_nqxum"]
+[ext_resource type="PackedScene" uid="uid://bl7tgbs7eta5y" path="res://src/scenes/components/hurt_box_component.tscn" id="3_17jux"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lrn7f"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lrn7f"]
+radius = 8.0
+
+[node name="UpgradeOption" type="Node2D" unique_id=1208918674]
+script = ExtResource("1_ma7oj")
+
+[node name="Node" type="Node" parent="." unique_id=1920241014]
+
+[node name="HealthComponent" type="Node" parent="Node" unique_id=1526683434]
+script = ExtResource("2_nqxum")
+MaxHealth = 10
+metadata/_custom_type_script = "uid://cpn8ic8pwrw4a"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=11162055]
+texture = SubResource("PlaceholderTexture2D_lrn7f")
+
+[node name="HurtBoxComponent" parent="." unique_id=1221046782 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("3_17jux")]
+collision_mask = 4
+_healthComponent = NodePath("../Node/HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=901829440]
+shape = SubResource("CircleShape2D_lrn7f")
