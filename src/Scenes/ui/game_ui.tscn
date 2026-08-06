@@ -42,6 +42,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.09019608, 0.7294118, 0.49019608, 1)
+theme_override_constants/outline_size = 4
 text = "已准备"
 
 [node name="NotReadyLabel" type="Label" parent="MarginContainer/ReadyVBoxContainer" unique_id=1738028172]
@@ -49,19 +50,22 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(1, 0.33551362, 0.2695955, 1)
+theme_override_constants/outline_size = 4
 text = "未准备"
 
 [node name="TipLabel" type="Label" parent="MarginContainer/ReadyVBoxContainer" unique_id=1935942919]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+theme_override_constants/outline_size = 4
 text = "按下“R”键准备"
 
 [node name="ReadyCountLabel" type="Label" parent="MarginContainer/ReadyVBoxContainer" unique_id=8055420]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-text = "0/1 已准备"
+theme_override_constants/outline_size = 4
+text = "?/? 已准备"
 
 [node name="RoundVBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=706625870]
 visible = false
@@ -75,13 +79,15 @@ theme_override_constants/separation = -5
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-text = "回合 1"
+theme_override_constants/outline_size = 4
+text = "回合 ?"
 
 [node name="TimerLabel" type="Label" parent="MarginContainer/RoundVBoxContainer" unique_id=721520249]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-text = "10"
+theme_override_constants/outline_size = 4
+text = "??"
 
 [node name="HealthHBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1290736533]
 layout_mode = 2
@@ -117,6 +123,7 @@ theme_override_constants/separation = 0
 
 [node name="PlayerNameLabel" type="Label" parent="MarginContainer/HealthHBoxContainer/VBoxContainer" unique_id=1828057774]
 layout_mode = 2
+theme_override_constants/outline_size = 4
 text = "玩家名字"
 
 [node name="HealthProgressBar" type="ProgressBar" parent="MarginContainer/HealthHBoxContainer/VBoxContainer" unique_id=375872787]

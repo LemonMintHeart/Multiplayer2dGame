@@ -62,6 +62,7 @@ public partial class EnemyManager : Node
     public void StartGame()
     {
         if (IsMultiplayerAuthority()) {
+            RoundCount = 1;
             BeginRound();
         }
     }

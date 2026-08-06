@@ -29,21 +29,29 @@ public partial class GameUI : CanvasLayer
         _enemyManager.RoundChanged += OnRoundBegin;
         _lobbyManager.SelfPeerReady += OnSelfPeerReady;
         _lobbyManager.LobbyClosed += OnLobbyClosed;
-        
-        InitView();
-    }
+        _lobbyManager.PeerReadyStatesChanged += OnPeerReadyStatesChanged;
 
+        bool isSinglePlayer = Multiplayer.MultiplayerPeer is OfflineMultiplayerPeer;
+        
+        InitView(isSinglePlayer);
+    }
+    
     public override void _Process(double delta)
     {
         _timerLabel.Text = Math.Ceiling(_enemyManager.GetRoundTimerRemaining()).ToString(CultureInfo.CurrentCulture);
     }
 
-    private void InitView()
+    private void InitView(bool isSinglePlayer)
     {
-        _readyVBoxContainer.Visible = true;
-        _roundVBoxContainer.Visible = false;
-        _notReadyLabel.Visible = true;
-        _readyLabel.Visible = false;
+        if (isSinglePlayer) {
+            _readyVBoxContainer.Visible = false;
+            _roundVBoxContainer.Visible = true;
+        } else {
+            _readyVBoxContainer.Visible = true;
+            _roundVBoxContainer.Visible = false;
+            _notReadyLabel.Visible = true;
+            _readyLabel.Visible = false;
+        }
     }
 
     public void ConnectPlayer(Player player)
@@ -67,6 +75,11 @@ public partial class GameUI : CanvasLayer
         _readyLabel.Visible = true;
         _notReadyLabel.Visible = false;
         _tipLabel.Visible = false;
+    }
+    
+    private void OnPeerReadyStatesChanged(int readypeers, int totalpeers)
+    {
+        _readyCountLabel.Text = $"{readypeers}/{totalpeers} 已准备";
     }
     
     private void OnLobbyClosed()
