@@ -19,7 +19,8 @@ public partial class EnemyManager : Node
     [Signal] public delegate void RoundClearedEventHandler();
     [Signal] public delegate void RoundCompletedEventHandler();
     [Signal] public delegate void GameCompletedEventHandler();
-    
+
+    [Export] private UpgradeManager _upgradeManager;
     [Export] private Node _enemySpawnRoot;
     [Export] private Timer _spawnIntervalTimer;
     [Export] private Timer _roundTimer;
@@ -47,6 +48,7 @@ public partial class EnemyManager : Node
         
         if (IsMultiplayerAuthority()) {
             GameEvents.Instance.EnemyDied += OnEnemyDied;
+            _upgradeManager.AllUpgradeSelected += OnAllUpgradeSelected;
             _spawnIntervalTimer.Timeout += OnSpawnIntervalTimerTimeout;
             _roundTimer.Timeout += OnRoundTimerTimeout;
         }
@@ -193,8 +195,6 @@ public partial class EnemyManager : Node
                 CompleteGameAsync();
             } else {
                 EmitSignal(nameof(RoundCleared));
-                EndRound();
-                BeginRound();
             }
         }
     }
@@ -209,8 +209,6 @@ public partial class EnemyManager : Node
                 CompleteGameAsync();
             } else {
                 EmitSignal(nameof(RoundCleared));
-                EndRound();
-                BeginRound();
             }
         }
     }
@@ -221,4 +219,9 @@ public partial class EnemyManager : Node
         return _roundTimer.TimeLeft;
     }
     
+    private void OnAllUpgradeSelected()
+    {
+        EndRound();
+        BeginRound();
+    }
 }

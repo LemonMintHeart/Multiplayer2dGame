@@ -61,7 +61,7 @@ public partial class Main : Node
 			player.InputMultiAuthority = peerId;
 
 			if (IsMultiplayerAuthority()) {
-				_enemyManager.RoundCompleted += OnRoundCompleted;
+				_enemyManager.RoundCleared += OnRoundCleared;
 				_enemyManager.GameCompleted += OnGameCompleted;
 				player.PlayerDied += () => OnPlayerDied(peerId);
 
@@ -199,7 +199,7 @@ public partial class Main : Node
 		}
 	}
 
-	private void OnRoundCompleted()
+	private void OnRoundCleared()
 	{
 		RespawnDeadPeers();
 	}

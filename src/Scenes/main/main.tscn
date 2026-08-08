@@ -34,7 +34,8 @@ _pauseMenu = NodePath("PauseMenu")
 
 [node name="LobbyManager" parent="Managers" unique_id=947681695 instance=ExtResource("2_fup5m")]
 
-[node name="EnemyManager" parent="Managers" unique_id=1129145138 node_paths=PackedStringArray("_enemySpawnRoot", "_spawnRect") instance=ExtResource("2_32aa5")]
+[node name="EnemyManager" parent="Managers" unique_id=1129145138 node_paths=PackedStringArray("_upgradeManager", "_enemySpawnRoot", "_spawnRect") instance=ExtResource("2_32aa5")]
+_upgradeManager = NodePath("../UpgradeManager")
 _enemySpawnRoot = NodePath("../../YSortRoot")
 _spawnRect = NodePath("../../SpawnRect")
 _maxRounds = 100

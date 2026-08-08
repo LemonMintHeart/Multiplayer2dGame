@@ -10,14 +10,15 @@ size = Vector2(16, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_lrn7f"]
 radius = 8.0
 
-[node name="UpgradeOption" type="Node2D" unique_id=1208918674]
+[node name="UpgradeOption" type="Node2D" unique_id=1208918674 node_paths=PackedStringArray("_healthComponent")]
 script = ExtResource("1_ma7oj")
+_healthComponent = NodePath("Node/HealthComponent")
 
 [node name="Node" type="Node" parent="." unique_id=1920241014]
 
 [node name="HealthComponent" type="Node" parent="Node" unique_id=1526683434]
 script = ExtResource("2_nqxum")
-MaxHealth = 10
+MaxHealth = 5
 metadata/_custom_type_script = "uid://cpn8ic8pwrw4a"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=11162055]
