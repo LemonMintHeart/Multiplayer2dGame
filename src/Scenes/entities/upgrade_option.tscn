@@ -10,7 +10,7 @@ size = Vector2(16, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_lrn7f"]
 radius = 8.0
 
-[node name="UpgradeOption" type="Node2D" unique_id=1208918674 node_paths=PackedStringArray("_healthComponent", "_hurtBoxComponent")]
+[node name="UpgradeOption" type="Node2D" unique_id=1208918674 node_paths=PackedStringArray("_healthComponent", "_hurtBoxComponent") groups=["UpgradeOption"]]
 script = ExtResource("1_ma7oj")
 _healthComponent = NodePath("Node/HealthComponent")
 _hurtBoxComponent = NodePath("HurtBoxComponent")

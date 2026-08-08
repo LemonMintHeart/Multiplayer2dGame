@@ -8,6 +8,7 @@ using Multiplayer2DGame.scripts.main;
 
 namespace Multiplayer2DGame.scripts.entities;
 
+[GlobalClass, Icon("res://addons/at-icons/node2d/skull.svg")]
 public partial class Enemy : CharacterBody2D
 {
     [Export] private HealthComponent _healthComponent;

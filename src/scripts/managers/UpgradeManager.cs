@@ -36,8 +36,8 @@ public partial class UpgradeManager : Node
 		Array<int> allPeers = MultiplayerUtil.GetAllPeers(GetTree());
 
 		foreach (int connectedPeerId in allPeers) {
-			Array<string> selectedUpgrades =
-				[_availableUpgrades[0].ID, _availableUpgrades[0].ID, _availableUpgrades[0].ID];
+			// Array<string> selectedUpgrades =
+			// 	[_availableUpgrades[0].ID, _availableUpgrades[0].ID, _availableUpgrades[0].ID];
 			_peerUpgrades.Add(connectedPeerId, 
 				[_availableUpgrades[0], _availableUpgrades[0], _availableUpgrades[0]]);
 
@@ -45,36 +45,46 @@ public partial class UpgradeManager : Node
 				[_availableUpgrades[0], _availableUpgrades[0], _availableUpgrades[0]];
 
 			Array<UpgradeOption> upgradeOptions = CreateUpgradeOptionNodes(upgradeResources);
-			Array<string> upgradeNames = new Array<string>();
-			foreach (UpgradeOption option in upgradeOptions) {
-				option.SetPeerIdFilter(connectedPeerId);
-				long uid = ResourceUid.CreateId();
-				option.Name = uid.ToString();
+			// Array<string> upgradeNames = new Array<string>();
+
+			Array<Dictionary> selectedUpgrades = new Array<Dictionary>();
+			for (int i = 0; i < upgradeOptions.Count; i++) {
+				var upgradeOption = upgradeOptions[i];
+				var upgradeResource = upgradeResources[i];
 				
-				upgradeNames.Add(option.Name);
+				upgradeOptions[i].SetPeerIdFilter(connectedPeerId);
+				long uid = ResourceUid.CreateId(); 
+				upgradeOptions[i].Name = uid.ToString();
+				
+				selectedUpgrades.Add(new Dictionary {
+					["id"] = upgradeResource.ID,
+					["name"] = upgradeOption.Name
+				});
+				
+				upgradeOptions[i].Visible = connectedPeerId == MultiplayerPeer.TargetPeerServer;
 			}
 
 			if (connectedPeerId != MultiplayerPeer.TargetPeerServer) {
-				RpcId(connectedPeerId, MethodName.SetUpgradeOptions, selectedUpgrades, upgradeNames);
+				RpcId(connectedPeerId, MethodName.SetUpgradeOptions, selectedUpgrades);
 			}
 		}
 	}
 	
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-	private void SetUpgradeOptions(Array<string> upgradeIds, Array<string> upgradeNames)
+	private void SetUpgradeOptions(Array<Dictionary> selectedUpgrades)
 	{
 		Array<UpgradeResource> upgradeResources = new Array<UpgradeResource>();
 
-		foreach (string upgradeId in upgradeIds) {
-			UpgradeResource upgradeResource = _availableUpgrades.Cast<UpgradeResource>().FirstOrDefault(item => item.ID == upgradeId);
+		foreach (Dictionary upgrade in selectedUpgrades) {
+			UpgradeResource upgradeResource = _availableUpgrades.Cast<UpgradeResource>().FirstOrDefault(item => item.ID == (string)upgrade["id"]);
 			upgradeResources.Add(upgradeResource);
 		}
 
 		Array<UpgradeOption> upgradeOptionNodes = CreateUpgradeOptionNodes(upgradeResources);
 
-		if (upgradeOptionNodes.Count == upgradeNames.Count) {
+		if (upgradeOptionNodes.Count == selectedUpgrades.Count) {
 			for (int i = 0; i < upgradeOptionNodes.Count; i++) {
-				upgradeOptionNodes[i].Name = upgradeNames[i];
+				upgradeOptionNodes[i].Name = (string)selectedUpgrades[i]["name"];
 			}
 		} else {
 			GD.PushWarning("upgradeOptionNodes 与 upgradeNames 长度不一致！");

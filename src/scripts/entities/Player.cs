@@ -4,6 +4,7 @@ using Multiplayer2DGame.scripts.main;
 
 namespace Multiplayer2DGame.scripts.entities;
 
+[GlobalClass, Icon("res://addons/at-icons/node2d/person_body.svg")]
 public partial class Player : CharacterBody2D
 {
 	[Signal]

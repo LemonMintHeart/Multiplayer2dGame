@@ -31,10 +31,7 @@ public partial class LobbyManager : Node
 	public override void _Ready()
 	{
 		Multiplayer.PeerConnected += OnPeerConnected;
-		
-		if (IsMultiplayerAuthority()) {
-			Multiplayer.PeerDisconnected += OnPeerDisconnected;
-		}
+		Multiplayer.PeerDisconnected += OnPeerDisconnected;
 		
 		CallDeferred(GodotObject.MethodName.EmitSignal, nameof(PeerReadyStatesChanged), _readyPeerIds.Count, MultiplayerUtil.GetPeerCount(GetTree()));
 
@@ -108,14 +105,23 @@ public partial class LobbyManager : Node
 	
 	private void OnPeerDisconnected(long id)
 	{
-		if (_readyPeerIds.Contains((int)id)) {
-			Rpc(MethodName.RemoveReadyPeer, id);
+		int peerId = (int)id;
+
+		if (IsMultiplayerAuthority()) {
+			// 主机：通过 RPC 广播移除，所有端（含自己）统一更新 _readyPeerIds
+			if (_readyPeerIds.Contains(peerId)) {
+				Rpc(MethodName.RemoveReadyPeer, peerId);
+			}
+
+			// 判断全员准备 → 关闭大厅/开始游戏 只能由主机发起
+			if (!_isLobbyClosed) {
+				TryEmitAllPeersReady();
+			}
+		} else {
+			// 非主机客户端：直接从本地数组移除断连的 peer
+			_readyPeerIds.Remove(peerId);
 		}
 
-		if (!_isLobbyClosed) {
-			TryEmitAllPeersReady();	
-		}
-		
 		EmitSignal(nameof(PeerReadyStatesChanged), _readyPeerIds.Count, MultiplayerUtil.GetPeerCount(GetTree()));
 	}
 
@@ -174,6 +180,4 @@ public partial class LobbyManager : Node
 	{
 		IsLobbyClosed = true;
 	}
-
-
 }
