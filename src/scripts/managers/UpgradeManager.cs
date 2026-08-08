@@ -41,12 +41,27 @@ public partial class UpgradeManager : Node
 			_peerUpgrades.Add(connectedPeerId, 
 				[_availableUpgrades[0], _availableUpgrades[0], _availableUpgrades[0]]);
 
-			RpcId(connectedPeerId, MethodName.SetUpgradeOptions, selectedUpgrades);
+			Array<UpgradeResource> upgradeResources =
+				[_availableUpgrades[0], _availableUpgrades[0], _availableUpgrades[0]];
+
+			Array<UpgradeOption> upgradeOptions = CreateUpgradeOptionNodes(upgradeResources);
+			Array<string> upgradeNames = new Array<string>();
+			foreach (UpgradeOption option in upgradeOptions) {
+				option.SetPeerIdFilter(connectedPeerId);
+				long uid = ResourceUid.CreateId();
+				option.Name = uid.ToString();
+				
+				upgradeNames.Add(option.Name);
+			}
+
+			if (connectedPeerId != MultiplayerPeer.TargetPeerServer) {
+				RpcId(connectedPeerId, MethodName.SetUpgradeOptions, selectedUpgrades, upgradeNames);
+			}
 		}
 	}
-
+	
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-	private void SetUpgradeOptions(Array<string> upgradeIds)
+	private void SetUpgradeOptions(Array<string> upgradeIds, Array<string> upgradeNames)
 	{
 		Array<UpgradeResource> upgradeResources = new Array<UpgradeResource>();
 
@@ -54,12 +69,21 @@ public partial class UpgradeManager : Node
 			UpgradeResource upgradeResource = _availableUpgrades.Cast<UpgradeResource>().FirstOrDefault(item => item.ID == upgradeId);
 			upgradeResources.Add(upgradeResource);
 		}
-		
-		ShowUpgradeResources(upgradeResources);
-	}
 
-	private void ShowUpgradeResources(Array<UpgradeResource> upgradeResources)
+		Array<UpgradeOption> upgradeOptionNodes = CreateUpgradeOptionNodes(upgradeResources);
+
+		if (upgradeOptionNodes.Count == upgradeNames.Count) {
+			for (int i = 0; i < upgradeOptionNodes.Count; i++) {
+				upgradeOptionNodes[i].Name = upgradeNames[i];
+			}
+		} else {
+			GD.PushWarning("upgradeOptionNodes 与 upgradeNames 长度不一致！");
+		}
+	}
+	
+	private Array<UpgradeOption> CreateUpgradeOptionNodes(Array<UpgradeResource> upgradeResources)
 	{
+		Array<UpgradeOption> result = new Array<UpgradeOption>();
 		int initialX = -64, differenceX = 64;
 
 		for (int i = 0; i < upgradeResources.Count; i++) {
@@ -68,26 +92,26 @@ public partial class UpgradeManager : Node
 			upgradeOption.SetUpgradeIndex(i);
 			upgradeOption.SetUpgradeResource(upgradeResources[i]);
 			
+			// 设置升级选项属性
 			upgradeOption.GlobalPosition = _spawnPosition.GlobalPosition;
 			upgradeOption.GlobalPosition += Vector2.Right * (initialX + i * differenceX);
-			
+
 			_spawnRoot.AddChild(upgradeOption);
+			result.Add(upgradeOption);
 
 			upgradeOption.Selected += OnUpgradeOptionSelected;
 		}
+
+		return result;
 	}
-
-	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-	private void NotifyUpgradeSelected(int upgradeIndex)
+	
+	private void handleUpgradeSelected(int upgradeIndex, int forPeerId)
 	{
-		int peerId = Multiplayer.GetRemoteSenderId();
+		if (!_upgradablePeer.Contains(forPeerId)) return;
 		
-		if (!IsMultiplayerAuthority()) return;
-		if (!_upgradablePeer.Contains(peerId)) return;
-		
-		GD.Print($"对等端 {peerId} 已选择id为 {_peerUpgrades[peerId][upgradeIndex].ID} 的升级");
+		GD.Print($"对等端 {forPeerId} 已选择id为 {_peerUpgrades[forPeerId][upgradeIndex].ID} 的升级");
 
-		_upgradablePeer.Remove(peerId);
+		_upgradablePeer.Remove(forPeerId);
 		TryEmitAllUpgradeSelected();
 	}
 
@@ -110,8 +134,8 @@ public partial class UpgradeManager : Node
 		GenerateUpgradeOptions();
 	}
 	
-	private void OnUpgradeOptionSelected(int index)
+	private void OnUpgradeOptionSelected(int index, int forPeerId)
 	{
-		RpcId(MultiplayerPeer.TargetPeerServer, MethodName.NotifyUpgradeSelected, index);
+		handleUpgradeSelected(index, forPeerId);
 	}
 }

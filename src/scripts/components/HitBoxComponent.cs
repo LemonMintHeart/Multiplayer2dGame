@@ -9,7 +9,7 @@ public partial class HitBoxComponent : Area2D
     public delegate void HitDetectedEventHandler(HurtBoxComponent hurtBoxComponent);
     
     public int HitDamage = 1;
-    
+    public int SourcePeerId;
     
     public void RegisterHitHurtBox(HurtBoxComponent hurtBoxComponent)
     {

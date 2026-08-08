@@ -77,9 +77,9 @@ public partial class GameUI : CanvasLayer
         _tipLabel.Visible = false;
     }
     
-    private void OnPeerReadyStatesChanged(int readypeers, int totalpeers)
+    private void OnPeerReadyStatesChanged(int readyPeers, int totalPeers)
     {
-        _readyCountLabel.Text = $"{readypeers}/{totalpeers} 已准备";
+        _readyCountLabel.Text = $"{readyPeers}/{totalPeers} 已准备";
     }
     
     private void OnLobbyClosed()

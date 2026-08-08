@@ -97,6 +97,8 @@ public partial class Player : CharacterBody2D
 	{
 		Bullet bullet = (Bullet)_bulletScene.Instantiate();
 		bullet.GlobalPosition = _barrelPosition.GlobalPosition;
+		bullet.SourcePeerId = InputSynchronizer.GetMultiplayerAuthority();
+		
 		bullet.Initialize(InputSynchronizer.AimDirection);
 		GetParent().AddChild(bullet,true); // 第二个参数为true：会为节点生成一个有效的节点名称
 		_fireRateTimer.Start();

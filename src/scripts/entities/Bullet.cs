@@ -3,6 +3,7 @@ using Multiplayer2DGame.scripts.components;
 
 namespace Multiplayer2DGame.scripts.entities;
 
+[GlobalClass, Icon("res://addons/at-icons/node2d/bullet.svg")]
 public partial class Bullet : Node2D
 {
 	private const int Speed = 600;
@@ -11,6 +12,9 @@ public partial class Bullet : Node2D
 	[Export] private HitBoxComponent _hitBoxComponent;
 	
 	private Vector2 _direction;
+	private int _sourcePeerId;
+	
+	public int SourcePeerId;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -20,6 +24,8 @@ public partial class Bullet : Node2D
 			_lifeTimer.Timeout += OnLifeTimerTimeout;
 			_hitBoxComponent.HitDetected += OnHitHurtBox;
 		}
+
+		_hitBoxComponent.SourcePeerId = SourcePeerId;
 	}
 
 	public override void _PhysicsProcess(double delta)

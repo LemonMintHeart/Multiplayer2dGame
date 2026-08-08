@@ -115,6 +115,8 @@ public partial class LobbyManager : Node
 		if (!_isLobbyClosed) {
 			TryEmitAllPeersReady();	
 		}
+		
+		EmitSignal(nameof(PeerReadyStatesChanged), _readyPeerIds.Count, MultiplayerUtil.GetPeerCount(GetTree()));
 	}
 
 	// 请求对等端准备
