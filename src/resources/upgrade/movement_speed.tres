@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://78qebi3exceu"]
+
+[ext_resource type="Script" uid="uid://cjuriclkukagn" path="res://src/resources/upgrade/UpgradeResource.cs" id="1_8e8gt"]
+
+[resource]
+script = ExtResource("1_8e8gt")
+_id = "movement_speed"
+_displayName = "提升移动速度"
+_description = "移动速度提升15%"
+metadata/_custom_type_script = "uid://cjuriclkukagn"

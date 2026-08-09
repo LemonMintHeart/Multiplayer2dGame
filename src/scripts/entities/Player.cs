@@ -1,12 +1,15 @@
 using Godot;
 using Multiplayer2DGame.scripts.components;
 using Multiplayer2DGame.scripts.main;
+using Multiplayer2DGame.scripts.managers;
 
 namespace Multiplayer2DGame.scripts.entities;
 
 [GlobalClass, Icon("res://addons/at-icons/node2d/person_body.svg")]
 public partial class Player : CharacterBody2D
 {
+	private const float Base_Movement_Speed = 100;
+	
 	[Signal]
 	public delegate void PlayerDiedEventHandler();
 	
@@ -55,7 +58,7 @@ public partial class Player : CharacterBody2D
 		// 服务器处理同步数据
 		if (IsMultiplayerAuthority()) {
 			// 玩家移动
-			Velocity = InputSynchronizer.MoveDirection * 100;
+			Velocity = InputSynchronizer.MoveDirection * GetMovementSpeed();
 			MoveAndSlide();
 			// 玩家射击
 			if (InputSynchronizer.IsAttackPressed) {
@@ -65,6 +68,17 @@ public partial class Player : CharacterBody2D
 		
 		// 所有对等端实时更新
 		UpdateAimPosition();
+	}
+
+	private float GetMovementSpeed()
+	{
+		bool hasMovementUpgrade = UpgradeManager.PeerHasUpgrade(InputSynchronizer.GetMultiplayerAuthority(), "movement_speed");
+
+		if (hasMovementUpgrade) {
+			return Base_Movement_Speed * 1.15f;
+		} else {
+			return Base_Movement_Speed;
+		}
 	}
 
 	// 更新瞄准位置

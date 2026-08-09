@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_pl1dq")
-_id = "射速"
+_id = "fire_rate"
 _displayName = "提升攻击速度"
 _description = "攻击速度提升10%"
 metadata/_custom_type_script = "uid://cjuriclkukagn"
