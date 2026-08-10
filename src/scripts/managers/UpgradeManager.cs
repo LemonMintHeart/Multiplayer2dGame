@@ -10,7 +10,7 @@ namespace Multiplayer2DGame.scripts.managers;
 [GlobalClass, Icon("res://addons/at-icons/node/arrow_up.svg")]
 public partial class UpgradeManager : Node
 {
-	public static UpgradeManager Instance { get; private set; }
+	private static UpgradeManager Instance { get; set; }
 	
 	[Signal] public delegate void AllUpgradeSelectedEventHandler();
 	
@@ -22,17 +22,25 @@ public partial class UpgradeManager : Node
 	private PackedScene _upgradeOptionScene = ResourceLoader.Load<PackedScene>("uid://drobbco3f1ps8");
 	
 	private Dictionary<int, Array<UpgradeResource>> _peerUpgradeOptions = new Dictionary<int, Array<UpgradeResource>>();
-	private Dictionary<int, Array<UpgradeResource>> _peerUpgradesAcquired = new Dictionary<int, Array<UpgradeResource>>();
-
+	// private Dictionary<int, Array<UpgradeResource>> _peerUpgradesAcquired = new Dictionary<int, Array<UpgradeResource>>();
+	private Dictionary<int, Dictionary<string, int>> _peerUpgradesAcquired = new Dictionary<int, Dictionary<string, int>>();
+	
 	private Array<int> _upgradablePeers = new Array<int>();
 	
 	public static bool PeerHasUpgrade(int peerId, string upgradeId)
 	{
-		if (!IsInstanceValid(Instance)) return false;
+		return GetPeerUpgradeCount(peerId, upgradeId) > 0;
+	}
+
+	public static int GetPeerUpgradeCount(int peerId, string upgradeId)
+	{
+		if (!IsInstanceValid(Instance)) return 0;
 		
-		if (!Instance._peerUpgradesAcquired.TryGetValue(peerId, out Array<UpgradeResource> upgrades)) return false;
-		
-		return upgrades.Any(upgrade => upgrade.ID == upgradeId);
+		if (!Instance._peerUpgradesAcquired.TryGetValue(peerId, out Dictionary<string, int> upgrades)) return 0;
+
+		if (!upgrades.TryGetValue(upgradeId, out int count)) return 0;
+
+		return count;
 	}
 	
 	public override void _Ready()
@@ -61,15 +69,9 @@ public partial class UpgradeManager : Node
 			availableUpgradesCopy.Shuffle();
 
 			Array<UpgradeResource> chosenUpgrades = availableUpgradesCopy.Slice(0, 3);
-			// Array<string> selectedUpgrades =
-			// 	[_availableUpgrades[0].ID, _availableUpgrades[0].ID, _availableUpgrades[0].ID];
 			_peerUpgradeOptions.Add(connectedPeerId, chosenUpgrades);
 
-			// Array<UpgradeResource> upgradeResources =
-			// 	[_availableUpgrades[0], _availableUpgrades[0], _availableUpgrades[0]];
-
 			Array<UpgradeOption> upgradeOptions = CreateUpgradeOptionNodes(chosenUpgrades);
-			// Array<string> upgradeNames = new Array<string>();
 
 			Array<Dictionary> selectedUpgrades = new Array<Dictionary>();
 			for (int i = 0; i < upgradeOptions.Count; i++) {
@@ -144,17 +146,25 @@ public partial class UpgradeManager : Node
 		if (!_upgradablePeers.Contains(forPeerId)) return;
 
 		if (!_peerUpgradesAcquired.ContainsKey(forPeerId)) {
-			_peerUpgradesAcquired[forPeerId] = new Array<UpgradeResource>();
+			_peerUpgradesAcquired[forPeerId] = new Dictionary<string, int>();
 		}
 
-		Array<UpgradeResource> upgradeArray = _peerUpgradesAcquired[forPeerId];
+		Dictionary<string, int> upgradeDictionary = _peerUpgradesAcquired[forPeerId];
 		UpgradeResource chosenUpgrade = _peerUpgradeOptions[forPeerId][upgradeIndex];
-		upgradeArray.Add(chosenUpgrade);
 
-		GD.Print($"对等端 {forPeerId} 已选择id为 {_peerUpgradeOptions[forPeerId][upgradeIndex].ID} 的升级");
-
+		int upgradeCount = 0;
+		if (upgradeDictionary.ContainsKey(chosenUpgrade.ID)) {
+			upgradeCount = upgradeDictionary[chosenUpgrade.ID];
+		}
+		
+		upgradeDictionary[chosenUpgrade.ID] = upgradeCount + 1;
+		
+		// --------------------------------
 		_upgradablePeers.Remove(forPeerId);
 		TryEmitAllUpgradeSelected();
+		// --------------------------------
+		
+		GD.Print($"对等端 {forPeerId} 已选择id为 {_peerUpgradeOptions[forPeerId][upgradeIndex].ID} 的升级");
 	}
 
 	private void TryEmitAllUpgradeSelected()

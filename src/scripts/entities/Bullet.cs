@@ -14,6 +14,7 @@ public partial class Bullet : Node2D
 	private Vector2 _direction;
 	private int _sourcePeerId;
 	
+	public int Damage = 1;
 	public int SourcePeerId;
 	
 	// Called when the node enters the scene tree for the first time.
@@ -25,6 +26,7 @@ public partial class Bullet : Node2D
 			_hitBoxComponent.HitDetected += OnHitHurtBox;
 		}
 
+		_hitBoxComponent.HitDamage = Damage;
 		_hitBoxComponent.SourcePeerId = SourcePeerId;
 	}
 

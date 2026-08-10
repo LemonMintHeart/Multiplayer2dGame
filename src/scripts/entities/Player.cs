@@ -8,7 +8,9 @@ namespace Multiplayer2DGame.scripts.entities;
 [GlobalClass, Icon("res://addons/at-icons/node2d/person_body.svg")]
 public partial class Player : CharacterBody2D
 {
-	private const float Base_Movement_Speed = 100;
+	private const float BaseFireRate = 0.25f;
+	private const int BaseBulletDamage = 1;
+	private const float BaseMovementSpeed = 100;
 	
 	[Signal]
 	public delegate void PlayerDiedEventHandler();
@@ -70,15 +72,27 @@ public partial class Player : CharacterBody2D
 		UpdateAimPosition();
 	}
 
+	private float GetFireRate()
+	{
+		int fireRateUpgradeCount = UpgradeManager.GetPeerUpgradeCount(InputSynchronizer.GetMultiplayerAuthority(), "fire_rate");
+
+		return BaseFireRate * (1 - fireRateUpgradeCount * 0.1f);
+	}
+
+	private int GetBulletDamage()
+	{
+		int damageCount = UpgradeManager.GetPeerUpgradeCount(InputSynchronizer.GetMultiplayerAuthority(), "damage");
+
+		return BaseBulletDamage + damageCount;
+	}
+
 	private float GetMovementSpeed()
 	{
-		bool hasMovementUpgrade = UpgradeManager.PeerHasUpgrade(InputSynchronizer.GetMultiplayerAuthority(), "movement_speed");
+		int movementUpgradeCount = UpgradeManager.GetPeerUpgradeCount(InputSynchronizer.GetMultiplayerAuthority(), "movement_speed");
 
-		if (hasMovementUpgrade) {
-			return Base_Movement_Speed * 1.15f;
-		} else {
-			return Base_Movement_Speed;
-		}
+		float speedModifier = 1 + movementUpgradeCount * 0.15f;
+
+		return BaseMovementSpeed * speedModifier;
 	}
 
 	// 更新瞄准位置
@@ -112,10 +126,12 @@ public partial class Player : CharacterBody2D
 	{
 		Bullet bullet = (Bullet)_bulletScene.Instantiate();
 		bullet.GlobalPosition = _barrelPosition.GlobalPosition;
+		bullet.Damage = GetBulletDamage();
 		bullet.SourcePeerId = InputSynchronizer.GetMultiplayerAuthority();
 		
 		bullet.Initialize(InputSynchronizer.AimDirection);
 		GetParent().AddChild(bullet,true); // 第二个参数为true：会为节点生成一个有效的节点名称
+		_fireRateTimer.WaitTime = GetFireRate();
 		_fireRateTimer.Start();
 	}
 
