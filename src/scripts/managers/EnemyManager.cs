@@ -48,7 +48,7 @@ public partial class EnemyManager : Node
         
         if (IsMultiplayerAuthority()) {
             GameEvents.Instance.EnemyDied += OnEnemyDied;
-            _upgradeManager.AllUpgradeSelected += OnAllUpgradeSelected;
+            _upgradeManager.UpgradesCompleted += OnUpgradesCompleted;
             _spawnIntervalTimer.Timeout += OnSpawnIntervalTimerTimeout;
             _roundTimer.Timeout += OnRoundTimerTimeout;
         }
@@ -219,7 +219,7 @@ public partial class EnemyManager : Node
         return _roundTimer.TimeLeft;
     }
     
-    private void OnAllUpgradeSelected()
+    private void OnUpgradesCompleted()
     {
         EndRound();
         BeginRound();

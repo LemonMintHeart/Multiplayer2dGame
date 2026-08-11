@@ -19,6 +19,10 @@ public partial class UpgradeOption : Node2D
 
     public override void _Ready()
     {
+        if (IsMultiplayerAuthority()) {
+            Multiplayer.PeerDisconnected += OnPeerDisconnected;
+        }
+        
         _healthComponent.Died += OnDied;
         
         _hurtBoxComponent.PeerIdFilter = _peerIdFilter; 
@@ -40,8 +44,13 @@ public partial class UpgradeOption : Node2D
         _assignedResource = upgradeResource;
     }
 
+    private void Kill()
+    {
+        QueueFree();
+    }
+
     [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    public void Kill()
+    private void KillAll()
     {
         Array<Node> upgradeOptions = GetTree().GetNodesInGroup("UpgradeOption");
 
@@ -49,7 +58,7 @@ public partial class UpgradeOption : Node2D
             if (node is not UpgradeOption upgradeOption) continue;
 
             if (upgradeOption._peerIdFilter == _peerIdFilter) {
-                upgradeOption.QueueFree();
+                upgradeOption.Kill();
             }
         }
     }
@@ -59,9 +68,16 @@ public partial class UpgradeOption : Node2D
         EmitSignal(nameof(Selected), _upgradeIndex, _peerIdFilter);
         
         // 仅向服务器和选择升级的客户端发起销毁
-        RpcId(MultiplayerPeer.TargetPeerServer, MethodName.Kill);
+        RpcId(MultiplayerPeer.TargetPeerServer, MethodName.KillAll);
         if (_peerIdFilter != MultiplayerPeer.TargetPeerServer) {
-            RpcId(_peerIdFilter, MethodName.Kill);
+            RpcId(_peerIdFilter, MethodName.KillAll);
+        }
+    }
+    
+    private void OnPeerDisconnected(long id)
+    {
+        if ((int)id == _peerIdFilter) {
+            Kill();
         }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Godot;
 using Godot.Collections;
@@ -12,7 +13,7 @@ public partial class UpgradeManager : Node
 {
 	private static UpgradeManager Instance { get; set; }
 	
-	[Signal] public delegate void AllUpgradeSelectedEventHandler();
+	[Signal] public delegate void UpgradesCompletedEventHandler();
 	
 	[Export] private EnemyManager _enemyManager;
 	[Export] private Array<UpgradeResource> _availableUpgrades;
@@ -22,10 +23,9 @@ public partial class UpgradeManager : Node
 	private PackedScene _upgradeOptionScene = ResourceLoader.Load<PackedScene>("uid://drobbco3f1ps8");
 	
 	private Dictionary<int, Array<UpgradeResource>> _peerUpgradeOptions = new Dictionary<int, Array<UpgradeResource>>();
-	// private Dictionary<int, Array<UpgradeResource>> _peerUpgradesAcquired = new Dictionary<int, Array<UpgradeResource>>();
 	private Dictionary<int, Dictionary<string, int>> _peerUpgradesAcquired = new Dictionary<int, Dictionary<string, int>>();
 	
-	private Array<int> _upgradablePeers = new Array<int>();
+	private Array<int> _outstandingPeersToUpgrade = new Array<int>();
 	
 	public static bool PeerHasUpgrade(int peerId, string upgradeId)
 	{
@@ -51,19 +51,21 @@ public partial class UpgradeManager : Node
 			GD.PushWarning("UpgradeManager 已存在单例！");
 		}
 		
+		if (IsMultiplayerAuthority()) {
+			Multiplayer.PeerDisconnected += OnPeerDisconnected;
+		}
+		
 		_enemyManager.RoundCleared += OnRoundCleared;
 	}
-	
-
 
 	private void GenerateUpgradeOptions()
 	{
 		_peerUpgradeOptions.Clear();
-		_upgradablePeers = MultiplayerUtil.GetAllPeers(GetTree());
 		
 		Array<int> allPeers = MultiplayerUtil.GetAllPeers(GetTree());
 
 		foreach (int connectedPeerId in allPeers) {
+			_outstandingPeersToUpgrade.Add(connectedPeerId);
 			
 			Array<UpgradeResource> availableUpgradesCopy = new Array<UpgradeResource>(_availableUpgrades);
 			availableUpgradesCopy.Shuffle();
@@ -143,7 +145,7 @@ public partial class UpgradeManager : Node
 	
 	private void handleUpgradeSelected(int upgradeIndex, int forPeerId)
 	{
-		if (!_upgradablePeers.Contains(forPeerId)) return;
+		if (!_outstandingPeersToUpgrade.Contains(forPeerId)) return;
 
 		if (!_peerUpgradesAcquired.ContainsKey(forPeerId)) {
 			_peerUpgradesAcquired[forPeerId] = new Dictionary<string, int>();
@@ -159,26 +161,24 @@ public partial class UpgradeManager : Node
 		
 		upgradeDictionary[chosenUpgrade.ID] = upgradeCount + 1;
 		
-		// --------------------------------
-		_upgradablePeers.Remove(forPeerId);
-		TryEmitAllUpgradeSelected();
-		// --------------------------------
+		_outstandingPeersToUpgrade.Remove(forPeerId);
+		TryEmitUpgradesCompleted();
 		
 		GD.Print($"对等端 {forPeerId} 已选择id为 {_peerUpgradeOptions[forPeerId][upgradeIndex].ID} 的升级");
 	}
 
-	private void TryEmitAllUpgradeSelected()
+	private void TryEmitUpgradesCompleted()
 	{
 		if (!IsMultiplayerAuthority()) return;
 		
-		if (CheckAllUpgradeSelected()) {
-			EmitSignal(nameof(AllUpgradeSelected));
+		if (CheckUpgradesComplete()) {
+			EmitSignal(nameof(UpgradesCompleted));
 		}
 	}
 
-	private bool CheckAllUpgradeSelected()
+	private bool CheckUpgradesComplete()
 	{
-		return _upgradablePeers.Count == 0;
+		return _outstandingPeersToUpgrade.Count == 0;
 	}
 
 	private void OnRoundCleared()
@@ -189,5 +189,15 @@ public partial class UpgradeManager : Node
 	private void OnUpgradeOptionSelected(int index, int forPeerId)
 	{
 		handleUpgradeSelected(index, forPeerId);
+	}
+	
+	private void OnPeerDisconnected(long peerId)
+	{
+		int id = (int)peerId;
+		
+		if (_outstandingPeersToUpgrade.Contains(id)) {
+			_outstandingPeersToUpgrade.Remove(id);
+			TryEmitUpgradesCompleted();
+		}
 	}
 }
