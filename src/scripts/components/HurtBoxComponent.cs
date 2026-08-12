@@ -21,6 +21,8 @@ public partial class HurtBoxComponent : Area2D
 
     private void HandleHurt(HitBoxComponent hitBoxComponent)
     {
+        if (hitBoxComponent.IsHitHandled) return;
+        
         hitBoxComponent.RegisterHitHurtBox(this);
         _healthComponent.TakeDamage(hitBoxComponent.HitDamage);
         

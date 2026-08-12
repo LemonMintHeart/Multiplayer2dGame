@@ -57,6 +57,7 @@ public partial class Bullet : Node2D
 	// 注册碰撞函数
 	private void RegisterCollision()
 	{
+		_hitBoxComponent.IsHitHandled = true;
 		QueueFree();
 	}
 }

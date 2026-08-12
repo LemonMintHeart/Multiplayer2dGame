@@ -10,6 +10,7 @@ public partial class HitBoxComponent : Area2D
     
     public int HitDamage { get; set; } = 1;
     public int SourcePeerId;
+    public bool IsHitHandled;
     
     public void RegisterHitHurtBox(HurtBoxComponent hurtBoxComponent)
     {
