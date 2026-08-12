@@ -22,6 +22,8 @@ public partial class Player : CharacterBody2D
 	[Export] private Node2D _weaponRoot;
 	[Export] private Timer _fireRateTimer;
 	[Export] private Marker2D _barrelPosition;
+	[Export] private CollisionShape2D _activationCollisionShape;
+	
 	[Export] private Label _playerNameLabel;
 
 	private PackedScene _bulletScene = ResourceLoader.Load<PackedScene>("uid://5o1sqv3stj82");
@@ -44,6 +46,9 @@ public partial class Player : CharacterBody2D
 		
 		// 设置输入权限
 		InputSynchronizer.SetMultiplayerAuthority(InputMultiAuthority);
+		
+		// 设置当前玩家的激活区域为开启状态
+		_activationCollisionShape.Disabled = !InputSynchronizer.IsMultiplayerAuthority();
 
 		// 判断是否显示玩家名称
 		if (Multiplayer.MultiplayerPeer is OfflineMultiplayerPeer || // 如果是单人游戏

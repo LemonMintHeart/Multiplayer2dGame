@@ -122,7 +122,7 @@ public partial class UpgradeManager : Node
 	private Array<UpgradeOption> CreateUpgradeOptionNodes(Array<UpgradeResource> upgradeResources)
 	{
 		Array<UpgradeOption> result = new Array<UpgradeOption>();
-		int initialX = -64, differenceX = 64;
+		int initialX = -96, differenceX = 96;
 
 		for (int i = 0; i < upgradeResources.Count; i++) {
 			UpgradeOption upgradeOption = _upgradeOptionScene.Instantiate<UpgradeOption>();

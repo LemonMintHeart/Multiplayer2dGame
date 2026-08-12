@@ -83,7 +83,10 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_630vu"]
 radius = 7.0
 
-[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "HealthComponent", "_animationPlayer", "_visuals", "_weaponRoot", "_fireRateTimer", "_barrelPosition", "_playerNameLabel") groups=["Player"]]
+[sub_resource type="CircleShape2D" id="CircleShape2D_lrn7f"]
+radius = 16.0
+
+[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "HealthComponent", "_animationPlayer", "_visuals", "_weaponRoot", "_fireRateTimer", "_barrelPosition", "_activationCollisionShape", "_playerNameLabel") groups=["Player"]]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_lvvd8")
@@ -94,6 +97,7 @@ _visuals = NodePath("Visuals")
 _weaponRoot = NodePath("Visuals/WeaponRoot")
 _fireRateTimer = NodePath("Components/FireRateTimer")
 _barrelPosition = NodePath("Visuals/WeaponRoot/WeaponAnimationRoot/BarrelPosition")
+_activationCollisionShape = NodePath("ActivationArea/ActivationCollisionShape")
 _playerNameLabel = NodePath("PlayerNameLabel")
 
 [node name="Components" type="Node" parent="." unique_id=1871664068]
@@ -169,3 +173,11 @@ shape = SubResource("CircleShape2D_4pcbe")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=917518008]
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_630vu")
+
+[node name="ActivationArea" type="Area2D" parent="." unique_id=1426151453]
+position = Vector2(0, -12)
+collision_layer = 32
+collision_mask = 0
+
+[node name="ActivationCollisionShape" type="CollisionShape2D" parent="ActivationArea" unique_id=1753856840]
+shape = SubResource("CircleShape2D_lrn7f")

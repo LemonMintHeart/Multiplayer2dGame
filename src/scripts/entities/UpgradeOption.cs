@@ -15,6 +15,11 @@ public partial class UpgradeOption : Node2D
     [Export] private HurtBoxComponent _hurtBoxComponent;
     [Export] private AnimationPlayer _animationPlayer;
     [Export] private HitFlashSpriteComponent _hitFlashSpriteComponent;
+    [Export] private Area2D _playerDetectionArea;
+    
+    [Export] private VBoxContainer _infoContainer;
+    [Export] private Label _titleLabel;
+    [Export] private Label _descriptionLabel;
     
     private PackedScene _impactParticlesScene = ResourceLoader.Load<PackedScene>("uid://d34lp4kelagdg");
     private PackedScene _groundParticlesScene = ResourceLoader.Load<PackedScene>("uid://dxv6184y4etk4");
@@ -30,10 +35,14 @@ public partial class UpgradeOption : Node2D
         }
         
         _healthComponent.Died += OnDied;
-        _hurtBoxComponent.HurtReceived += OnHurtReceived; 
-        
+        _hurtBoxComponent.HurtReceived += OnHurtReceived;
+        _playerDetectionArea.AreaEntered += OnPlayerDetectionAreaEntered;
+        _playerDetectionArea.AreaExited += OnPlayerDetectionAreaExited;
+
+        _infoContainer.Visible = false;
         _hitFlashSpriteComponent.Scale = Vector2.Zero;
         SetPeerIdFilter(_peerIdFilter);
+        UpdateInfo();
     }
 
     public void SetUpgradeIndex(int index)
@@ -51,6 +60,17 @@ public partial class UpgradeOption : Node2D
     public void SetUpgradeResource(UpgradeResource upgradeResource)
     {
         _assignedResource = upgradeResource;
+        
+        UpdateInfo();
+    }
+
+    private void UpdateInfo()
+    {
+        if (!IsInstanceValid(_titleLabel) || !IsInstanceValid(_descriptionLabel)) return;
+        if (_assignedResource == null) return;
+        
+        _titleLabel.Text = _assignedResource.DisplayName;
+        _descriptionLabel.Text = _assignedResource.Description;
     }
 
     public void PlayIn(float delay = 0f)
@@ -111,6 +131,16 @@ public partial class UpgradeOption : Node2D
                 }
             }
         }
+    }
+    
+    private void OnPlayerDetectionAreaEntered(Area2D area)
+    {
+        _infoContainer.Visible = true;
+    }
+    
+    private void OnPlayerDetectionAreaExited(Area2D area)
+    {
+        _infoContainer.Visible = false;
     }
     
     // 升级选项受击时调用
