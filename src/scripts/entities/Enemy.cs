@@ -15,6 +15,7 @@ public partial class Enemy : CharacterBody2D
     [Export] private Timer _targetAcquisitionTimer;
     [Export] private Timer _attackCooldownTimer;
     [Export] private Timer _chargeTimer;
+    [Export] private AnimationPlayer _animationPlayer;
     [Export] private Node2D _visuals;
     [Export] private CollisionShape2D _hitBoxCollisionShape;
     [Export] private HurtBoxComponent _hurtBoxComponent;
@@ -87,13 +88,13 @@ public partial class Enemy : CharacterBody2D
         _stateMachine = new CallableStateMachine<EnemyState>();
 		
         // 添加生成状态
-        _stateMachine.AddStates(EnemyState.Spawn, new Callable(this, nameof(ProcessSpawn)), new Callable(this, nameof(EnterSpawn)), new Callable(this, nameof(ExitSpawn)));
+        _stateMachine.AddStates(EnemyState.Spawn, new Callable(this, MethodName.ProcessSpawn), new Callable(this, MethodName.EnterSpawn), new Callable(this, MethodName.ExitSpawn));
         // 添加普通状态
-        _stateMachine.AddStates(EnemyState.Normal, new Callable(this, nameof(ProcessNormal)), new Callable(this, nameof(EnterNormal)), new Callable());
+        _stateMachine.AddStates(EnemyState.Normal, new Callable(this, MethodName.ProcessNormal), new Callable(this, MethodName.EnterNormal), new Callable(this, MethodName.ExitNormal));
         // 添加蓄力状态
-        _stateMachine.AddStates(EnemyState.Charge, new Callable(this, nameof(ProcessCharge)), new Callable(this, nameof(EnterCharge)), new Callable(this, nameof(ExitCharge)));
+        _stateMachine.AddStates(EnemyState.Charge, new Callable(this, MethodName.ProcessCharge), new Callable(this, MethodName.EnterCharge), new Callable(this, MethodName.ExitCharge));
         // 添加攻击状态
-        _stateMachine.AddStates(EnemyState.Attack, new Callable(this, nameof(ProcessAttack)), new Callable(this, nameof(EnterAttack)), new Callable(this, nameof(ExitAttack)));
+        _stateMachine.AddStates(EnemyState.Attack, new Callable(this, MethodName.ProcessAttack), new Callable(this, MethodName.EnterAttack), new Callable(this, MethodName.ExitAttack));
         
         // 注册普通=>蓄力条件
         _stateMachine.AddTransition(EnemyState.Normal, EnemyState.Charge, new Callable(this, nameof(CanNormalToCharge)));
@@ -124,6 +125,9 @@ public partial class Enemy : CharacterBody2D
             AcquireTarget();
             _targetAcquisitionTimer.Start();
         }
+        
+        // 播放动画
+        _animationPlayer.Play("run");
     }
 
     private void ProcessNormal()
@@ -138,6 +142,11 @@ public partial class Enemy : CharacterBody2D
         }
         
         Flip();
+    }
+
+    private void ExitNormal()
+    {
+        _animationPlayer.Play("RESET");
     }
     
     private void EnterCharge()

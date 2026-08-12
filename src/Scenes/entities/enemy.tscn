@@ -20,7 +20,45 @@ properties/2/path = NodePath(".:CurrentState")
 properties/2/spawn = true
 properties/2/replication_mode = 2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pqhrd"]
+[sub_resource type="Animation" id="Animation_pqhrd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/HitFlashSpriteComponent:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xyh8c"]
+resource_name = "run"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/HitFlashSpriteComponent:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 0.8), Vector2(0.8, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w6h8j"]
+_data = {
+&"RESET": SubResource("Animation_pqhrd"),
+&"run": SubResource("Animation_xyh8c")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lj8ur"]
 resource_local_to_scene = true
 shader = ExtResource("4_xyh8c")
 shader_parameter/percent = 0.0
@@ -34,7 +72,7 @@ size = Vector2(16, 23)
 [sub_resource type="CircleShape2D" id="CircleShape2D_e1bd7"]
 radius = 5.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_healthComponent", "_targetAcquisitionTimer", "_attackCooldownTimer", "_chargeTimer", "_visuals", "_hitBoxCollisionShape", "_hurtBoxComponent", "_attackAlertSprite")]
+[node name="Enemy" type="CharacterBody2D" unique_id=219337708 node_paths=PackedStringArray("_healthComponent", "_targetAcquisitionTimer", "_attackCooldownTimer", "_chargeTimer", "_animationPlayer", "_visuals", "_hitBoxCollisionShape", "_hurtBoxComponent", "_attackAlertSprite")]
 collision_layer = 16
 collision_mask = 17
 motion_mode = 1
@@ -43,6 +81,7 @@ _healthComponent = NodePath("Components/HealthComponent")
 _targetAcquisitionTimer = NodePath("Components/TargetAcquisitionTimer")
 _attackCooldownTimer = NodePath("Components/AttackCooldownTimer")
 _chargeTimer = NodePath("Components/ChargeTimer")
+_animationPlayer = NodePath("AnimationPlayer")
 _visuals = NodePath("Visuals")
 _hitBoxCollisionShape = NodePath("HitBoxComponent/HitBoxCollisionShape")
 _hurtBoxComponent = NodePath("HurtBoxComponent")
@@ -69,10 +108,14 @@ one_shot = true
 wait_time = 0.5
 one_shot = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1855224594]
+libraries/ = SubResource("AnimationLibrary_w6h8j")
+speed_scale = 0.5
+
 [node name="Visuals" type="Node2D" parent="." unique_id=1079996994]
 
 [node name="HitFlashSpriteComponent" parent="Visuals" unique_id=650898252 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("3_pqhrd")]
-material = SubResource("ShaderMaterial_pqhrd")
+material = SubResource("ShaderMaterial_lj8ur")
 texture = ExtResource("3_dkt1s")
 centered = false
 offset = Vector2(-8, -23)

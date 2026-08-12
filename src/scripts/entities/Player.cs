@@ -17,7 +17,8 @@ public partial class Player : CharacterBody2D
 	
 	[Export] public PlayerInputSynchronizerComponent InputSynchronizer { get; set; } // 玩家输入同步组件
 	[Export] public HealthComponent HealthComponent { get; private set; }
-	[Export] private AnimationPlayer _animationPlayer;
+	[Export] private AnimationPlayer _bodyAnimationPlayer;
+	[Export] private AnimationPlayer _weaponAnimationPlayer;
 	[Export] private Node2D _visuals;
 	[Export] private Node2D _weaponRoot;
 	[Export] private Timer _fireRateTimer;
@@ -57,6 +58,16 @@ public partial class Player : CharacterBody2D
 			_playerNameLabel.Visible = false; // 不显示名称
 		} else { // 如果是多人游戏中的其他玩家
 			_playerNameLabel.Text = DisplayName; // 显示名称
+		}
+	}
+
+	public override void _Process(double delta)
+	{
+		// 播放角色动画
+		if (Mathf.IsZeroApprox(InputSynchronizer.MoveDirection.LengthSquared())) {
+			_bodyAnimationPlayer.Play("RESET");
+		} else {
+			_bodyAnimationPlayer.Play("run");
 		}
 	}
 
@@ -143,10 +154,10 @@ public partial class Player : CharacterBody2D
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
 	private void PlayFireAnimation()
 	{
-		if (_animationPlayer.IsPlaying()) {
-			_animationPlayer.Stop();
+		if (_weaponAnimationPlayer.IsPlaying()) {
+			_weaponAnimationPlayer.Stop();
 		}
-		_animationPlayer.Play("fire");
+		_weaponAnimationPlayer.Play("fire");
 	}
 
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]

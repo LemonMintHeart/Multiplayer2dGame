@@ -1,9 +1,9 @@
 [
   {
     "id": "TASK_1",
-    "priority": "MEDIUM",
+    "priority": "HIGH",
     "tags": [
-      "逻辑"
+      "错误"
     ],
     "title": "子弹射速衰减公式",
     "description": "子弹射速衰减公式",
@@ -115,6 +115,78 @@
         "minute": 10,
         "second": 36,
         "nano": 509751400
+      }
+    },
+    "isImported": false
+  },
+  {
+    "id": "TASK_21",
+    "priority": "HIGH",
+    "tags": [
+      "错误"
+    ],
+    "title": "升级选项全部显示再开启碰撞",
+    "description": "",
+    "status": "TODO",
+    "date": {
+      "date": {
+        "year": 2026,
+        "month": 8,
+        "day": 12
+      },
+      "time": {
+        "hour": 16,
+        "minute": 14,
+        "second": 49,
+        "nano": 638154400
+      }
+    },
+    "isImported": false
+  },
+  {
+    "id": "TASK_28",
+    "priority": "MEDIUM",
+    "tags": [
+      "逻辑"
+    ],
+    "title": "回合清理后提示1s再出现升级",
+    "description": "",
+    "status": "TODO",
+    "date": {
+      "date": {
+        "year": 2026,
+        "month": 8,
+        "day": 12
+      },
+      "time": {
+        "hour": 16,
+        "minute": 15,
+        "second": 49,
+        "nano": 975384900
+      }
+    },
+    "isImported": false
+  },
+  {
+    "id": "TASK_64",
+    "priority": "MEDIUM",
+    "tags": [
+      "视图"
+    ],
+    "title": "升级显示为增加...和增加到...",
+    "description": "",
+    "status": "TODO",
+    "date": {
+      "date": {
+        "year": 2026,
+        "month": 8,
+        "day": 12
+      },
+      "time": {
+        "hour": 16,
+        "minute": 26,
+        "second": 6,
+        "nano": 723682500
       }
     },
     "isImported": false
