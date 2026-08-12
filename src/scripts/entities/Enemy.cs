@@ -11,6 +11,8 @@ namespace Multiplayer2DGame.scripts.entities;
 [GlobalClass, Icon("res://addons/at-icons/node2d/skull.svg")]
 public partial class Enemy : CharacterBody2D
 {
+    public static int ExtraMaxHealth = 0;
+    
     [Export] private HealthComponent _healthComponent;
     [Export] private Timer _targetAcquisitionTimer;
     [Export] private Timer _attackCooldownTimer;
@@ -20,8 +22,6 @@ public partial class Enemy : CharacterBody2D
     [Export] private CollisionShape2D _hitBoxCollisionShape;
     [Export] private HurtBoxComponent _hurtBoxComponent;
     [Export] private Sprite2D _attackAlertSprite;
-    
-    public static int ExtraMaxHealth = 0;
     
     private PackedScene _impactParticlesScene = ResourceLoader.Load<PackedScene>("uid://d34lp4kelagdg");
     private PackedScene _groundParticlesScene = ResourceLoader.Load<PackedScene>("uid://dxv6184y4etk4");

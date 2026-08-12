@@ -30,6 +30,8 @@ public partial class Player : CharacterBody2D
 
 	private PackedScene _bulletScene = ResourceLoader.Load<PackedScene>("uid://5o1sqv3stj82");
 	private PackedScene _muzzleFlashScene = ResourceLoader.Load<PackedScene>("uid://beuujk5188e2g");
+	private PackedScene _groundParticlesScene = ResourceLoader.Load<PackedScene>("uid://chytgj4xilsce");
+	
 	private bool _isDying;
 	
 	public int InputMultiAuthority { get; set; } // 输入权限
@@ -180,8 +182,13 @@ public partial class Player : CharacterBody2D
 	}
 	
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
-	private void StartInvulnerability()
+	private void PlayHurtEffects()
 	{
+		if (InputSynchronizer.IsMultiplayerAuthority()) {
+			ShakeCamera();
+		}
+		SpawnGroundParticles();
+		
 		_hurtBoxComponent.DisableCollisions = true;
 		
 		Tween tween = CreateTween();
@@ -190,6 +197,21 @@ public partial class Player : CharacterBody2D
 		tween.TweenProperty(_visuals, "visible", true, 0.1f);
 
 		tween.Finished += () => _hurtBoxComponent.DisableCollisions = false;
+	}
+	
+	// 生成玩家受伤后地面粒子
+	private void SpawnGroundParticles()
+	{
+		GpuParticles2D groundParticles = (GpuParticles2D)_groundParticlesScene.Instantiate();
+		groundParticles.GlobalPosition = GlobalPosition;
+        
+		Node2D background = Main.BackgroundMask;
+		if (IsInstanceValid(background)) {
+			background.AddChild(groundParticles);
+		} else {
+			GD.PushWarning("粒子未找到背景根节点！");
+			GetParent().AddChild(groundParticles);
+		}
 	}
 	
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -211,7 +233,7 @@ public partial class Player : CharacterBody2D
 
 	private void OnHurtReceived()
 	{
-		Rpc(MethodName.StartInvulnerability);
+		Rpc(MethodName.PlayHurtEffects);
 	}
 
 	private async void OnDiedAsync()
