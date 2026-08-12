@@ -5,12 +5,12 @@ namespace Multiplayer2DGame.scripts.components;
 [GlobalClass, Icon("res://addons/at-icons/node2d/box_wireframe.svg")]
 public partial class HurtBoxComponent : Area2D
 {
-    [Signal]
-    public delegate void HurtReceivedEventHandler();
+    [Signal] public delegate void HurtReceivedEventHandler();
     
     [Export] private HealthComponent _healthComponent;
 
     public int PeerIdFilter = -1; // -1 表示未配置对等端过滤器
+    public bool DisableCollisions;
     
     public override void _Ready()
     {
@@ -21,7 +21,7 @@ public partial class HurtBoxComponent : Area2D
 
     private void HandleHurt(HitBoxComponent hitBoxComponent)
     {
-        if (hitBoxComponent.IsHitHandled) return;
+        if (hitBoxComponent.IsHitHandled || DisableCollisions) return;
         
         hitBoxComponent.RegisterHitHurtBox(this);
         _healthComponent.TakeDamage(hitBoxComponent.HitDamage);

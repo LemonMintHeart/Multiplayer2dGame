@@ -23,6 +23,7 @@ public partial class Player : CharacterBody2D
 	[Export] private Node2D _weaponRoot;
 	[Export] private Timer _fireRateTimer;
 	[Export] private Marker2D _barrelPosition;
+	[Export] private HurtBoxComponent _hurtBoxComponent;
 	[Export] private CollisionShape2D _activationCollisionShape;
 	
 	[Export] private Label _playerNameLabel;
@@ -39,6 +40,7 @@ public partial class Player : CharacterBody2D
 	{
 		if (IsMultiplayerAuthority()) {
 			HealthComponent.Died += OnDiedAsync;
+			_hurtBoxComponent.HurtReceived += OnHurtReceived;
 
 			if (IsRespawn) {
 				HealthComponent.CurrentHealth = 1;
@@ -177,6 +179,19 @@ public partial class Player : CharacterBody2D
 		GameCamera.Shake(1);
 	}
 	
+	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
+	private void StartInvulnerability()
+	{
+		_hurtBoxComponent.DisableCollisions = true;
+		
+		Tween tween = CreateTween();
+		tween.SetLoops(5);
+		tween.TweenProperty(_visuals, "visible", false, 0.1f);
+		tween.TweenProperty(_visuals, "visible", true, 0.1f);
+
+		tween.Finished += () => _hurtBoxComponent.DisableCollisions = false;
+	}
+	
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
 	private void Die()
 	{
@@ -192,6 +207,11 @@ public partial class Player : CharacterBody2D
 		Visible = false;
 		SetPhysicsProcess(false);
 		InputSynchronizer.PublicVisibility = false;
+	}
+
+	private void OnHurtReceived()
+	{
+		Rpc(MethodName.StartInvulnerability);
 	}
 
 	private async void OnDiedAsync()

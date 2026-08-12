@@ -190,5 +190,30 @@
       }
     },
     "isImported": false
+  },
+  {
+    "id": "TASK_73",
+    "priority": "HIGH",
+    "tags": [
+      "视图",
+      "逻辑"
+    ],
+    "title": "分数系统",
+    "description": "",
+    "status": "TODO",
+    "date": {
+      "date": {
+        "year": 2026,
+        "month": 8,
+        "day": 12
+      },
+      "time": {
+        "hour": 17,
+        "minute": 38,
+        "second": 58,
+        "nano": 196064200
+      }
+    },
+    "isImported": false
   }
 ]

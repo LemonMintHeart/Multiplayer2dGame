@@ -125,7 +125,7 @@ radius = 7.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_lrn7f"]
 radius = 16.0
 
-[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "HealthComponent", "_bodyAnimationPlayer", "_weaponAnimationPlayer", "_visuals", "_weaponRoot", "_fireRateTimer", "_barrelPosition", "_activationCollisionShape", "_playerNameLabel") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=182347858 node_paths=PackedStringArray("InputSynchronizer", "HealthComponent", "_bodyAnimationPlayer", "_weaponAnimationPlayer", "_visuals", "_weaponRoot", "_fireRateTimer", "_barrelPosition", "_hurtBoxComponent", "_activationCollisionShape", "_playerNameLabel") groups=["Player"]]
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_lvvd8")
@@ -137,6 +137,7 @@ _visuals = NodePath("Visuals")
 _weaponRoot = NodePath("Visuals/WeaponRoot")
 _fireRateTimer = NodePath("Components/FireRateTimer")
 _barrelPosition = NodePath("Visuals/WeaponRoot/WeaponAnimationRoot/BarrelPosition")
+_hurtBoxComponent = NodePath("HurtBoxComponent")
 _activationCollisionShape = NodePath("ActivationArea/ActivationCollisionShape")
 _playerNameLabel = NodePath("PlayerNameLabel")
 
