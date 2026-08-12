@@ -31,6 +31,8 @@ public partial class Enemy : CharacterBody2D
     private Tween _attackAlertTween;
     private uint _defaultCollisionLayer;
     private uint _defaultCollisionMask;
+
+    private bool _canAttack;
     
     public EnemyState CurrentState
     {
@@ -138,6 +140,8 @@ public partial class Enemy : CharacterBody2D
                 AcquireTarget();
                 _targetAcquisitionTimer.Start();
             }
+
+            _canAttack = _attackCooldownTimer.IsStopped() || GlobalPosition.DistanceTo(_targetPosition) <= 32;
             _stateMachine.ChangeState(EnemyState.Charge);
         }
         
@@ -213,7 +217,7 @@ public partial class Enemy : CharacterBody2D
     }
     
     // 注册条件
-    private bool CanNormalToCharge() => _attackCooldownTimer.IsStopped() && GlobalPosition.DistanceTo(_targetPosition) <= 150;
+    private bool CanNormalToCharge() => _canAttack && GlobalPosition.DistanceTo(_targetPosition) <= 150;
 
     private bool CanChargeToAttack() => _chargeTimer.IsStopped();
 
