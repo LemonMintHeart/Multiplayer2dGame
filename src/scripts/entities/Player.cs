@@ -76,7 +76,9 @@ public partial class Player : CharacterBody2D
 		// 服务器处理同步数据
 		if (IsMultiplayerAuthority()) {
 			// 玩家移动
-			Velocity = InputSynchronizer.MoveDirection * GetMovementSpeed();
+			Vector2 targetVelocity = InputSynchronizer.MoveDirection * GetMovementSpeed();
+			float weight = 1f - Mathf.Exp(-25f * (float)delta);
+			Velocity = Velocity.Lerp(targetVelocity, weight);
 			MoveAndSlide();
 			// 玩家射击
 			if (InputSynchronizer.IsAttackPressed) {
