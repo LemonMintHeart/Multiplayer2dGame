@@ -135,9 +135,10 @@ public partial class UpgradeManager : Node
 			upgradeOption.GlobalPosition += Vector2.Right * (initialX + i * differenceX);
 
 			_spawnRoot.AddChild(upgradeOption);
-			result.Add(upgradeOption);
-
+			upgradeOption.PlayIn(i * 0.15f);
 			upgradeOption.Selected += OnUpgradeOptionSelected;
+			
+			result.Add(upgradeOption);
 		}
 
 		return result;

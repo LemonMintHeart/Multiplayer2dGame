@@ -8,6 +8,8 @@ public partial class HitFlashSpriteComponent : Sprite2D
 	[Export] private HealthComponent _healthComponent;
 
 	private Tween _shaderTween;
+
+	public int PeerIdFilter = -1;
 	
 	public override void _Ready()
 	{
@@ -18,7 +20,11 @@ public partial class HitFlashSpriteComponent : Sprite2D
 	
 	private void OnHealthComponentDamaged(int amount)
 	{
-		Rpc(MethodName.PlayHighlight);
+		if (PeerIdFilter > -1) {
+			RpcId(PeerIdFilter, MethodName.PlayHighlight);
+		} else {
+			Rpc(MethodName.PlayHighlight);
+		}
 	}
 
 	[Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
