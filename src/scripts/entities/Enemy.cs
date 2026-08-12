@@ -159,15 +159,9 @@ public partial class Enemy : CharacterBody2D
             AcquireTarget();
             _chargeTimer.Start();
         }
-        
-        // 显示攻击预警
-        if (_attackAlertTween != null && _attackAlertTween.IsValid()) {
-            _attackAlertTween.Kill();
-        }
-        _attackAlertTween = CreateTween();
-        _attackAlertTween.TweenProperty(_attackAlertSprite, "scale", Vector2.One, 0.2f)
-            .SetEase(Tween.EaseType.Out)
-            .SetTrans(Tween.TransitionType.Back);
+
+        // 显示攻击预警（RPC 同步到所有端）
+        Rpc(MethodName.RpcShowAttackAlert);
     }
 
     private void ProcessCharge()
@@ -180,7 +174,25 @@ public partial class Enemy : CharacterBody2D
 
     private void ExitCharge()
     {
-        // 关闭攻击预警
+        // 关闭攻击预警（RPC 同步到所有端）
+        Rpc(MethodName.RpcHideAttackAlert);
+    }
+    
+    [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcShowAttackAlert()
+    {
+        if (_attackAlertTween != null && _attackAlertTween.IsValid()) {
+            _attackAlertTween.Kill();
+        }
+        _attackAlertTween = CreateTween();
+        _attackAlertTween.TweenProperty(_attackAlertSprite, "scale", Vector2.One, 0.2f)
+            .SetEase(Tween.EaseType.Out)
+            .SetTrans(Tween.TransitionType.Back);
+    }
+
+    [Rpc(CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcHideAttackAlert()
+    {
         if (_attackAlertTween != null && _attackAlertTween.IsValid()) {
             _attackAlertTween.Kill();
         }
@@ -189,7 +201,7 @@ public partial class Enemy : CharacterBody2D
             .SetEase(Tween.EaseType.In)
             .SetTrans(Tween.TransitionType.Back);
     }
-    
+
     private void EnterAttack()
     {
         if (IsMultiplayerAuthority()) {
