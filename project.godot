@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 GameEvents="*uid://du73ktlyyyu20"
 Background="*uid://b5a3clhyvlhct"
+Cursor="*uid://br1xrtxol7scj"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]

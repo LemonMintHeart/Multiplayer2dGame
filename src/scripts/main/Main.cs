@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Godot;
 using Godot.Collections;
+using Multiplayer2DGame.scripts.autoload;
 using Multiplayer2DGame.scripts.entities;
 using Multiplayer2DGame.scripts.managers;
 using Multiplayer2DGame.scripts.ui;
@@ -79,6 +80,14 @@ public partial class Main : Node
 		
 		// 向服务器远程调用 peerReady 方法
 		RpcId(1, MethodName.PeerReady, MultiPlayerConfig.PlayerName);
+
+		Cursor.Instance.SetMode(Cursor.CursorMode.Crosshair); // 进入游戏场景 → 准星
+	}
+
+	public override void _ExitTree()
+	{
+		// 兜底：无论游戏结束、退出还是断线，离开 Main 场景时切回鼠标
+		Cursor.Instance?.SetMode(Cursor.CursorMode.Arrow);
 	}
 
 	// Rpc 特性：可以通过 Rpc()、RpcId() 等方法从网络另一端调用

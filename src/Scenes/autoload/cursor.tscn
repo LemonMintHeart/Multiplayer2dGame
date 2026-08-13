@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://br1xrtxol7scj"]
+
+[ext_resource type="Script" uid="uid://boaboc2q77y2b" path="res://src/scripts/autoload/Cursor.cs" id="1_55j27"]
+[ext_resource type="Texture2D" uid="uid://2el4q0utm2u2" path="res://assets/images/ui/cursor.png" id="2_gtrf7"]
+[ext_resource type="Texture2D" uid="uid://swut6mqy507t" path="res://assets/images/ui/crosshair.png" id="3_l83jx"]
+
+[node name="Cursor" type="CanvasLayer" unique_id=744964724 node_paths=PackedStringArray("_cursorSprite", "_crosshairSprite")]
+process_mode = 3
+layer = 100
+script = ExtResource("1_55j27")
+_cursorSprite = NodePath("CursorSprite")
+_crosshairSprite = NodePath("CrosshairSprite")
+
+[node name="CursorSprite" type="Sprite2D" parent="." unique_id=1240052645]
+texture = ExtResource("2_gtrf7")
+
+[node name="CrosshairSprite" type="Sprite2D" parent="." unique_id=1792558882]
+texture = ExtResource("3_l83jx")

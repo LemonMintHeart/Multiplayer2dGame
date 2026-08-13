@@ -1,4 +1,5 @@
 using Godot;
+using Multiplayer2DGame.scripts.autoload;
 
 namespace Multiplayer2DGame.scripts.ui;
 
@@ -60,6 +61,7 @@ public partial class PauseMenu : CanvasLayer
         GetTree().Paused = true;
         Visible = true;
         _currentPausedPeer = pausedPeer;
+        Cursor.Instance.SetMode(Cursor.CursorMode.Arrow); // 暂停 → 鼠标指针
 
         if (_currentPausedPeer == Multiplayer.GetUniqueId()) {
             _pauseLabel.Text = "-暂停中-";
@@ -84,6 +86,7 @@ public partial class PauseMenu : CanvasLayer
         GetTree().Paused = false;
         Visible = false;
         _currentPausedPeer = -1;
+        Cursor.Instance.SetMode(Cursor.CursorMode.Crosshair); // 恢复 → 准星
     }
     
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
